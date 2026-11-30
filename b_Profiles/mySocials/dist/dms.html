@@ -1,17 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dms">
 <head>
   <meta charset="UTF-8">
   <script src="img-fallback.js"></script>
-  <meta http-equiv="refresh" content="0; url=/DMs">
-  <link rel="canonical" href="/DMs">
-  <title>Redirecting to DMs…</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DMs: all channels to reach Diego</title>
+  <meta name="description" content="Every channel to reach Diego, each as a card with a QR code and an Open link">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0f1115">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style-dms.css">
 <!-- Matomo Tag Manager --><script>var _mtm = window._mtm = window._mtm || [];_mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start'});(function() {  var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];  g.async=true; g.src='https://analytics.diegonmarcos.com/matomo/js/container_odwLIyPV.js';  s.parentNode.insertBefore(g,s);})();</script><!-- End Matomo Tag Manager -->
 <!-- Umami Analytics -->
 <script async src="https://analytics.diegonmarcos.com/umami/script.js" data-website-id="937cbde7-5ec2-450c-9d6a-8117423ac12f"></script>
 <!-- End Umami Analytics -->
 </head>
 <body>
-  <p>Redirecting to <a href="/DMs">DMs</a>…</p>
+
+  <!-- Theme / mode switcher, always visible -->
+  <a class="theme-switch__home" href="index.html" aria-label="Home" title="Home">&#8962;</a>
+  <div class="theme-switch" id="theme-switch"></div>
+
+  <!-- DMs view (rendered by JS: one card per channel, #1999) -->
+  <main class="view view--dms" id="dms-view"></main>
+
+  <script src="script.js"></script>
 </body>
 </html>
