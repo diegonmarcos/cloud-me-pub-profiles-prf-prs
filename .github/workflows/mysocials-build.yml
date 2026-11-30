@@ -56,11 +56,13 @@ jobs:
         run: node test-dms-cards.js
       - name: DMs mutations, the guard must go red on a dropped channel, a changed link and a QR of another text
         run: |
-          for m in drop href qr; do rm -rf "$RUNNER_TEMP/dms-$m" && cp -r dist "$RUNNER_TEMP/dms-$m"; done
+          for m in drop href qr group vcf; do rm -rf "$RUNNER_TEMP/dms-$m" && cp -r dist "$RUNNER_TEMP/dms-$m"; done
           sed -i 's/label:"ICQ"/label:"ICQx"/' "$RUNNER_TEMP/dms-drop/script.js"
           sed -i 's#https://t.me/diegonmarcos#https://t.me/mutant#' "$RUNNER_TEMP/dms-href/script.js"
           sed -i -E 's/\.addData\(([a-zA-Z_$]+),/.addData("https:\/\/example.com",/' "$RUNNER_TEMP/dms-qr/script.js"
-          for m in drop href qr; do
+          sed -i 's/id:"legacy"/id:"legacyx"/' "$RUNNER_TEMP/dms-group/script.js"
+          sed -i 's#diegonmarcos-contact.vcf#x-contact.vcf#g' "$RUNNER_TEMP/dms-vcf/script.js"
+          for m in drop href qr group vcf; do
             cmp -s dist/script.js "$RUNNER_TEMP/dms-$m/script.js" && { echo "mutation $m did not apply"; exit 2; }
             if node test-dms-cards.js --dist "$RUNNER_TEMP/dms-$m"; then echo "DMs guard stayed green on mutation $m"; exit 1; fi
             echo "mutation $m went red, as required"

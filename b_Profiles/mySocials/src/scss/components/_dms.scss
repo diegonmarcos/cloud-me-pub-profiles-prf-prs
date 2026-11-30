@@ -114,3 +114,21 @@ html[data-theme='dms'] {
 @media (prefers-reduced-motion: reduce) {
   .dm-card__btn { transition: none; &:hover { transform: none; } }
 }
+
+// ── #2003 typed groups + the VCard card ──
+.dms-group { margin-bottom: 28px; }
+.dms-group__title {
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dm-muted);
+  border-bottom: 1px solid var(--dm-border);
+}
+.dms-group .dms-section { margin-bottom: 0; }
+.dm-card--vcard { border-color: var(--dm-accent); background: linear-gradient(135deg, var(--dm-surface), var(--dm-surface-2)); }
+.dm-card__btn--download { background: var(--dm-accent); border-color: transparent; color: var(--dm-accent-text); }
+.dm-card--vcard .dm-card__btn--open { background: var(--dm-surface-2); border-color: var(--dm-border); color: var(--dm-text); }
+.dm-card__qr-page { font-size: 0.85rem; font-weight: 600; color: #1a5fd0; }

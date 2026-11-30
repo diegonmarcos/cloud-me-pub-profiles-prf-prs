@@ -3268,25 +3268,38 @@ function navigate(theme: Theme, push = true): void {
 // #1999 DMs: every channel is a CARD with two actions, "Show QR code" and "Open" (plus tap-to-copy). The deep links below are the
 // single source; the QR of a card encodes exactly its Open link (generated in the browser by qrcode-generator, no PNGs).
 type DMChannel = { label: string; url: string; icon: string; style?: string };
-const DM_SECTIONS: { layout: string; items: DMChannel[] }[] = [
-  { layout: 'quick', items: [
-    { label: 'mailMe', url: 'mailto:me@diegonmarcos.com', icon: '✉️', style: 'primary' },
-    { label: 'myBeeper', url: 'https://beeper.com', icon: '📟', style: 'primary' },
+type DMGroup = { id: string; title: string; items: DMChannel[] };
+// #2003 the channels grouped by TYPE (each distinct channel once; the duplicated trailing Mail of #1999 is gone).
+const DM_GROUPS: DMGroup[] = [
+  { id: 'email', title: 'Email', items: [
+    { label: 'Mail', url: 'mailto:me@diegonmarcos.com', icon: '✉️', style: 'primary' },
+    { label: 'mailMe', url: 'mailto:me@diegonmarcos.com', icon: '✉️' },
   ]},
-  { layout: 'channels', items: [
-    { label: 'Mail', url: 'mailto:me@diegonmarcos.com', icon: '✉️' },
+  { id: 'instant', title: 'Instant messaging', items: [
     { label: 'Wapp0', url: 'https://wa.me/34680614213', icon: '💬' },
     { label: 'Wapp1', url: 'https://wa.me/4915176069920', icon: '💬' },
     { label: 'Telegram', url: 'https://t.me/diegonmarcos', icon: '✈️' },
     { label: 'Viber', url: 'viber://chat?number=%2B4915176069920', icon: '📞' },
     { label: 'Matrix', url: 'https://matrix.to/#/@diegonmarcos:matrix.org', icon: '🔗' },
+  ]},
+  { id: 'social', title: 'Social DMs', items: [
     { label: 'igDM', url: 'https://ig.me/m/diegonmarcos', icon: '📷' },
     { label: 'XDM', url: 'https://x.com/messages/compose?recipient_id=171055690', icon: '🐦' },
     { label: 'LinkedinDM', url: 'https://linkedin.com/in/diegonmarcos', icon: '💼' },
+  ]},
+  { id: 'legacy', title: 'Legacy', items: [
     { label: 'ICQ', url: 'https://icq.com/chat', icon: '🆔' },
-    { label: 'Mail', url: 'mailto:me@diegonmarcos.com', icon: '✉️' },
+  ]},
+  { id: 'aggregator', title: 'Aggregator', items: [
+    { label: 'myBeeper', url: 'https://beeper.com', icon: '📟' },
   ]},
 ];
+// The Personal VCard (the #1995 linktree assets): the .vcf to download / open into Contacts, and its view page.
+const DM_VCARD = {
+  label: 'Personal VCard', icon: '📇',
+  vcf: 'https://linktree.diegonmarcos.com/public/diegonmarcos-contact.vcf',
+  page: 'https://linktree.diegonmarcos.com/vcard-personal.html',
+};
 
 // The QR as an inline SVG: dark modules on a white panel with a 4-module quiet zone (scans in light and dark mode alike).
 function dmQrSvg(text: string, label: string): string {
@@ -3320,7 +3333,7 @@ function renderDMs(): void {
       <header class="dm-card__head">
         <span class="dm-card__icon" aria-hidden="true">${c.icon}</span>
         <div class="dm-card__id">
-          <h2 class="dm-card__label">${esc(c.label)}</h2>
+          <h3 class="dm-card__label">${esc(c.label)}</h3>
           <p class="dm-card__link">${esc(shown(c.url))}</p>
         </div>
       </header>
@@ -3332,6 +3345,26 @@ function renderDMs(): void {
       <div class="dm-card__qr" id="${id}" hidden></div>
     </article>`;
   };
+  // The VCard card: Download (the .vcf), Open (launches the .vcf so the phone offers to add the contact), View (its QR + the view page).
+  const vcardHtml = () => {
+    const id = `dm-qr-${++seq}`;
+    return `
+    <article class="dm-card dm-card--vcard" data-channel="${esc(DM_VCARD.label)}" data-url="${esc(DM_VCARD.vcf)}">
+      <header class="dm-card__head">
+        <span class="dm-card__icon" aria-hidden="true">${DM_VCARD.icon}</span>
+        <div class="dm-card__id">
+          <h3 class="dm-card__label">${esc(DM_VCARD.label)}</h3>
+          <p class="dm-card__link">Save Diego as a contact</p>
+        </div>
+      </header>
+      <div class="dm-card__actions">
+        <a class="dm-card__btn dm-card__btn--download" href="${esc(DM_VCARD.vcf)}" download="diegonmarcos-contact.vcf" aria-label="Download the Personal VCard (.vcf)">Download</a>
+        <a class="dm-card__btn dm-card__btn--open" href="${esc(DM_VCARD.vcf)}" target="_blank" rel="noopener" aria-label="Open the Personal VCard to add the contact">Open</a>
+        <button type="button" class="dm-card__btn dm-card__btn--qr" aria-expanded="false" aria-controls="${id}" data-dm-qr data-dm-view>View</button>
+      </div>
+      <div class="dm-card__qr" id="${id}" hidden></div>
+    </article>`;
+  };
 
   el.innerHTML = `
     <div class="dms-page">
@@ -3339,9 +3372,14 @@ function renderDMs(): void {
         <h1 class="dms-title">DMs</h1>
         <p class="dms-subtitle">All channels to reach Diego</p>
       </div>
-      ${DM_SECTIONS.map(s => `
-        <section class="dms-section dm-section--${esc(s.layout)}" aria-label="${esc(s.layout)} channels">
-          ${s.items.map(cardHtml).join('')}
+      <section class="dms-group" data-group="vcard" aria-labelledby="dm-g-vcard">
+        <h2 class="dms-group__title" id="dm-g-vcard">Personal VCard</h2>
+        <div class="dms-section dm-section--vcard">${vcardHtml()}</div>
+      </section>
+      ${DM_GROUPS.map(g => `
+        <section class="dms-group" data-group="${esc(g.id)}" aria-labelledby="dm-g-${esc(g.id)}">
+          <h2 class="dms-group__title" id="dm-g-${esc(g.id)}">${esc(g.title)}</h2>
+          <div class="dms-section dm-section--${esc(g.id)}">${g.items.map(cardHtml).join('')}</div>
         </section>
       `).join('')}
       <p class="dms-status" role="status" aria-live="polite"></p>
@@ -3356,14 +3394,16 @@ function renderDMs(): void {
     qrBtn.addEventListener('click', () => {
       const open = qrBox.hidden;
       if (open && !qrBox.firstChild) {
-        qrBox.innerHTML = dmQrSvg(url, esc(name)) + `<p class="dm-card__qr-caption">Scan to open ${esc(name)}</p>`;
+        qrBox.innerHTML = dmQrSvg(url, esc(name)) + `<p class="dm-card__qr-caption">Scan to open ${esc(name)}</p>`
+          + (qrBtn.hasAttribute('data-dm-view') ? `<a class="dm-card__qr-page" href="${esc(DM_VCARD.page)}" target="_blank" rel="noopener">Open the VCard page</a>` : '');
       }
       qrBox.hidden = !open;
       qrBtn.setAttribute('aria-expanded', String(open));
-      qrBtn.textContent = open ? 'Hide QR code' : 'Show QR code';
+      const isView = qrBtn.hasAttribute('data-dm-view');
+      qrBtn.textContent = open ? (isView ? 'Hide' : 'Hide QR code') : (isView ? 'View' : 'Show QR code');
     });
-    const copyBtn = card.querySelector('[data-dm-copy]') as HTMLButtonElement;
-    copyBtn.addEventListener('click', async () => {
+    const copyBtn = card.querySelector('[data-dm-copy]') as HTMLButtonElement | null;
+    copyBtn?.addEventListener('click', async () => {
       let ok = true;
       try { await navigator.clipboard.writeText(url.replace(/^mailto:/, '')); }
       catch {
