@@ -1,4 +1,5 @@
 import * as THREE_NS from 'three';
+import qrcode from 'qrcode-generator';
 
 // ─── MOCK DATA ──────────────────────────────────────────────────────────────
 
@@ -3264,42 +3265,73 @@ function navigate(theme: Theme, push = true): void {
   if (push) history.pushState({ theme }, '', pageFor(theme));
 }
 
+// #1999 DMs: every channel is a CARD with two actions, "Show QR code" and "Open" (plus tap-to-copy). The deep links below are the
+// single source; the QR of a card encodes exactly its Open link (generated in the browser by qrcode-generator, no PNGs).
+type DMChannel = { label: string; url: string; icon: string; style?: string };
+const DM_SECTIONS: { layout: string; items: DMChannel[] }[] = [
+  { layout: 'quick', items: [
+    { label: 'mailMe', url: 'mailto:me@diegonmarcos.com', icon: '✉️', style: 'primary' },
+    { label: 'myBeeper', url: 'https://beeper.com', icon: '📟', style: 'primary' },
+  ]},
+  { layout: 'channels', items: [
+    { label: 'Mail', url: 'mailto:me@diegonmarcos.com', icon: '✉️' },
+    { label: 'Wapp0', url: 'https://wa.me/34680614213', icon: '💬' },
+    { label: 'Wapp1', url: 'https://wa.me/4915176069920', icon: '💬' },
+    { label: 'Telegram', url: 'https://t.me/diegonmarcos', icon: '✈️' },
+    { label: 'Viber', url: 'viber://chat?number=%2B4915176069920', icon: '📞' },
+    { label: 'Matrix', url: 'https://matrix.to/#/@diegonmarcos:matrix.org', icon: '🔗' },
+    { label: 'igDM', url: 'https://ig.me/m/diegonmarcos', icon: '📷' },
+    { label: 'XDM', url: 'https://x.com/messages/compose?recipient_id=171055690', icon: '🐦' },
+    { label: 'LinkedinDM', url: 'https://linkedin.com/in/diegonmarcos', icon: '💼' },
+    { label: 'ICQ', url: 'https://icq.com/chat', icon: '🆔' },
+    { label: 'Mail', url: 'mailto:me@diegonmarcos.com', icon: '✉️' },
+  ]},
+];
+
+// The QR as an inline SVG: dark modules on a white panel with a 4-module quiet zone (scans in light and dark mode alike).
+function dmQrSvg(text: string, label: string): string {
+  const qr = qrcode(0, 'M');
+  qr.addData(text, 'Byte');
+  qr.make();
+  const n = qr.getModuleCount(), q = 4, size = n + q * 2;
+  let d = '';
+  for (let r = 0; r < n; r++) {
+    for (let c = 0; c < n; c++) if (qr.isDark(r, c)) d += `M${c + q} ${r + q}h1v1h-1z`;
+  }
+  return `<svg class="dm-card__qr-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" role="img" aria-label="QR code for ${label}" shape-rendering="crispEdges"><rect width="${size}" height="${size}" fill="#fff"/><path d="${d}" fill="#111"/></svg>`;
+}
+
 function renderDMs(): void {
   const el = document.getElementById('dms-view');
   if (!el) return;
 
   function esc(s: string): string {
-    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
+  // What the card shows under its name: the link without its scheme.
+  const shown = (u: string) => decodeURIComponent(u.replace(/^(mailto:|https?:\/\/|viber:\/\/)/, ''));
 
-  type DMChannel = { label: string; url: string; icon: string; style?: string };
-  type DMSection = { layout: string; items: DMChannel[] };
-
-  const sections: DMSection[] = [
-    { layout: 'quick', items: [
-      { label: 'mailMe', url: 'mailto:me@diegonmarcos.com', icon: '✉️', style: 'primary' },
-      { label: 'myBeeper', url: 'https://beeper.com', icon: '📟', style: 'primary' },
-    ]},
-    { layout: 'channels', items: [
-      { label: 'Mail', url: 'mailto:me@diegonmarcos.com', icon: '✉️' },
-      { label: 'Wapp0', url: 'https://wa.me/34680614213', icon: '💬' },
-      { label: 'Wapp1', url: 'https://wa.me/4915176069920', icon: '💬' },
-      { label: 'Telegram', url: 'https://t.me/diegonmarcos', icon: '✈️' },
-      { label: 'Viber', url: 'viber://chat?number=%2B4915176069920', icon: '📞' },
-      { label: 'Matrix', url: 'https://matrix.to/#/@diegonmarcos:matrix.org', icon: '🔗' },
-      { label: 'igDM', url: 'https://ig.me/m/diegonmarcos', icon: '📷' },
-      { label: 'XDM', url: 'https://x.com/messages/compose?recipient_id=171055690', icon: '🐦' },
-      { label: 'LinkedinDM', url: 'https://linkedin.com/in/diegonmarcos', icon: '💼' },
-      { label: 'ICQ', url: 'https://icq.com/chat', icon: '🆔' },
-      { label: 'Mail', url: 'mailto:me@diegonmarcos.com', icon: '✉️' },
-    ]},
-  ];
-
-  const channelHtml = (c: DMChannel) => `
-    <a class="dm-channel ${c.style === 'primary' ? 'dm-channel--primary' : ''}" href="${esc(c.url)}" target="_blank" rel="noopener">
-      <span class="dm-channel__icon">${c.icon}</span>
-      <span class="dm-channel__label">${esc(c.label)}</span>
-    </a>`;
+  let seq = 0;
+  const cardHtml = (c: DMChannel) => {
+    const id = `dm-qr-${++seq}`;
+    const mail = c.url.startsWith('mailto:');
+    return `
+    <article class="dm-card ${c.style === 'primary' ? 'dm-card--primary' : ''}" data-channel="${esc(c.label)}" data-url="${esc(c.url)}">
+      <header class="dm-card__head">
+        <span class="dm-card__icon" aria-hidden="true">${c.icon}</span>
+        <div class="dm-card__id">
+          <h2 class="dm-card__label">${esc(c.label)}</h2>
+          <p class="dm-card__link">${esc(shown(c.url))}</p>
+        </div>
+      </header>
+      <div class="dm-card__actions">
+        <button type="button" class="dm-card__btn dm-card__btn--qr" aria-expanded="false" aria-controls="${id}" data-dm-qr>Show QR code</button>
+        <a class="dm-card__btn dm-card__btn--open" href="${esc(c.url)}"${mail ? '' : ' target="_blank" rel="noopener"'} aria-label="Open ${esc(c.label)}">Open</a>
+        <button type="button" class="dm-card__btn dm-card__btn--copy" data-dm-copy aria-label="Copy the ${esc(c.label)} link">Copy</button>
+      </div>
+      <div class="dm-card__qr" id="${id}" hidden></div>
+    </article>`;
+  };
 
   el.innerHTML = `
     <div class="dms-page">
@@ -3307,13 +3339,44 @@ function renderDMs(): void {
         <h1 class="dms-title">DMs</h1>
         <p class="dms-subtitle">All channels to reach Diego</p>
       </div>
-      ${sections.map(s => `
-        <div class="dms-section dm-section--${esc(s.layout)}">
-          ${s.items.map(channelHtml).join('')}
-        </div>
+      ${DM_SECTIONS.map(s => `
+        <section class="dms-section dm-section--${esc(s.layout)}" aria-label="${esc(s.layout)} channels">
+          ${s.items.map(cardHtml).join('')}
+        </section>
       `).join('')}
+      <p class="dms-status" role="status" aria-live="polite"></p>
     </div>
   `;
+
+  const status = el.querySelector('.dms-status') as HTMLElement;
+  el.querySelectorAll<HTMLElement>('.dm-card').forEach(card => {
+    const url = card.dataset.url || '', name = card.dataset.channel || '';
+    const qrBox = card.querySelector('.dm-card__qr') as HTMLElement;
+    const qrBtn = card.querySelector('[data-dm-qr]') as HTMLButtonElement;
+    qrBtn.addEventListener('click', () => {
+      const open = qrBox.hidden;
+      if (open && !qrBox.firstChild) {
+        qrBox.innerHTML = dmQrSvg(url, esc(name)) + `<p class="dm-card__qr-caption">Scan to open ${esc(name)}</p>`;
+      }
+      qrBox.hidden = !open;
+      qrBtn.setAttribute('aria-expanded', String(open));
+      qrBtn.textContent = open ? 'Hide QR code' : 'Show QR code';
+    });
+    const copyBtn = card.querySelector('[data-dm-copy]') as HTMLButtonElement;
+    copyBtn.addEventListener('click', async () => {
+      let ok = true;
+      try { await navigator.clipboard.writeText(url.replace(/^mailto:/, '')); }
+      catch {
+        const t = document.createElement('textarea');
+        t.value = url.replace(/^mailto:/, ''); document.body.appendChild(t); t.select();
+        try { ok = document.execCommand('copy'); } catch { ok = false; }
+        t.remove();
+      }
+      copyBtn.textContent = ok ? 'Copied' : 'Copy failed';
+      status.textContent = ok ? `${name} link copied` : `Could not copy the ${name} link`;
+      setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1500);
+    });
+  });
 }
 
 // The bottom nav used to be copy-pasted verbatim into all 17 mySocials pages, and
@@ -3370,7 +3433,7 @@ function renderThemeSwitch(): void {
   container.innerHTML = `
     <div class="theme-switch__row theme-switch__row--parents">
       <a class="theme-switch__label theme-switch__hub-link" href="/myprofile" style="opacity:1;font-weight:700">myProfile</a><span class="theme-switch__label"> :</span>
-      <a class="theme-switch__hub-link" href="/DMs">DMs</a>
+      <a class="theme-switch__hub-link" href="/mySocials/dms.html">DMs</a>
       <span class="theme-switch__divider">|</span>
       <a class="theme-switch__hub-link theme-switch__hub-link--active" href="/mySocials/">mySocials</a>
       <span class="theme-switch__divider">|</span>

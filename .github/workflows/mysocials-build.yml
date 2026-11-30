@@ -9,7 +9,8 @@ name: mySocials build
 on:
   push:
     paths: ['b_Profiles/mySocials/src/typescript/**', 'b_Profiles/mySocials/src/js/img-fallback.js', 'b_Profiles/mySocials/gen-media.py',
-            'b_Profiles/mySocials/src/data/data-*.json.js', 'b_Profiles/mySocials/test-media-render.js', '.github/workflows/mysocials-build.yml']
+            'b_Profiles/mySocials/src/data/data-*.json.js', 'b_Profiles/mySocials/test-media-render.js', 'b_Profiles/mySocials/src/dms.html', 'b_Profiles/mySocials/src/scss/**',
+            'b_Profiles/mySocials/test-dms-cards.js', '.github/workflows/mysocials-build.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -35,7 +36,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install --quiet pillow
           ffmpeg -version | head -1
-          npm i --no-save --no-audit --no-fund esbuild@0.20.2 three@0.162.0 playwright
+          npm i --no-save --no-audit --no-fund esbuild@0.20.2 three@0.162.0 playwright qrcode-generator@2.0.4 jsqr@1.4.0 sass
           npx playwright install --with-deps chromium
       - name: Thumbnails and manifest
         run: python3 gen-media.py --workers 8
@@ -45,9 +46,25 @@ jobs:
         run: |
           npx esbuild src/typescript/main.ts --bundle --format=iife --target=es2020 --minify --outfile=dist/script.js
           cp src/js/img-fallback.js dist/img-fallback.js
+          # #1999 the DMs page: its markup and its stylesheet (cards with Show QR code | Open) come from src, not by hand
+          cp src/dms.html dist/dms.html
+          npx sass --no-source-map src/scss/theme-dms.scss dist/style-dms.css
           python3 sw-rehash.py
       - name: Render guard on the built dist
         run: node test-media-render.js --out "$RUNNER_TEMP/render-report.json"
+      - name: DMs cards guard on the built dist (every channel a card, Show QR code + Open, the QR decodes to the deep link)
+        run: node test-dms-cards.js
+      - name: DMs mutations, the guard must go red on a dropped channel, a changed link and a QR of another text
+        run: |
+          for m in drop href qr; do rm -rf "$RUNNER_TEMP/dms-$m" && cp -r dist "$RUNNER_TEMP/dms-$m"; done
+          sed -i 's/label:"ICQ"/label:"ICQx"/' "$RUNNER_TEMP/dms-drop/script.js"
+          sed -i 's#https://t.me/diegonmarcos#https://t.me/mutant#' "$RUNNER_TEMP/dms-href/script.js"
+          sed -i -E 's/\.addData\(([a-zA-Z_$]+),/.addData("https:\/\/example.com",/' "$RUNNER_TEMP/dms-qr/script.js"
+          for m in drop href qr; do
+            cmp -s dist/script.js "$RUNNER_TEMP/dms-$m/script.js" && { echo "mutation $m did not apply"; exit 2; }
+            if node test-dms-cards.js --dist "$RUNNER_TEMP/dms-$m"; then echo "DMs guard stayed green on mutation $m"; exit 1; fi
+            echo "mutation $m went red, as required"
+          done
       - name: Mutation, the guard must go red on one dead thumbnail
         run: |
           rm -rf "$RUNNER_TEMP/dist-mut" && cp -r dist "$RUNNER_TEMP/dist-mut"

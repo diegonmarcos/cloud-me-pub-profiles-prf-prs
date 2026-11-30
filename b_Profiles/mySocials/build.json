@@ -86,6 +86,12 @@
       "output": "style-icq.css"
     },
     {
+      "_doc": "#1999 DMs page: every channel a card (Show QR code | Open | Copy), light/dark.",
+      "mod": "sass",
+      "input": "src/scss/theme-dms.scss",
+      "output": "style-dms.css"
+    },
+    {
       "mod": "sass",
       "input": "src/scss/theme-shelf.scss",
       "output": "style-shelf.css"
