@@ -129,6 +129,12 @@
       "target": "es2020"
     },
     {
+      "_doc": "#2013 Articles: the owner's static GONZO archive page (src/articles.html, published verbatim), served at https://diegonmarcos.github.io/mySocials/articles.html and embedded by Cloud Me > Pers > Refs > Articles. The *.html copy below already ships it; this step names it so the dist guard (mysocials-build.yml) can assert it.",
+      "mod": "copy",
+      "files": "articles.html",
+      "from": "src"
+    },
+    {
       "_doc": "Each theme is a real static page (index.html=mySocials media aggregator, orkut.html, instagram.html, ...) so every route is a bookmarkable, crawlable file. The 3 instagram-*.html pages are symlinks to _instagram-profile.html — cp dereferences them into 3 real files here, so the shared source itself must NOT ship as its own route.",
       "mod": "copy",
       "files": "*.html",

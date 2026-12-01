@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GONZO — The Archive of Gonzo Journalism</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Editorial Google Fonts: Playfair Display (Rolling Stone/Playboy serif drama), Oswald (condensed print subheads), Inter (UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Configuration for Custom Editorial Fonts & Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        display: ['"Oswald"', 'sans-serif'],
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        gonzoRed: '#D71920',
+                        paper: '#F7F5F0',
+                        ink: '#0D0D0D',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-paper text-ink font-sans antialiased selection:bg-gonzoRed selection:text-white">
+
+    <!-- Top Magazine Strip (Issue Metadata & Tagline) -->
+    <div class="bg-ink text-paper border-b border-neutral-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between text-[11px] sm:text-xs font-display tracking-[0.2em] uppercase">
+            <span>ISSUE NO. 01 &bull; 100% PURE GONZO</span>
+            <span class="hidden sm:inline text-gonzoRed font-bold">NO OBJECTIVE REPORTING ALLOWED</span>
+            <span>EST. 1970 &bull; COLLECTOR'S EDITION</span>
+        </div>
+    </div>
+
+    <!-- Iconic Print-Style Masthead -->
+    <header class="bg-paper border-b-4 border-ink">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4 sm:pt-10 sm:pb-6 text-center">
+            <!-- Masthead Title mimicking Rolling Stone / Playboy heavy editorial serif -->
+            <a href="#" onclick="filterArticles('all'); return false;" class="inline-block group focus:outline-none">
+                <h1 class="font-serif font-black italic tracking-tighter text-6xl sm:text-8xl md:text-9xl leading-none text-gonzoRed drop-shadow-[4px_4px_0px_rgba(13,13,13,1)] sm:drop-shadow-[6px_6px_0px_rgba(13,13,13,1)] transition-transform duration-300 group-hover:scale-[1.01]">
+                    GONZO
+                </h1>
+            </a>
+            <p class="mt-3 sm:mt-4 font-display uppercase tracking-[0.3em] text-xs sm:text-sm text-neutral-700 font-medium">
+                The Unfiltered Dispatches of Hunter S. Thompson
+            </p>
+        </div>
+
+        <!-- Sticky Editorial Navigation / Category Filter Bar -->
+        <nav aria-label="Article Categories" class="border-t border-b border-ink bg-paper">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div id="filter-bar" class="flex items-center justify-start sm:justify-center gap-2 sm:gap-6 overflow-x-auto py-3 no-scrollbar">
+                    <button data-filter="all" class="filter-btn shrink-0 px-3 py-1.5 rounded font-display uppercase tracking-widest text-xs sm:text-sm font-bold bg-ink text-paper transition-colors duration-200">
+                        All Dispatches (10)
+                    </button>
+                    <button data-filter="culture" class="filter-btn shrink-0 px-3 py-1.5 rounded font-display uppercase tracking-widest text-xs sm:text-sm font-bold text-ink hover:text-gonzoRed transition-colors duration-200">
+                        Counterculture
+                    </button>
+                    <button data-filter="politics" class="filter-btn shrink-0 px-3 py-1.5 rounded font-display uppercase tracking-widest text-xs sm:text-sm font-bold text-ink hover:text-gonzoRed transition-colors duration-200">
+                        Politics
+                    </button>
+                    <button data-filter="sports" class="filter-btn shrink-0 px-3 py-1.5 rounded font-display uppercase tracking-widest text-xs sm:text-sm font-bold text-ink hover:text-gonzoRed transition-colors duration-200">
+                        Sports &amp; Spectacle
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Editorial Content Area -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+        <!-- Hero Cover Story Container (Populated Dynamically) -->
+        <section id="hero-section" class="mb-10 sm:mb-14 pb-10 sm:pb-14 border-b-2 border-ink">
+            <!-- Hero article injected via JS -->
+        </section>
+
+        <!-- Secondary Editorial Grid (Image + Title Only) -->
+        <section aria-label="Featured Gonzo Articles">
+            <div id="articles-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+                <!-- Article cards injected via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Magazine Colophon / Footer -->
+    <footer class="bg-ink text-paper mt-16 border-t-4 border-gonzoRed">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <span class="font-serif font-black italic text-3xl text-gonzoRed tracking-tight">GONZO</span>
+                <p class="mt-1 text-xs text-neutral-400 font-display tracking-widest uppercase">
+                    100% Subjective &bull; Zero Compromises
+                </p>
+            </div>
+            <p class="text-xs text-neutral-500 font-sans">
+                A tribute archive to the classic Gonzo dispatches of Hunter S. Thompson.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Interactive Dispatch Preview Modal (Opens when clicking any article card) -->
+    <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="relative w-full max-w-2xl bg-paper text-ink rounded-lg overflow-hidden shadow-2xl border-2 border-ink max-h-[90vh] flex flex-col">
+            <!-- Modal Image -->
+            <div class="relative h-56 sm:h-72 w-full bg-ink shrink-0 overflow-hidden">
+                <img id="modal-image" src="" alt="" class="w-full h-full object-cover transition-opacity duration-500">
+                <div id="modal-dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10 bg-ink/70 px-3 py-1.5 rounded-full"></div>
+                <button id="close-modal-btn" type="button" aria-label="Close article preview" class="absolute top-3 right-3 bg-ink/85 hover:bg-gonzoRed text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg transition-colors duration-200 shadow-lg z-10">
+                    &times;
+                </button>
+            </div>
+            <!-- Modal Body -->
+            <div class="p-6 sm:p-8 overflow-y-auto">
+                <div class="flex flex-wrap items-center gap-3 mb-3 text-xs font-display uppercase tracking-widest text-gonzoRed font-bold">
+                    <span id="modal-pub"></span>
+                    <span>&bull;</span>
+                    <span id="modal-year"></span>
+                </div>
+                <h2 id="modal-title" class="font-serif font-black text-2xl sm:text-4xl leading-tight text-ink mb-4"></h2>
+                <p id="modal-summary" class="text-neutral-700 text-sm sm:text-base leading-relaxed mb-6"></p>
+                <div class="pt-4 border-t border-neutral-300 flex items-center justify-between">
+                    <span class="font-display uppercase tracking-widest text-xs text-neutral-500">By Hunter S. Thompson</span>
+                    <button id="close-modal-footer-btn" type="button" class="px-5 py-2.5 bg-ink hover:bg-gonzoRed text-paper font-display uppercase tracking-widest text-xs font-bold rounded transition-colors duration-200">
+                        Back to Front Page
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        /**
+         * Complete catalog of the 10 Gonzo Journalism articles.
+         * Each entry includes 3 curated, subject-specific editorial photos, fallback placeholder,
+         * an editorial brief/subtitle for the homepage, 5 topic hashtags, and a full summary for the modal.
+         */
+        const gonzoArticles = [
+            {
+                id: 1,
+                title: "Fear and Loathing in Las Vegas",
+                subtitle: "A savage, drug-fueled journey into the heart of the American Dream—disguised as coverage of a desert motorcycle race.",
+                hashtags: ["#LasVegas", "#AmericanDream", "#Counterculture", "#RoadTrip", "#RollingStone"],
+                year: "1971",
+                publication: "Rolling Stone",
+                category: "culture",
+                featured: true,
+                images: [
+                    "https://images.unsplash.com/photo-1605833556294-ea5c7a74f57d?auto=format&fit=crop&w=1400&q=85",
+                    "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1400&q=85",
+                    "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1400&q=85"
+                ],
+                fallbackText: "Fear+and+Loathing+in+Las+Vegas",
+                summary: "Originally published as a two-part series in Rolling Stone, this piece started as a brief assignment to cover a desert motorcycle race and evolved into a hallucinogenic, drug-fueled dissection of the death of the American Dream."
+            },
+            {
+                id: 2,
+                title: "The Kentucky Derby Is Decadent and Depraved",
+                subtitle: "Forget the horses—the real spectacle is the whiskey-soaked madness of high society, and the birth of Gonzo itself.",
+                hashtags: ["#KentuckyDerby", "#HighSociety", "#HorseRacing", "#GonzoOrigins", "#Louisville"],
+                year: "1970",
+                publication: "Scanlan's Monthly",
+                category: "sports",
+                featured: false,
+                images: [
+                    "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1534430480872-3498386e7856?auto=format&fit=crop&w=1000&q=80"
+                ],
+                fallbackText: "The+Kentucky+Derby+Is+Decadent+and+Depraved",
+                summary: "Widely considered the first true Gonzo article. Sent to cover the famous horse race, Thompson ignored the track and instead wrote a chaotic, satirical account of the drunken behavior of the wealthy spectators—and himself."
+            },
+            {
+                id: 3,
+                title: "Fear and Loathing on the Campaign Trail '72",
+                subtitle: "Unfiltered paranoia, backroom absurdity, and raw political carnage from the front lines of Nixon vs. McGovern.",
+                hashtags: ["#CampaignTrail72", "#RichardNixon", "#PresidentialRace", "#PoliticalChaos", "#GonzoPolitics"],
+                year: "1972",
+                publication: "Rolling Stone",
+                category: "politics",
+                featured: false,
+                images: [
+                    "https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=1000&q=80"
+                ],
+                fallbackText: "Campaign+Trail+72",
+                summary: "A series of Rolling Stone articles covering the 1972 U.S. presidential election, where Thompson abandoned traditional political reporting to capture the raw, unfiltered paranoia and absurdity of the Nixon vs. McGovern race."
+            },
+            {
+                id: 4,
+                title: "Strange Rumblings in Aztlan",
+                subtitle: "A tense, frantic investigation into the police killing of Chicano journalist Rubén Salazar on the streets of East L.A.",
+                hashtags: ["#EastLA", "#RubenSalazar", "#ChicanoMovement", "#Investigative", "#PoliceBrutality"],
+                year: "1971",
+                publication: "Rolling Stone",
+                category: "politics",
+                featured: false,
+                images: [
+                    "https://images.unsplash.com/photo-1515896769750-31548aa180ed?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1591848478625-de43268e6fb8?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1000&q=80"
+                ],
+                fallbackText: "Strange+Rumblings+in+Aztlan",
+                summary: "Published in Rolling Stone, this piece investigated the police killing of Chicano journalist Rubén Salazar in East Los Angeles, mixing investigative journalism with Thompson’s personal, frantic experience trying to navigate the tense city."
+            },
+            {
+                id: 5,
+                title: "The Temptations of Jean-Claude Killy",
+                subtitle: "Inside the hollow corporate circus turning a French Olympic ski legend into a glossy American pitchman.",
+                hashtags: ["#JeanClaudeKilly", "#SportsMarketing", "#CorporateCircus", "#OlympicSkiing", "#PlayboyArchive"],
+                year: "1970",
+                publication: "Playboy",
+                category: "sports",
+                featured: false,
+                images: [
+                    "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80"
+                ],
+                fallbackText: "Jean-Claude+Killy",
+                summary: "Written for Playboy after Scanlan’s folded, this article dismantled the commercialism of professional sports by following the French Olympic skier on a promotional tour, focusing on the hollow corporate machinery surrounding him."
+            },
+            {
+                id: 6,
+                title: "The Banshee Screams for Buffalo Meat",
+                subtitle: "Grief, memory, and chaotic mythology collide in the search for missing activist and wild companion Oscar Zeta Acosta.",
+                hashtags: ["#OscarZetaAcosta", "#BrownBuffalo", "#Disappearance", "#ChicanoPower", "#OutlawMemoir"],
+                year: "1977",
+                publication: "Rolling Stone",
+                category: "culture",
+                featured: false,
+                images: [
+                    "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1473580044384-7ba9967e16a0?auto=format&fit=crop&w=1000&q=80"
+                ],
+                fallbackText: "The+Banshee+Screams+for+Buffalo+Meat",
+                summary: "Published in Rolling Stone, this piece explores the mysterious disappearance of Thompson’s friend and Fear and Loathing companion, Chicano activist Oscar Zeta Acosta, mixing grief, memory, and chaotic storytelling."
+            },
+            {
+                id: 7,
+                title: "Fear and Loathing at the Super Bowl",
+                subtitle: "Treating the NFL championship as a bizarre corporate freak show of Houston excess, media hype, and American politics.",
+                hashtags: ["#SuperBowlVIII", "#HoustonExcess", "#NFLCircus", "#SportsSpectacle", "#MediaMadness"],
+                year: "1974",
+                publication: "Rolling Stone",
+                category: "sports",
+                featured: false,
+                images: [
+                    "https://images.unsplash.com/photo-1566577739112-5180d4bf9390?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1530089711124-9ca31fb9e863?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1000&q=80"
+                ],
+                fallbackText: "Fear+and+Loathing+at+the+Super+Bowl",
+                summary: "A Rolling Stone cover story where Thompson treated the NFL championship as a bizarre, corporate circus, focusing on the bizarre culture of Houston, sports media, and politics rather than the game itself."
+            },
+            {
+                id: 8,
+                title: "The 'Hashbury' Is the Capital of the Hippies",
+                subtitle: "An early dispatch from San Francisco’s Haight-Ashbury capturing the rise—and quiet unraveling—of the counterculture.",
+                hashtags: ["#HaightAshbury", "#SummerOfLove", "#SanFrancisco", "#HippieCulture", "#1967Dispatch"],
+                year: "1967",
+                publication: "The New York Times Magazine",
+                category: "culture",
+                featured: false,
+                images: [
+                    "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1000&q=80"
+                ],
+                fallbackText: "The+Hashbury+Capital+of+the+Hippies",
+                summary: "Written for The New York Times Magazine, this early piece captured the rise and fracturing of San Francisco’s Haight-Ashbury counterculture scene before the Summer of Love peaked."
+            },
+            {
+                id: 9,
+                title: "He Was a Crook",
+                subtitle: "Zero decorum, maximum venom: a scathing, deeply personal obituary dismantling the dark legacy of Richard Nixon.",
+                hashtags: ["#RichardNixon", "#Watergate", "#UnfilteredObituary", "#PoliticalLegacy", "#RollingStone"],
+                year: "1994",
+                publication: "Rolling Stone",
+                category: "politics",
+                featured: false,
+                images: [
+                    "https://images.unsplash.com/photo-1501466044931-62695aada8e9?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1000&q=80"
+                ],
+                fallbackText: "He+Was+a+Crook",
+                summary: "Thompson’s scathing, unfiltered obituary of Richard Nixon in Rolling Stone, which abandoned traditional journalistic decorum to deliver a brutal, personal takedown of the former president's legacy."
+            },
+            {
+                id: 10,
+                title: "The Great Shark Hunt",
+                subtitle: "A Cozumel fishing tournament goes completely off the rails in a sun-drenched spiral of bizarre side quests.",
+                hashtags: ["#Cozumel", "#DeepSeaFishing", "#TropicalChaos", "#PlayboyArchive", "#SideQuests"],
+                year: "1974",
+                publication: "Playboy",
+                category: "sports",
+                featured: false,
+                images: [
+                    "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1560275619-4662e36fa65c?auto=format&fit=crop&w=1000&q=80"
+                ],
+                fallbackText: "The+Great+Shark+Hunt",
+                summary: "Originally written for Playboy about a fishing tournament in Cozumel, Mexico, the piece went completely off the rails when Thompson ignored the tournament to pursue bizarre side quests, later lending its name to his 1979 anthology."
+            }
+        ];
+
+        // DOM References
+        const heroSection = document.getElementById('hero-section');
+        const articlesGrid = document.getElementById('articles-grid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        // Modal DOM References
+        const modal = document.getElementById('article-modal');
+        const modalImage = document.getElementById('modal-image');
+        const modalDots = document.getElementById('modal-dots');
+        const modalTitle = document.getElementById('modal-title');
+        const modalPub = document.getElementById('modal-pub');
+        const modalYear = document.getElementById('modal-year');
+        const modalSummary = document.getElementById('modal-summary');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const closeModalFooterBtn = document.getElementById('close-modal-footer-btn');
+
+        // Track active slideshow timers and current slide index per article
+        let cardTimers = [];
+        let modalTimer = null;
+        const currentSlideByArticle = {};
+
+        /**
+         * Generates a reliable placeholder URL if an external image fails to load.
+         */
+        function getFallbackUrl(text, width = 800, height = 600) {
+            return `https://placehold.co/${width}x${height}/0D0D0D/F7F5F0?text=${text}`;
+        }
+
+        /**
+         * Initializes a smooth 3-image rotating slideshow for a given card container.
+         */
+        function setupCardSlideshow(container, article, staggerIndex) {
+            const slides = container.querySelectorAll('.slide-img');
+            const indicators = container.querySelectorAll('.slide-bar');
+            const total = slides.length;
+            let current = currentSlideByArticle[article.id] || 0;
+
+            function goToSlide(nextIdx) {
+                current = (nextIdx + total) % total;
+                currentSlideByArticle[article.id] = current;
+
+                slides.forEach((img, i) => {
+                    if (i === current) {
+                        img.classList.remove('opacity-0');
+                        img.classList.add('opacity-100');
+                    } else {
+                        img.classList.remove('opacity-100');
+                        img.classList.add('opacity-0');
+                    }
+                });
+
+                indicators.forEach((bar, i) => {
+                    if (i === current) {
+                        bar.classList.remove('bg-white/45', 'w-4');
+                        bar.classList.add('bg-gonzoRed', 'w-8');
+                    } else {
+                        bar.classList.remove('bg-gonzoRed', 'w-8');
+                        bar.classList.add('bg-white/45', 'w-4');
+                    }
+                });
+            }
+
+            // Set initial visual state
+            goToSlide(current);
+
+            // Allow clicking indicator bars directly without opening the article modal
+            indicators.forEach((bar, idx) => {
+                bar.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    goToSlide(idx);
+                });
+            });
+
+            // Stagger interval slightly across cards so transitions feel organic
+            const intervalMs = 3200 + (staggerIndex % 4) * 550;
+            const timer = setInterval(() => {
+                goToSlide(current + 1);
+            }, intervalMs);
+
+            cardTimers.push(timer);
+        }
+
+        /**
+         * Renders the hero cover story and the editorial article grid
+         * with each article's 3 rotating images, title, brief/subtitle, and hashtags.
+         */
+        function renderArticles(filterCategory = 'all') {
+            try {
+                // Clear any existing slideshow intervals before re-rendering
+                cardTimers.forEach(timer => clearInterval(timer));
+                cardTimers = [];
+
+                const filtered = filterCategory === 'all'
+                    ? gonzoArticles
+                    : gonzoArticles.filter(article => article.category === filterCategory);
+
+                heroSection.innerHTML = '';
+                articlesGrid.innerHTML = '';
+
+                if (filtered.length === 0) {
+                    heroSection.classList.add('hidden');
+                    articlesGrid.innerHTML = `<p class="col-span-full text-center font-serif italic text-xl text-neutral-600 py-12">No dispatches found in this section.</p>`;
+                    return;
+                }
+
+                heroSection.classList.remove('hidden');
+
+                // First article is displayed as the cover Hero Story; remaining go into the grid
+                const [heroArticle, ...gridArticles] = filtered;
+
+                // Render Hero Article (3 Rotating Images, Title, Brief/Subtitle, and Hashtags)
+                const heroCard = document.createElement('article');
+                heroCard.className = 'group cursor-pointer grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center';
+                heroCard.setAttribute('tabindex', '0');
+                heroCard.setAttribute('role', 'button');
+                heroCard.setAttribute('aria-label', `Read dispatch: ${heroArticle.title}`);
+
+                heroCard.innerHTML = `
+                    <div class="lg:col-span-7 relative aspect-[16/10] overflow-hidden rounded-lg bg-ink border-2 border-ink shadow-md">
+                        ${heroArticle.images.map((imgSrc, idx) => `
+                            <img
+                                src="${imgSrc}"
+                                alt="${heroArticle.title} — Frame ${idx + 1}"
+                                onerror="this.onerror=null;this.src='${getFallbackUrl(`${heroArticle.fallbackText}+(${idx + 1}/3)`, 1200, 800)}';"
+                                class="slide-img absolute inset-0 w-full h-full object-cover transition-all duration-1000 ease-in-out group-hover:scale-105 filter contrast-110 ${idx === 0 ? 'opacity-100' : 'opacity-0'}"
+                            >
+                        `).join('')}
+                        <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between pointer-events-none">
+                            <span class="px-2 py-0.5 bg-ink/80 text-paper font-display text-[10px] uppercase tracking-widest rounded">3-Frame Reel</span>
+                            <div class="flex items-center gap-1.5 pointer-events-auto bg-ink/70 px-2.5 py-1.5 rounded-full">
+                                ${heroArticle.images.map((_, idx) => `
+                                    <button type="button" aria-label="Show image ${idx + 1}" class="slide-bar h-1.5 rounded-full transition-all duration-300 ${idx === 0 ? 'bg-gonzoRed w-8' : 'bg-white/45 w-4'}"></button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 flex flex-col justify-center">
+                        <h2 class="font-serif font-black text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-tight text-ink group-hover:text-gonzoRed transition-colors duration-200">
+                            ${heroArticle.title}
+                        </h2>
+                        <p class="mt-4 font-sans text-base sm:text-lg text-neutral-700 leading-relaxed">
+                            ${heroArticle.subtitle}
+                        </p>
+                        <div class="mt-5 flex flex-wrap gap-2">
+                            ${heroArticle.hashtags.map(tag => `<span class="px-2.5 py-1 text-xs font-display uppercase tracking-wider font-bold border border-ink/30 rounded text-gonzoRed bg-white/60">${tag}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+
+                heroCard.addEventListener('click', () => openModal(heroArticle));
+                heroCard.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openModal(heroArticle);
+                    }
+                });
+                heroSection.appendChild(heroCard);
+                setupCardSlideshow(heroCard, heroArticle, 0);
+
+                // Render Remaining Articles in the Magazine Grid
+                gridArticles.forEach((article, gridIdx) => {
+                    const card = document.createElement('article');
+                    card.className = 'group cursor-pointer flex flex-col';
+                    card.setAttribute('tabindex', '0');
+                    card.setAttribute('role', 'button');
+                    card.setAttribute('aria-label', `Read dispatch: ${article.title}`);
+
+                    card.innerHTML = `
+                        <div class="relative w-full aspect-[4/3] overflow-hidden rounded-lg bg-ink border border-ink mb-4 shadow-sm">
+                            ${article.images.map((imgSrc, idx) => `
+                                <img
+                                    src="${imgSrc}"
+                                    alt="${article.title} — Frame ${idx + 1}"
+                                    loading="lazy"
+                                    onerror="this.onerror=null;this.src='${getFallbackUrl(`${article.fallbackText}+(${idx + 1}/3)`, 800, 600)}';"
+                                    class="slide-img absolute inset-0 w-full h-full object-cover transition-all duration-1000 ease-in-out group-hover:scale-105 filter contrast-105 ${idx === 0 ? 'opacity-100' : 'opacity-0'}"
+                                >
+                            `).join('')}
+                            <div class="absolute bottom-2.5 right-2.5 flex items-center gap-1.5 bg-ink/75 px-2 py-1 rounded-full">
+                                ${article.images.map((_, idx) => `
+                                    <button type="button" aria-label="Show image ${idx + 1}" class="slide-bar h-1.5 rounded-full transition-all duration-300 ${idx === 0 ? 'bg-gonzoRed w-8' : 'bg-white/45 w-4'}"></button>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <h3 class="font-serif font-bold text-2xl sm:text-[1.65rem] leading-snug text-ink group-hover:text-gonzoRed transition-colors duration-200">
+                            ${article.title}
+                        </h3>
+                        <p class="mt-2 font-sans text-sm sm:text-base text-neutral-600 leading-relaxed">
+                            ${article.subtitle}
+                        </p>
+                        <div class="mt-3.5 flex flex-wrap gap-1.5">
+                            ${article.hashtags.map(tag => `<span class="px-2 py-0.5 text-[11px] font-display uppercase tracking-wider font-bold border border-ink/25 rounded text-gonzoRed bg-white/50">${tag}</span>`).join('')}
+                        </div>
+                    `;
+
+                    card.addEventListener('click', () => openModal(article));
+                    card.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            openModal(article);
+                        }
+                    });
+
+                    articlesGrid.appendChild(card);
+                    setupCardSlideshow(card, article, gridIdx + 1);
+                });
+            } catch (error) {
+                console.error('Error rendering Gonzo articles:', error);
+            }
+        }
+
+        /**
+         * Updates active filter button styling and re-renders the layout.
+         */
+        function filterArticles(category) {
+            filterButtons.forEach(btn => {
+                const isActive = btn.dataset.filter === category;
+                if (isActive) {
+                    btn.classList.add('bg-ink', 'text-paper');
+                    btn.classList.remove('text-ink', 'hover:text-gonzoRed');
+                } else {
+                    btn.classList.remove('bg-ink', 'text-paper');
+                    btn.classList.add('text-ink', 'hover:text-gonzoRed');
+                }
+            });
+            renderArticles(category);
+        }
+
+        /**
+         * Opens the editorial preview modal for a selected article and cycles its 3 images.
+         */
+        function openModal(article) {
+            if (modalTimer) clearInterval(modalTimer);
+
+            let modalIdx = currentSlideByArticle[article.id] || 0;
+
+            function renderModalSlide(idx) {
+                modalIdx = (idx + article.images.length) % article.images.length;
+                modalImage.src = article.images[modalIdx];
+                modalImage.alt = `${article.title} — Frame ${modalIdx + 1}`;
+                modalImage.onerror = function() {
+                    this.onerror = null;
+                    this.src = getFallbackUrl(`${article.fallbackText}+(${modalIdx + 1}/3)`, 1000, 600);
+                };
+
+                modalDots.innerHTML = article.images.map((_, i) => `
+                    <button type="button" data-slide="${i}" aria-label="View modal frame ${i + 1}" class="h-2 rounded-full transition-all duration-300 ${i === modalIdx ? 'bg-gonzoRed w-7' : 'bg-white/50 w-2.5 hover:bg-white'}"></button>
+                `).join('');
+
+                modalDots.querySelectorAll('button').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        renderModalSlide(Number(btn.dataset.slide));
+                    });
+                });
+            }
+
+            renderModalSlide(modalIdx);
+            modalTimer = setInterval(() => {
+                renderModalSlide(modalIdx + 1);
+            }, 3000);
+
+            modalTitle.textContent = article.title;
+            modalPub.textContent = article.publication;
+            modalYear.textContent = article.year;
+            modalSummary.textContent = article.summary;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        /**
+         * Closes the editorial preview modal.
+         */
+        function closeModal() {
+            if (modalTimer) {
+                clearInterval(modalTimer);
+                modalTimer = null;
+            }
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // Attach Event Listeners to Filter Buttons
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => filterArticles(btn.dataset.filter));
+        });
+
+        // Modal Close Event Listeners (Buttons, Backdrop Click, Escape Key)
+        closeModalBtn.addEventListener('click', closeModal);
+        closeModalFooterBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+        // Initial Render on Load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderArticles('all');
+        });
+    </script>
+</body>
+</html>

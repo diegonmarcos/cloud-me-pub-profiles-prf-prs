@@ -9,7 +9,7 @@ name: mySocials build
 on:
   push:
     paths: ['b_Profiles/mySocials/src/typescript/**', 'b_Profiles/mySocials/src/js/img-fallback.js', 'b_Profiles/mySocials/gen-media.py',
-            'b_Profiles/mySocials/src/data/data-*.json.js', 'b_Profiles/mySocials/test-media-render.js', 'b_Profiles/mySocials/src/dms.html', 'b_Profiles/mySocials/src/scss/**',
+            'b_Profiles/mySocials/src/data/data-*.json.js', 'b_Profiles/mySocials/test-media-render.js', 'b_Profiles/mySocials/src/dms.html', 'b_Profiles/mySocials/src/articles.html', 'b_Profiles/mySocials/src/scss/**',
             'b_Profiles/mySocials/test-dms-cards.js', '.github/workflows/mysocials-build.yml']
   workflow_dispatch:
 permissions:
@@ -48,6 +48,8 @@ jobs:
           cp src/js/img-fallback.js dist/img-fallback.js
           # #1999 the DMs page: its markup and its stylesheet (cards with Show QR code | Open) come from src, not by hand
           cp src/dms.html dist/dms.html
+          # #2013 the Articles page (owner's GONZO archive, verbatim) ships to dist/ and must stay byte-identical to its source
+          cp src/articles.html dist/articles.html && cmp src/articles.html dist/articles.html
           npx sass --no-source-map src/scss/theme-dms.scss dist/style-dms.css
           python3 sw-rehash.py
       - name: Render guard on the built dist
