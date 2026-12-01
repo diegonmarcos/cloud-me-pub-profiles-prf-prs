@@ -3273,7 +3273,7 @@ type DMGroup = { id: string; title: string; items: DMChannel[] };
 const DM_GROUPS: DMGroup[] = [
   { id: 'email', title: 'Email', items: [
     { label: 'Mail', url: 'mailto:me@diegonmarcos.com', icon: '✉️', style: 'primary' },
-    { label: 'mailMe', url: 'mailto:me@diegonmarcos.com', icon: '✉️' },
+    { label: 'mailMe', url: 'mailto:42@diegonmarcos.com', icon: '✉️' },
   ]},
   { id: 'instant', title: 'Instant messaging', items: [
     { label: 'Wapp0', url: 'https://wa.me/34680614213', icon: '💬' },
@@ -3299,6 +3299,10 @@ const DM_VCARD = {
   label: 'Personal VCard', icon: '📇',
   vcf: 'https://linktree.diegonmarcos.com/public/diegonmarcos-contact.vcf',
   page: 'https://linktree.diegonmarcos.com/vcard-personal.html',
+  // #2007 Open shows the IMAGE of the digital vCard (the rendered vCard QR card image), not a mailto or the .vcf.
+  image: 'https://linktree.diegonmarcos.com/public/qr-code-diegonmarcos-vcf.png',
+  // #2007 Copy puts the contact itself (not a link) on the clipboard.
+  text: 'Diego Coelho Marcos\n+34 634 76 98 33\nme@diegonmarcos.com\nHarzer Straße 42, Berlin, Germany\nhttps://linktree.diegonmarcos.com\nhttps://t.me/diegonmarcos\nhttps://api.whatsapp.com/send?phone=34634769833\nhttps://diegonmarcos.com',
 };
 
 // The QR as an inline SVG: dark modules on a white panel with a 4-module quiet zone (scans in light and dark mode alike).
@@ -3345,11 +3349,11 @@ function renderDMs(): void {
       <div class="dm-card__qr" id="${id}" hidden></div>
     </article>`;
   };
-  // The VCard card: Download (the .vcf), Open (launches the .vcf so the phone offers to add the contact), View (its QR + the view page).
+  // The VCard card (#2007): exactly four buttons, Show Qr Code | Open (the image of the digital vCard) | Download (the .vcf) | Copy (the contact).
   const vcardHtml = () => {
     const id = `dm-qr-${++seq}`;
     return `
-    <article class="dm-card dm-card--vcard" data-channel="${esc(DM_VCARD.label)}" data-url="${esc(DM_VCARD.vcf)}">
+    <article class="dm-card dm-card--vcard" data-channel="${esc(DM_VCARD.label)}" data-url="${esc(DM_VCARD.vcf)}" data-copy="${esc(DM_VCARD.text)}">
       <header class="dm-card__head">
         <span class="dm-card__icon" aria-hidden="true">${DM_VCARD.icon}</span>
         <div class="dm-card__id">
@@ -3358,9 +3362,10 @@ function renderDMs(): void {
         </div>
       </header>
       <div class="dm-card__actions">
+        <button type="button" class="dm-card__btn dm-card__btn--qr" aria-expanded="false" aria-controls="${id}" data-dm-qr data-dm-view>Show Qr Code</button>
+        <a class="dm-card__btn dm-card__btn--open" href="${esc(DM_VCARD.image)}" target="_blank" rel="noopener" aria-label="Open the image of the Personal VCard">Open</a>
         <a class="dm-card__btn dm-card__btn--download" href="${esc(DM_VCARD.vcf)}" download="diegonmarcos-contact.vcf" aria-label="Download the Personal VCard (.vcf)">Download</a>
-        <a class="dm-card__btn dm-card__btn--open" href="${esc(DM_VCARD.vcf)}" target="_blank" rel="noopener" aria-label="Open the Personal VCard to add the contact">Open</a>
-        <button type="button" class="dm-card__btn dm-card__btn--qr" aria-expanded="false" aria-controls="${id}" data-dm-qr data-dm-view>View</button>
+        <button type="button" class="dm-card__btn dm-card__btn--copy" data-dm-copy aria-label="Copy the Personal VCard contact">Copy</button>
       </div>
       <div class="dm-card__qr" id="${id}" hidden></div>
     </article>`;
@@ -3400,15 +3405,16 @@ function renderDMs(): void {
       qrBox.hidden = !open;
       qrBtn.setAttribute('aria-expanded', String(open));
       const isView = qrBtn.hasAttribute('data-dm-view');
-      qrBtn.textContent = open ? (isView ? 'Hide' : 'Hide QR code') : (isView ? 'View' : 'Show QR code');
+      qrBtn.textContent = open ? (isView ? 'Hide Qr Code' : 'Hide QR code') : (isView ? 'Show Qr Code' : 'Show QR code');
     });
+    const copyText = card.dataset.copy ?? url.replace(/^mailto:/, '');
     const copyBtn = card.querySelector('[data-dm-copy]') as HTMLButtonElement | null;
     copyBtn?.addEventListener('click', async () => {
       let ok = true;
-      try { await navigator.clipboard.writeText(url.replace(/^mailto:/, '')); }
+      try { await navigator.clipboard.writeText(copyText); }
       catch {
         const t = document.createElement('textarea');
-        t.value = url.replace(/^mailto:/, ''); document.body.appendChild(t); t.select();
+        t.value = copyText; document.body.appendChild(t); t.select();
         try { ok = document.execCommand('copy'); } catch { ok = false; }
         t.remove();
       }

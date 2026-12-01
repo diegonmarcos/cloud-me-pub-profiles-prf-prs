@@ -13,9 +13,10 @@ const distDir = path.resolve(arg('--dist', path.join(__dirname, 'dist')));
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' };
 // #2003 every DISTINCT channel once, under its type group (the duplicated trailing Mail was removed on the owner's order); the Personal VCard group is on top.
 const VCF = 'https://linktree.diegonmarcos.com/public/diegonmarcos-contact.vcf';
+const VCARD_IMG = 'https://linktree.diegonmarcos.com/public/qr-code-diegonmarcos-vcf.png';   // #2007 Open on the Personal VCard card shows the IMAGE
 const GROUPS = [
   ['vcard', [['Personal VCard', VCF]]],
-  ['email', [['Mail', 'mailto:me@diegonmarcos.com'], ['mailMe', 'mailto:me@diegonmarcos.com']]],
+  ['email', [['Mail', 'mailto:me@diegonmarcos.com'], ['mailMe', 'mailto:42@diegonmarcos.com']]],
   ['instant', [['Wapp0', 'https://wa.me/34680614213'], ['Wapp1', 'https://wa.me/4915176069920'], ['Telegram', 'https://t.me/diegonmarcos'], ['Viber', 'viber://chat?number=%2B4915176069920'], ['Matrix', 'https://matrix.to/#/@diegonmarcos:matrix.org']]],
   ['social', [['igDM', 'https://ig.me/m/diegonmarcos'], ['XDM', 'https://x.com/messages/compose?recipient_id=171055690'], ['LinkedinDM', 'https://linkedin.com/in/diegonmarcos']]],
   ['legacy', [['ICQ', 'https://icq.com/chat']]],
@@ -45,11 +46,13 @@ const EXPECTED = GROUPS.flatMap(([g, items]) => items.map(([n, u]) => [g, n, u])
     const got = await c.getAttribute('data-channel'); if (got !== name) { bad.push(`card ${i} is ${got}, want ${name}`); continue; }
     const inGroup = await c.evaluate(el => el.closest('section.dms-group').dataset.group); if (inGroup !== grp) bad.push(`${name} is under ${inGroup}, want ${grp}`);
     const open = await c.$('a.dm-card__btn--open'), qrBtn = await c.$('button[data-dm-qr]');
-    if (!open) { bad.push(`${name}: no Open link`); } else if ((await open.getAttribute('href')) !== url) bad.push(`${name}: Open is ${await open.getAttribute('href')}, want ${url}`);
+    const want = grp === 'vcard' ? VCARD_IMG : url;
+    if (!open) { bad.push(`${name}: no Open link`); } else if ((await open.getAttribute('href')) !== want) bad.push(`${name}: Open is ${await open.getAttribute('href')}, want ${want}`);
     if (grp === 'vcard') {
       const dl = await c.$('a.dm-card__btn--download');
       if (!dl) bad.push(`${name}: no Download`); else if ((await dl.getAttribute('href')) !== VCF || (await dl.getAttribute('download')) === null) bad.push(`${name}: Download is not the .vcf with a download attribute`);
-      if (!qrBtn || !/View/.test(await qrBtn.textContent())) bad.push(`${name}: no View button`);
+      const btns = await c.$$eval('.dm-card__actions > .dm-card__btn', bs => bs.map(b => b.textContent.trim()));   // #2007 exactly four, in this order
+      if (JSON.stringify(btns) !== JSON.stringify(['Show Qr Code', 'Open', 'Download', 'Copy'])) bad.push(`${name}: buttons are ${btns}, want Show Qr Code | Open | Download | Copy`);
     } else if (!qrBtn || !/QR/.test(await qrBtn.textContent())) bad.push(`${name}: no Show QR code button`);
     if (!qrBtn) continue;
     if (await c.$('svg.dm-card__qr-svg')) bad.push(`${name}: QR drawn before the button was pressed`);
