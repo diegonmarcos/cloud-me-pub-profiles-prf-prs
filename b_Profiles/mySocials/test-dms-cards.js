@@ -13,7 +13,7 @@ const distDir = path.resolve(arg('--dist', path.join(__dirname, 'dist')));
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' };
 // #2003 every DISTINCT channel once, under its type group (the duplicated trailing Mail was removed on the owner's order); the Personal VCard group is on top.
 const VCF = 'https://linktree.diegonmarcos.com/public/diegonmarcos-contact.vcf';
-const VCARD_IMG = 'https://linktree.diegonmarcos.com/public/qr-code-diegonmarcos-vcf.png';   // #2007 Open on the Personal VCard card shows the IMAGE
+const VCARD_IMG = 'https://linktree.diegonmarcos.com/vcard-personal.html';   // #2007 Open on the Personal VCard card shows the vCard CARD (not the QR png)
 const GROUPS = [
   ['vcard', [['Personal VCard', VCF]]],
   ['email', [['Mail', 'mailto:me@diegonmarcos.com'], ['mailMe', 'mailto:42@diegonmarcos.com']]],

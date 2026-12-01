@@ -3299,8 +3299,8 @@ const DM_VCARD = {
   label: 'Personal VCard', icon: '📇',
   vcf: 'https://linktree.diegonmarcos.com/public/diegonmarcos-contact.vcf',
   page: 'https://linktree.diegonmarcos.com/vcard-personal.html',
-  // #2007 Open shows the IMAGE of the digital vCard (the rendered vCard QR card image), not a mailto or the .vcf.
-  image: 'https://linktree.diegonmarcos.com/public/qr-code-diegonmarcos-vcf.png',
+  // #2007 Open shows the digital vCard CARD (the rendered business-card view), not a mailto, the .vcf or the bare QR png.
+  image: 'https://linktree.diegonmarcos.com/vcard-personal.html',
   // #2007 Copy puts the contact itself (not a link) on the clipboard.
   text: 'Diego Coelho Marcos\n+34 634 76 98 33\nme@diegonmarcos.com\nHarzer Straße 42, Berlin, Germany\nhttps://linktree.diegonmarcos.com\nhttps://t.me/diegonmarcos\nhttps://api.whatsapp.com/send?phone=34634769833\nhttps://diegonmarcos.com',
 };
