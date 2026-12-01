@@ -59,7 +59,7 @@ const SKIP = /(fonts\.googleapis\.com|fonts\.gstatic\.com|analytics\.diegonmarco
         for (const i of imgs) {
           const s = i.currentSrc || i.getAttribute('src') || '';
           if (i.getAttribute('data-fb') === 'done') o.placeholder.push(i.getAttribute('data-fb-src') || s.slice(0, 80));
-          else if (i.complete && i.naturalWidth === 0) o.broken.push(s.slice(0, 160) || '(no src)');
+          else if (i.complete && i.naturalWidth === 0 && s) o.broken.push(s.slice(0, 160)); // #2013 an <img> with no src is an empty placeholder (articles.html hidden modal image, published verbatim), not a broken thumbnail
           if (/\.(mp4|webm|mov)(\?|$)/i.test(s)) o.videoAsImg.push(s.slice(0, 160));
           if ((i.getAttribute('data-mt') === '1' || /mt-[0-9a-f]{12}\.webp/.test(s)) && (!i.getAttribute('width') || !i.getAttribute('height'))) o.noDim.push(s.slice(0, 100));
           if (!i.complete && s && i.checkVisibility && i.checkVisibility()) { const r = i.getBoundingClientRect(); if (r.right > 0 && r.left < innerWidth) o.pending.push(s.slice(0, 160)); } // off-screen in a horizontal strip: lazy, loads on swipe
