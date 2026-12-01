@@ -13,8 +13,7 @@
     "social-photo-3.jpg",
     "social-photo-4.jpg",
     "social-photo-5.jpg",
-    "social-photo-6.jpg",
-    "social-photo-7.jpg"
+    "social-photo-6.jpg"
   ],
   "bio": [
     "Spanish and Brazilian roots, Asian soul, Berlin vibes",

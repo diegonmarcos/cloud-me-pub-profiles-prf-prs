@@ -32,14 +32,11 @@ input,textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--line);
 </head>
 <body>
 <header><span id="title"></span> <span class="pct" id="pct"></span></header>
-<nav role="tablist"><button role="tab" id="t-edit" aria-selected="false">Edit</button><button role="tab" id="t-view" aria-selected="true">View</button></nav>
 <main id="app"></main>
 <script src="data-social.json.js"></script>
 <script>
 (function(){
-  var KEY="social-profile-edits";
   var base=globalThis.PORTAL_DATA.social, d=JSON.parse(JSON.stringify(base));
-  try{var s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s) d=Object.assign(d,s);}catch(e){}
   var app=document.getElementById("app");
   function el(t,c,h){var e=document.createElement(t); if(c)e.className=c; if(h!=null)e.textContent=h; return e;}
   function filled(k){var v=d[k]; return Array.isArray(v)?v.length>0:v&&typeof v==="object"?Object.keys(v).length>0:v!==undefined&&v!==""&&v!==null;}
@@ -60,20 +57,6 @@ input,textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--line);
     var ic=el("div","card");ic.appendChild(el("small",null,"Interests"));var ch=el("div","chips");d.interests.forEach(function(i){ch.appendChild(el("span","chip",i));});ic.appendChild(ch);app.appendChild(ic);
     var tc=el("div","card");tc.appendChild(el("small",null,"Travel"));tc.appendChild(el("p",null,d.travel.cities+" cities — "+d.travel.note));app.appendChild(tc);
   }
-  function edit(){
-    app.textContent="";var card=el("div","card");
-    function field(lbl,get,set,multi){card.appendChild(el("label",null,lbl));var i=el(multi?"textarea":"input");if(multi)i.rows=4;i.value=get();i.addEventListener("input",function(){set(i.value);save();header();});card.appendChild(i);}
-    field("Name",function(){return d.name;},function(v){d.name=v;});
-    field("Age",function(){return d.age;},function(v){d.age=parseInt(v,10)||"";});
-    field("Bio (one bullet per line)",function(){return d.bio.join("\n");},function(v){d.bio=v.split("\n").filter(Boolean);},true);
-    field("Interests (comma separated)",function(){return d.interests.join(", ");},function(v){d.interests=v.split(",").map(function(s){return s.trim();}).filter(Boolean);});
-    d.facts.forEach(function(f){field(f.label,function(){return f.value;},function(v){f.value=v;});});
-    var b=el("button","btn","Export JSON");b.addEventListener("click",function(){var a=el("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:"application/json"}));a.download="social.json";a.click();});card.appendChild(b);
-    app.appendChild(card);
-  }
-  function save(){localStorage.setItem(KEY,JSON.stringify(d));}
-  function tab(w){document.getElementById("t-edit").setAttribute("aria-selected",w==="edit");document.getElementById("t-view").setAttribute("aria-selected",w==="view");(w==="edit"?edit:view)();}
-  document.getElementById("t-edit").onclick=function(){tab("edit");};document.getElementById("t-view").onclick=function(){tab("view");};
   header();view();
 })();
 </script>
