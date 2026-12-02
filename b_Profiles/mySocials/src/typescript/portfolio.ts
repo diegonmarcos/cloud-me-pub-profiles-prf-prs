@@ -9,7 +9,7 @@ type Entry = { id: string; group: string; label: string; visibility: 'here' | 'p
   target: string; body: string; line: string; name?: string; note?: string; fact?: { count?: number; text?: string; unit: string };
   feeds?: Dict[]; collection?: Dict[] };
 type Frame = { w: number; h: number; cx: number; cy: number; r: number };
-type Scene = { select(id: string): void; focus(group: string): void; resize(): void; setActive(on: boolean): void };
+type Scene = { select(id: string): void; focus(group: string): void; resize(): void; setActive(on: boolean): void; stats(): Dict };
 
 const D: Dict = (globalThis as any).PORTAL_DATA['portfolio-data'];
 const L: Dict = D.labels;
@@ -79,6 +79,7 @@ function ink(hex: string): string {
 let selected = 'personal-hub';
 let activeGroup = groups[0].id;
 let scene: Scene | null = null;
+(globalThis as any).PORTFOLIO_STATS = (): Dict | null => (scene ? scene.stats() : null);
 
 function select(id: string, fromScene = false): void {
   const e = byId[id];

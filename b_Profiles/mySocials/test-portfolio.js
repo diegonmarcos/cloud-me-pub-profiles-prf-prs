@@ -66,8 +66,14 @@ const bad = [];
     if ((await mode(pg)) !== '3d') bad.push(`default: 3D did not start (mode ${await mode(pg)}: ${await pg.$eval('#pf-reason', e => e.textContent)})`);
     else {
       await pg.waitForTimeout(1200);
-      const lit = await pg.evaluate(() => { const c = document.getElementById('pf-canvas'), t = document.createElement('canvas'); t.width = 64; t.height = 64; const g = t.getContext('2d'); g.drawImage(c, 0, 0, 64, 64); const d = g.getImageData(0, 0, 64, 64).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 8) n++; return n; }).catch(() => -1);
-      if (lit === 0) bad.push('default: the 3D canvas is empty');
+      const st = await pg.evaluate(() => window.PORTFOLIO_STATS && window.PORTFOLIO_STATS());
+      if (!st || !(st.frames > 2) || !(st.triangles > 500)) bad.push(`default: the 3D scene is not drawing (${JSON.stringify(st)})`);
+      else if (st.ratio > 2) bad.push(`default: the pixel ratio is not capped (${st.ratio})`);
+      // off screen = paused: scroll the hero away, the loop must stop; back, it runs again
+      await pg.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' })); await pg.waitForTimeout(700);
+      if ((await pg.evaluate(() => window.PORTFOLIO_STATS().running))) bad.push('default: the 3D loop keeps running with the hero off screen');
+      await pg.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await pg.waitForTimeout(700);
+      if (!(await pg.evaluate(() => window.PORTFOLIO_STATS().running))) bad.push('default: the 3D loop did not resume when the hero came back');
     }
     // a device entry in a browser: explained, never navigated
     const dev = ENTRIES.find(e => e.visibility === 'device');

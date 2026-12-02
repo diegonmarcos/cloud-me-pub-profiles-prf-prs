@@ -375,14 +375,14 @@ function mount(o: Opts): Dict {
   }
 
   // ── the loop: only while wanted, visible and on screen ──
-  let active = true, onScreen = true, raf = 0, last = 0, frames = 0, slowMs = 0, stage = 0, lost = false;
+  let active = true, onScreen = true, raf = 0, last = 0, frames = 0, slowMs = 0, stage = 0, lost = false, drawn = 0, tris = 0;
   const loop = (t: number): void => {
     raf = requestAnimationFrame(loop);
     const ms = last ? t - last : 16;
     last = t;
     update(Math.min(0.05, ms / 1000));
     renderer.render(scene, camera);
-    frames++;
+    frames++; drawn++; tris = renderer.info.render.triangles;
     if (frames > 30) slowMs += ms;
     if (frames === 120) {
       const avg = slowMs / 90;
@@ -413,6 +413,8 @@ function mount(o: Opts): Dict {
     focus: (gid: string): void => { const i = (D.groups as Dict[]).findIndex(g => g.id === gid); if (i >= 0) { focus = i; retarget(); } },
     resize,
     setActive: (on: boolean): void => { active = on; run(); },
+    // what the guard reads: frames drawn so far, triangles in the last one, the pixel ratio in use and whether the loop is running
+    stats: (): Dict => ({ frames: drawn, triangles: tris, ratio, running: !!raf, stage }),
   };
 }
 
