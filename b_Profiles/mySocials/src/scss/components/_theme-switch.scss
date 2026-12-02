@@ -82,3 +82,9 @@
   opacity: 0.4;
   font-size: 0.7rem;
 }
+
+// #2023 (the #2021 convention, now for EVERY page): inside the Cloud Me app the native nav already exists, so the site's floating
+// nav and its home button are not drawn over the page. main.ts sets html.is-embedded when the page is asked for with ?embed= or
+// ?nav= (the app's embed URLs) or runs in an Android WebView.
+html.is-embedded .theme-switch,
+html.is-embedded .theme-switch__home { display: none !important; }

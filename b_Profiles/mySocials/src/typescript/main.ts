@@ -3563,6 +3563,9 @@ function initThemeSwitcher(): void {
 // ─── INIT ───────────────────────────────────────────────────────────────────
 
 function init(): void {
+  // #2023 embedded (the Cloud Me app's WebView, or any embed URL with ?embed= / ?nav=): the site's floating nav is not drawn on any page
+  // (CSS: html.is-embedded .theme-switch). Set first, before any view renders.
+  if (/[?&](nav|embed)=/.test(location.search) || /; wv\)/.test(navigator.userAgent)) document.documentElement.classList.add('is-embedded');
   const urlTheme = themeFromFilename();
   if (urlTheme) document.documentElement.setAttribute('data-theme', urlTheme);
 

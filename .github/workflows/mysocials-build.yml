@@ -12,7 +12,7 @@ on:
             'b_Profiles/mySocials/src/data/data-*.json.js', 'b_Profiles/mySocials/test-media-render.js', 'b_Profiles/mySocials/src/dms.html', 'b_Profiles/mySocials/src/articles.html', 'b_Profiles/mySocials/src/scss/**',
             'b_Profiles/mySocials/test-dms-cards.js', '.github/workflows/mysocials-build.yml',
             'b_Profiles/mySocials/src/portfolio.html', 'b_Profiles/mySocials/src/data/portfolio.json', 'b_Profiles/mySocials/src/data/*.json',
-            'b_Profiles/mySocials/gen-portfolio.py', 'b_Profiles/mySocials/test-portfolio.js']
+            'b_Profiles/mySocials/gen-portfolio.py', 'b_Profiles/mySocials/test-portfolio.js', 'b_Profiles/mySocials/test-views.js', 'b_Profiles/mySocials/src/*.html']
   workflow_dispatch:
 permissions:
   contents: write
@@ -53,6 +53,8 @@ jobs:
           # #2013 the Articles page (owner's GONZO archive, verbatim) ships to dist/ and must stay byte-identical to its source
           cp src/articles.html dist/articles.html && cmp src/articles.html dist/articles.html
           npx sass --no-source-map src/scss/theme-dms.scss dist/style-dms.css
+          # #2023 the shared sheet ships from its source too (it was a hand-built file: the Theater view had no display rule in it)
+          npx sass --no-source-map --style=compressed src/scss/main.scss dist/style.css
           python3 sw-rehash.py
       # #2020 the Personal portfolio (portfolio.html): its data is resolved from the published data files (gen-portfolio.py, stale = red),
       # the page script and the lazy 3D script are two bundles (three.js 0.162.0, pinned above, is only in the second), one stylesheet,
@@ -85,6 +87,18 @@ jobs:
           PY
           for m in drop leak contact; do
             if node test-portfolio.js --dist "$RUNNER_TEMP/pf-$m"; then echo "portfolio guard stayed green on mutation $m"; exit 1; fi
+            echo "mutation $m went red, as required"
+          done
+      - name: Views guard on the built dist (#2023, every page shows its own view, not empty; no site nav when embedded)
+        run: node test-views.js
+      - name: Views mutation, the guard must go red when a page's view has no display rule and when the embedded view draws the nav
+        run: |
+          for m in hidden nav; do rm -rf "$RUNNER_TEMP/views-$m" && cp -r dist "$RUNNER_TEMP/views-$m"; done
+          sed -i 's/html\[data-theme=theater\] \.view--theater{display:block}//' "$RUNNER_TEMP/views-hidden/style.css"
+          sed -i 's/html\.is-embedded \.theme-switch/html.is-embeddedx .theme-switch/g' "$RUNNER_TEMP/views-nav/style.css"
+          for m in hidden nav; do
+            cmp -s dist/style.css "$RUNNER_TEMP/views-$m/style.css" && { echo "mutation $m did not apply"; exit 2; }
+            if node test-views.js --dist "$RUNNER_TEMP/views-$m" --only theater.html; then echo "views guard stayed green on mutation $m"; exit 1; fi
             echo "mutation $m went red, as required"
           done
       - name: Render guard on the built dist
