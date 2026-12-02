@@ -122,6 +122,38 @@
       "output": "style-facebook-diegonmarcos.css"
     },
     {
+      "_doc": "#2020 Personal portfolio (portfolio.html, embedded by Cloud Me > Pers > Personal): one stylesheet, the page bundle (no three.js in it) and the 3D bundle it loads lazily (three 0.162.0, the version the rest of the site bundles; never a runtime CDN). Content is declared in src/data/portfolio.json and resolved against the published data files by gen-portfolio.py (src/data/portfolio-data.json). Guard: test-portfolio.js (mysocials-build.yml). Licences: LICENSES-portfolio.md.",
+      "mod": "sass",
+      "input": "src/scss/theme-portfolio.scss",
+      "output": "style-portfolio.css"
+    },
+    {
+      "mod": "esbuild",
+      "input": "src/typescript/portfolio.ts",
+      "output": "portfolio.js",
+      "format": "iife",
+      "target": "es2020"
+    },
+    {
+      "mod": "esbuild",
+      "input": "src/typescript/portfolio-3d.ts",
+      "output": "portfolio-3d.js",
+      "format": "iife",
+      "target": "es2020"
+    },
+    {
+      "_doc": "#2020 the portfolio's display face (Instrument Serif, SIL OFL 1.1, src/fonts/OFL.txt), self-hosted.",
+      "mod": "copy",
+      "files": "*.woff2",
+      "from": "src/fonts"
+    },
+    {
+      "_doc": "#2020 the portfolio portrait (cut from the profile photo by gen-portfolio.py).",
+      "mod": "copy",
+      "files": "portfolio-portrait.webp",
+      "from": "src/media"
+    },
+    {
       "mod": "esbuild",
       "input": "src/typescript/main.ts",
       "output": "script.js",
