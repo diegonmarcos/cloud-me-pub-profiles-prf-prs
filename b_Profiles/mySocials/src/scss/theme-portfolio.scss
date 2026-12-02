@@ -123,8 +123,8 @@ html:not([data-mode="3d"]) .pf-canvas { pointer-events: none; }
 .pf-badge { display: inline-flex; align-items: center; gap: 6px; color: var(--faint); white-space: nowrap; }
 .pf-badge svg { width: 11px; height: 11px; flex: none; }
 
-.pf-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
-.pf-hint { color: var(--faint); }
+.pf-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 10px; }
+.pf-hint { flex: 1 1 150px; color: var(--faint); }
 .pf-toggle { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 12px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--ink); background: rgba(11, 4, 20, 0.55); }
 .pf-toggle::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--dim); }
 .pf-toggle[aria-pressed="true"]::before { background: #79e2c0; border-color: #79e2c0; box-shadow: 0 0 10px #79e2c0; }

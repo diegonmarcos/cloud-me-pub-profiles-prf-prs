@@ -66,7 +66,7 @@
       "numeral": "I",
       "line": "Who I am, in every form I have kept.",
       "hue": "#b9a2ff",
-      "radius": 1.12,
+      "radius": 1.28,
       "tilt": -16
     },
     {
@@ -75,7 +75,7 @@
       "numeral": "II",
       "line": "What is done, and what is next.",
       "hue": "#79e2c0",
-      "radius": 1.62,
+      "radius": 1.84,
       "tilt": -11
     },
     {
@@ -84,7 +84,7 @@
       "numeral": "III",
       "line": "What I keep coming back to.",
       "hue": "#f3b765",
-      "radius": 2.12,
+      "radius": 2.4,
       "tilt": -20
     },
     {
@@ -93,7 +93,7 @@
       "numeral": "IV",
       "line": "How to reach me.",
       "hue": "#ff9fb4",
-      "radius": 0.64,
+      "radius": 0.76,
       "tilt": -24
     }
   ],

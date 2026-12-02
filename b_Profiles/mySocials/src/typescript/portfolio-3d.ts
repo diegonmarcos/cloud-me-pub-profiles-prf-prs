@@ -15,12 +15,11 @@ import {
 
 type Dict = Record<string, any>;
 type Opts = { canvas: HTMLCanvasElement; tags: HTMLElement; data: Dict; bodies: { id: string; ring: number; angle: number }[]; rings: number[];
-  frame: () => { w: number; h: number; cx: number; cy: number; r: number }; reduced: boolean; auto: boolean;
+  frame: () => { w: number; h: number; cx: number; cy: number; r: number; squash: number }; reduced: boolean; auto: boolean;
   onSelect: (id: string) => void; onSlow: () => void; onLost: () => void; onReady: () => void };
 type Body = { id: string; ring: number; angle: number; node: Group; spin: Object3D; scale: number; tag: HTMLElement | null; pulse?: Mesh[] };
 
 const FOV = 30;
-const ELEVATION = Math.asin(0.42);
 const INCLINE = [[0.1, 0.04], [-0.07, -0.05], [0.13, 0.02], [-0.16, 0.08]];
 const SPEED = [0.05, -0.034, 0.024, 0.085];
 const SIZE = 0.82;
@@ -66,8 +65,10 @@ const BUILD: Record<string, (e: Dict, hue: Color, body: Body) => Object3D> = {
   records: e => {
     const rows = e.collection as Dict[], n = rows.length, g = new Group();
     const at = (i: number, o: Object3D, lift_ = 0): void => { const a = (i / n) * Math.PI * 2; o.position.set(Math.cos(a) * 0.11, (i - n / 2) * 0.012 + lift_, Math.sin(a) * 0.11); };
-    g.add(instanced(new CylinderGeometry(0.155, 0.155, 0.008, 40), solid('#1d1826', { flatShading: false, roughness: 0.3, metalness: 0.5 }), n, (i, o) => { at(i, o); return null; }));
-    g.add(instanced(new CylinderGeometry(0.06, 0.06, 0.01, 24), solid('#ffffff', { flatShading: false }), n, (i, o) => { at(i, o, 0.001); return lift(rows[i].color, 0.4); }));
+    // a record is dark by nature: the vinyl keeps a sheen, every disc gets its own label colour and a rim that catches the light
+    g.add(instanced(new CylinderGeometry(0.155, 0.155, 0.008, 40), solid('#3b3350', { flatShading: false, roughness: 0.22, metalness: 0.75, emissive: '#1c1530', emissiveIntensity: 0.9 }), n, (i, o) => { at(i, o); return null; }));
+    g.add(instanced(new CylinderGeometry(0.072, 0.072, 0.011, 24), solid('#ffffff', { flatShading: false, emissive: '#ffffff', emissiveIntensity: 0.08 }), n, (i, o) => { at(i, o, 0.001); return lift(rows[i].color, 0.5); }));
+    g.add(instanced(new TorusGeometry(0.155, 0.0035, 6, 40), solid('#cfc4ee', { flatShading: false, metalness: 0.6, roughness: 0.3 }), n, (i, o) => { at(i, o); o.rotation.x = Math.PI / 2; return null; }));
     g.rotation.x = 0.5;
     return g;
   },
@@ -266,8 +267,10 @@ function mount(o: Opts): Dict {
 
   // ── state ──
   let selected = 'personal-hub', focus = 0, follow = false;
-  let yaw = 0, yawV = 0, dist = 12, wantDist = 12, time = 0, scrollP = 0, elev = ELEVATION;
+  let yaw = 0, yawV = 0, dist = 12, wantDist = 12, time = 0, scrollP = 0, elev = 0.43;
   let f = o.frame();
+  let ELEVATION = Math.asin(f.squash);   // the still page draws its ellipses with the same squash
+  elev = ELEVATION;
   const look = new Vector3(), wantLook = new Vector3(), v = new Vector3();
   const bodyOf = (id: string): Body | undefined => bodies.find(b => b.id === id);
   const worldOf = (b: Body, out: Vector3): Vector3 => b.node.getWorldPosition(out);
@@ -276,6 +279,7 @@ function mount(o: Opts): Dict {
 
   function resize(): void {
     f = o.frame();
+    ELEVATION = Math.asin(f.squash);
     renderer.setSize(f.w, f.h, false);
     camera.aspect = f.w / f.h;
     camera.setViewOffset(f.w, f.h, f.w / 2 - f.cx, f.h / 2 - f.cy, f.w, f.h);
@@ -314,7 +318,7 @@ function mount(o: Opts): Dict {
     const k = still ? 1 : Math.min(1, dt * 2.4);
     look.lerp(wantLook, k);
     dist += (wantDist - dist) * k;
-    const wantElev = ELEVATION + scrollP * 0.75;
+    const wantElev = Math.min(1.45, ELEVATION + scrollP * 0.6);
     elev += (wantElev - elev) * (still ? 1 : Math.min(1, dt * 4));
     camera.position.set(look.x, look.y + Math.sin(elev) * dist, look.z + Math.cos(elev) * dist);
     camera.lookAt(look);

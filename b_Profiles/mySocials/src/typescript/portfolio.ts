@@ -8,7 +8,7 @@ type Dict = Record<string, any>;
 type Entry = { id: string; group: string; label: string; visibility: 'here' | 'public' | 'external' | 'device'; href?: string;
   target: string; body: string; line: string; name?: string; note?: string; fact?: { count?: number; text?: string; unit: string };
   feeds?: Dict[]; collection?: Dict[] };
-type Frame = { w: number; h: number; cx: number; cy: number; r: number };
+type Frame = { w: number; h: number; cx: number; cy: number; r: number; squash: number };
 type Scene = { select(id: string): void; focus(group: string): void; resize(): void; setActive(on: boolean): void; stats(): Dict };
 
 const D: Dict = (globalThis as any).PORTAL_DATA['portfolio-data'];
@@ -23,7 +23,9 @@ const $ = (id: string): HTMLElement => document.getElementById(id) as HTMLElemen
 const SVG = 'http://www.w3.org/2000/svg';
 const RINGS: number[] = groups.map(g => g.radius);
 const OUTER = Math.max(...RINGS);
-const SQUASH = 0.42;
+// how flat the orrery is seen: from well above on a tall phone screen (the orbits fill the height), lower on a wide one
+const squashNow = (): number => (innerHeight > innerWidth && innerWidth < 760 ? 0.68 : 0.42);
+let SQUASH = squashNow();
 const TILT: number[] = groups.map(g => g.tilt);
 const LOCK = '<svg class="pf-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor"/></svg>';
 
@@ -139,10 +141,11 @@ function bodies(): { e: Entry; ring: number; angle: number }[] {
   return out;
 }
 function frame(): Frame {
+  SQUASH = squashNow();
   const hero = ($('top')).getBoundingClientRect();
   const band = $('pf-band').getBoundingClientRect();
   return { w: hero.width, h: hero.height, cx: band.left - hero.left + band.width / 2, cy: band.top - hero.top + band.height / 2,
-    r: Math.max(90, Math.min(band.width * 0.46, (band.height * 0.5) / 0.6)) };
+    r: Math.max(90, Math.min(band.width * 0.47, (band.height * 0.5) / (SQUASH + 0.16))), squash: SQUASH };
 }
 function drawStill(): void {
   const f = frame();
@@ -169,7 +172,9 @@ function drawStill(): void {
     const x0 = RINGS[b.ring] * unit * Math.cos(b.angle), y0 = RINGS[b.ring] * unit * SQUASH * Math.sin(b.angle);
     const x = f.cx + x0 * Math.cos(t) - y0 * Math.sin(t), y = f.cy + x0 * Math.sin(t) + y0 * Math.cos(t);
     const g = s('g', { class: 'pf-node' + (b.e.visibility === 'device' ? ' is-device' : ''), 'data-entry': b.e.id, 'data-group': b.e.group, style: '--hue:' + groupOf(b.e).hue });
-    const right = x >= f.cx;
+    // the label sits on the outer side of its body, unless it would leave the frame: then it turns inward
+    const room = b.e.label.length * 7.4 + 16;
+    const right = x >= f.cx ? x + 11 + room <= f.w - 4 : x - 11 - room < 4;
     const text = s('text', { x: x + (right ? 11 : -11), y: y + 4, 'text-anchor': right ? 'start' : 'end' });
     text.textContent = b.e.label;
     g.append(s('circle', { class: 'halo', cx: x, cy: y, r: 10 }), s('circle', { class: 'dot', cx: x, cy: y, r: 5 }), text, s('circle', { class: 'hit', cx: x, cy: y, r: 20 }));
