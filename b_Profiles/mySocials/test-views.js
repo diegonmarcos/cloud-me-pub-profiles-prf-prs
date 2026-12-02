@@ -14,7 +14,7 @@ const distDir = path.resolve(arg('--dist', path.join(__dirname, 'dist')));
 const only = arg('--only', ''), shots = arg('--shots', ''), remote = arg('--base', '');
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.mp4': 'video/mp4' };
 // the view a theme shows, where it is not .view--<theme>
-const VIEW = { 'facebook-diegonmarcos': '.view--facebook', dms: '.view--dms' };
+const VIEW = { 'facebook-diegonmarcos': '.view--facebook', dms: '.view--dms', portfolio: '#pf-main' };   // the portfolio is one page, not a themed view
 const viewOf = t => VIEW[t] || (t.startsWith('instagram') ? '.view--instagram' : '.view--' + t);
 (async () => {
   const pages = fs.readdirSync(distDir).filter(f => f.endsWith('.html') && (!only || f === only)).sort();
