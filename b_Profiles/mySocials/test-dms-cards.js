@@ -4,6 +4,8 @@
  * a "Show QR code" button and an "Open" link. Open is the channel's deep link and the QR the button reveals DECODES (jsQR) to that same link.
  * The expected list is independent of the page source: a dropped channel, a mis-grouped one, a changed link, a broken VCard action or a QR of
  * something else is red.
+ * #2021: every card has exactly Open | QR Code | Copy in that order (the VCard adds Download fourth), Open is the only filled (primary)
+ * action, Copy takes the channel URL, the QR label never changes, and with ?nav= / ?embed= (the app's view) the site's floating nav is not drawn.
  * Usage: node test-dms-cards.js [--dist DIR] [--shot FILE] [--shot-qr FILE]   (needs playwright and jsqr)  Default dist: ./dist */
 const fs = require('fs'), path = require('path'), http = require('http');
 const { chromium } = require('playwright');
@@ -31,7 +33,7 @@ const EXPECTED = GROUPS.flatMap(([g, items]) => items.map(([n, u]) => [g, n, u])
   }).listen(0);
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch(); const bad = [];
-  const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 2, serviceWorkers: 'block' });
+  const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 2, serviceWorkers: 'block', permissions: ['clipboard-read', 'clipboard-write'] });
   await ctx.route(/analytics\.diegonmarcos\.com|fonts\.(googleapis|gstatic)\.com/, r => r.abort());   // third parties are not under test
   const pg = await ctx.newPage();
   pg.on('pageerror', e => bad.push('page error: ' + String(e).slice(0, 120)));
@@ -48,16 +50,30 @@ const EXPECTED = GROUPS.flatMap(([g, items]) => items.map(([n, u]) => [g, n, u])
     const open = await c.$('a.dm-card__btn--open'), qrBtn = await c.$('button[data-dm-qr]');
     const want = grp === 'vcard' ? VCARD_IMG : url;
     if (!open) { bad.push(`${name}: no Open link`); } else if ((await open.getAttribute('href')) !== want) bad.push(`${name}: Open is ${await open.getAttribute('href')}, want ${want}`);
+    // #2021 every card: exactly Open | QR Code | Copy, in that order, one spelling; the VCard keeps Download as a fourth after them
+    const btns = await c.$$eval('.dm-card__actions > .dm-card__btn', bs => bs.map(b => b.textContent.trim()));
+    const wantBtns = grp === 'vcard' ? ['Open', 'QR Code', 'Copy', 'Download'] : ['Open', 'QR Code', 'Copy'];
+    if (JSON.stringify(btns) !== JSON.stringify(wantBtns)) bad.push(`${name}: buttons are ${btns.join(' | ')}, want ${wantBtns.join(' | ')}`);
+    const filled = await c.$$eval('.dm-card__actions > .dm-card__btn', bs => { const surface = getComputedStyle(bs[bs.length > 2 ? 2 : 0]).backgroundColor; return bs.map(b => getComputedStyle(b).backgroundColor !== surface && getComputedStyle(b).backgroundColor !== 'rgba(0, 0, 0, 0)'); });
+    if (JSON.stringify(filled.slice(0, 3)) !== '[true,false,false]' || filled.slice(3).some(Boolean)) bad.push(`${name}: Open is not the one primary (filled) action: ${filled}`);
     if (grp === 'vcard') {
       const dl = await c.$('a.dm-card__btn--download');
       if (!dl) bad.push(`${name}: no Download`); else if ((await dl.getAttribute('href')) !== VCF || (await dl.getAttribute('download')) === null) bad.push(`${name}: Download is not the .vcf with a download attribute`);
-      const btns = await c.$$eval('.dm-card__actions > .dm-card__btn', bs => bs.map(b => b.textContent.trim()));   // #2007 exactly four, in this order
-      if (JSON.stringify(btns) !== JSON.stringify(['Show Qr Code', 'Open', 'Download', 'Copy'])) bad.push(`${name}: buttons are ${btns}, want Show Qr Code | Open | Download | Copy`);
-    } else if (!qrBtn || !/QR/.test(await qrBtn.textContent())) bad.push(`${name}: no Show QR code button`);
+    }
+    // Copy puts the channel's URL on the clipboard (a mail channel: its address; the VCard: the card page Open shows)
+    const wantCopy = grp === 'vcard' ? VCARD_IMG : url.replace(/^mailto:/, '');
+    const copyBtn = await c.$('button[data-dm-copy]');
+    if (!copyBtn) bad.push(`${name}: no Copy button`); else {
+      await copyBtn.click(); await pg.waitForFunction(el => el.dataset.copied !== undefined, c, { timeout: 3000 }).catch(() => {});
+      const copied = await c.getAttribute('data-copied'), clip = await pg.evaluate(() => navigator.clipboard.readText()).catch(() => null);
+      if (copied !== wantCopy) bad.push(`${name}: Copy took ${copied}, want ${wantCopy}`);
+      if (clip !== null && clip !== wantCopy) bad.push(`${name}: the clipboard holds ${clip}, want ${wantCopy}`);
+    }
     if (!qrBtn) continue;
     if (await c.$('svg.dm-card__qr-svg')) bad.push(`${name}: QR drawn before the button was pressed`);
     await qrBtn.click();
     if ((await qrBtn.getAttribute('aria-expanded')) !== 'true') bad.push(`${name}: aria-expanded not true after the button`);
+    if ((await qrBtn.textContent()).trim() !== 'QR Code') bad.push(`${name}: the QR button reads ${(await qrBtn.textContent()).trim()} once open, want QR Code`);
     const svg = await c.$('svg.dm-card__qr-svg'); if (!svg) { bad.push(`${name}: no QR after pressing the button`); continue; }
     const px = await pg.evaluate(async el => {
       const x = new XMLSerializer().serializeToString(el), img = new Image();
@@ -68,10 +84,21 @@ const EXPECTED = GROUPS.flatMap(([g, items]) => items.map(([n, u]) => [g, n, u])
     const dec = jsQR(Uint8ClampedArray.from(px.data), px.n, px.n);
     if (!dec) bad.push(`${name}: the QR does not decode`); else if (dec.data !== url) bad.push(`${name}: the QR encodes ${dec.data}, want ${url}`);
   }
+  // #2021 the site's floating nav: drawn on the public page, NOT drawn (so never over a card) in the embedded view the app loads
+  const navShown = () => pg.evaluate(() => { const n = document.querySelector('.theme-switch'); return !!n && getComputedStyle(n).display !== 'none' && n.getBoundingClientRect().height > 0; });
+  const covered = () => pg.evaluate(() => [...document.querySelectorAll('.dm-card')].filter(card => { const r = card.getBoundingClientRect(); const y = Math.min(innerHeight - 2, r.bottom - 4); if (r.bottom < 0 || r.top > innerHeight || y < r.top) return false; const e = document.elementFromPoint(r.left + r.width / 2, y); return !!e && !!e.closest('.theme-switch'); }).length);
+  if (!(await navShown())) bad.push('the public page lost the site nav');
+  for (const q of ['?nav=profiles', '?embed=1']) {
+    await pg.goto(base + 'dms.html' + q, { waitUntil: 'domcontentloaded', timeout: 30000 }); await pg.waitForSelector('.dm-card', { timeout: 10000 }).catch(() => bad.push(`no .dm-card rendered with ${q}`));
+    if (await navShown()) bad.push(`embedded (${q}): the site's floating nav is drawn`);
+    for (const y of [0, 400, 900, 1600, 99999]) { await pg.evaluate(v => scrollTo(0, v), y); const n = await covered(); if (n) bad.push(`embedded (${q}): the floating nav covers ${n} card(s) at scroll ${y}`); }
+    if ((await pg.$$('.dm-card')).length !== EXPECTED.length) bad.push(`embedded (${q}): ${(await pg.$$('.dm-card')).length} cards, want ${EXPECTED.length}`);
+  }
+  await pg.goto(base + 'dms.html?nav=profiles', { waitUntil: 'domcontentloaded' }); await pg.waitForSelector('.dm-card', { timeout: 10000 }).catch(() => {});
   const shot = arg('--shot', ''), shotQr = arg('--shot-qr', '');
   if (shot) { await pg.evaluate(() => scrollTo(0, 0)); await pg.screenshot({ path: shot, fullPage: false }); }
-  if (shotQr) { await pg.evaluate(() => document.querySelector('.dm-card[data-channel="Telegram"]').scrollIntoView({ block: 'center' })); await pg.screenshot({ path: shotQr }); }
+  if (shotQr) { await pg.evaluate(() => { const c = document.querySelector('.dm-card[data-channel="Telegram"]'); c.querySelector('[data-dm-qr]').click(); c.scrollIntoView({ block: 'center' }); }); await pg.screenshot({ path: shotQr }); }
   await browser.close(); server.close();
-  console.log(bad.length ? 'FAIL\n' + bad.map(b => '  - ' + b).join('\n') : `PASS: ${EXPECTED.length} cards in typed groups, the VCard with Download + Open + View, every QR decodes to its link`);
+  console.log(bad.length ? 'FAIL\n' + bad.map(b => '  - ' + b).join('\n') : `PASS: ${EXPECTED.length} cards in typed groups, every card Open | QR Code | Copy (the VCard + Download), Copy takes the URL, every QR decodes to its link, no floating nav when embedded`);
   process.exit(bad.length ? 1 : 0);
 })();

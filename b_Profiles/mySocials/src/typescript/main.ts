@@ -3299,11 +3299,15 @@ const DM_VCARD = {
   label: 'Personal VCard', icon: '📇',
   vcf: 'https://linktree.diegonmarcos.com/public/diegonmarcos-contact.vcf',
   page: 'https://linktree.diegonmarcos.com/vcard-personal.html',
+  sub: 'Save Diego as a contact',
   // #2007 Open shows the digital vCard CARD (the rendered business-card view), not a mailto, the .vcf or the bare QR png.
   image: 'https://linktree.diegonmarcos.com/vcard-personal.html',
   // #2007 Copy puts the contact itself (not a link) on the clipboard.
   text: 'Diego Coelho Marcos\n+34 634 76 98 33\nme@diegonmarcos.com\nHarzer Straße 42, Berlin, Germany\nhttps://linktree.diegonmarcos.com\nhttps://t.me/diegonmarcos\nhttps://api.whatsapp.com/send?phone=34634769833\nhttps://diegonmarcos.com',
 };
+
+// #2021 the page's own words, one spelling each, in one place (every card draws its buttons from these).
+const DM_LABELS = { title: 'DMs', subtitle: 'All channels to reach Diego', open: 'Open', qr: 'QR Code', copy: 'Copy', download: 'Download', scan: 'Scan to open', view: 'Open the VCard page', jump: 'Channel groups', total: 'channels' };
 
 // The QR as an inline SVG: dark modules on a white panel with a 4-module quiet zone (scans in light and dark mode alike).
 function dmQrSvg(text: string, label: string): string {
@@ -3328,65 +3332,59 @@ function renderDMs(): void {
   // What the card shows under its name: the link without its scheme.
   const shown = (u: string) => decodeURIComponent(u.replace(/^(mailto:|https?:\/\/|viber:\/\/)/, ''));
 
+  // #2021 inside the Cloud Me app the native nav already exists: the site's floating nav and home button are not drawn over the cards.
+  // Embedded = the page was asked for with ?nav=... or ?embed=... (the app's embed URLs), or it runs in an Android WebView.
+  if (/[?&](nav|embed)=/.test(location.search) || /; wv\)/.test(navigator.userAgent)) document.documentElement.classList.add('is-embedded');
+
+  // #2021 ONE card for every channel and for the VCard: Open | QR Code | Copy, in that order, the same labels everywhere, Open the one
+  // primary action. `open` is where Open goes, `url` what the QR encodes, `copy` what Copy puts on the clipboard; the VCard adds Download.
+  type DMCard = { label: string; icon: string; sub: string; url: string; open: string; copy: string; mods: string; newTab: boolean; download?: string; view?: string };
   let seq = 0;
-  const cardHtml = (c: DMChannel) => {
+  const cardHtml = (c: DMCard) => {
     const id = `dm-qr-${++seq}`;
-    const mail = c.url.startsWith('mailto:');
     return `
-    <article class="dm-card ${c.style === 'primary' ? 'dm-card--primary' : ''}" data-channel="${esc(c.label)}" data-url="${esc(c.url)}">
+    <article class="dm-card ${c.mods}" data-channel="${esc(c.label)}" data-url="${esc(c.url)}" data-copy="${esc(c.copy)}"${c.view ? ` data-view="${esc(c.view)}"` : ''}>
       <header class="dm-card__head">
         <span class="dm-card__icon" aria-hidden="true">${c.icon}</span>
         <div class="dm-card__id">
           <h3 class="dm-card__label">${esc(c.label)}</h3>
-          <p class="dm-card__link">${esc(shown(c.url))}</p>
+          <p class="dm-card__link">${esc(c.sub)}</p>
         </div>
       </header>
       <div class="dm-card__actions">
-        <button type="button" class="dm-card__btn dm-card__btn--qr" aria-expanded="false" aria-controls="${id}" data-dm-qr>Show QR code</button>
-        <a class="dm-card__btn dm-card__btn--open" href="${esc(c.url)}"${mail ? '' : ' target="_blank" rel="noopener"'} aria-label="Open ${esc(c.label)}">Open</a>
-        <button type="button" class="dm-card__btn dm-card__btn--copy" data-dm-copy aria-label="Copy the ${esc(c.label)} link">Copy</button>
+        <a class="dm-card__btn dm-card__btn--open" href="${esc(c.open)}"${c.newTab ? ' target="_blank" rel="noopener"' : ''} aria-label="Open ${esc(c.label)}">${DM_LABELS.open}</a>
+        <button type="button" class="dm-card__btn dm-card__btn--qr" aria-expanded="false" aria-controls="${id}" aria-label="QR code for ${esc(c.label)}" data-dm-qr>${DM_LABELS.qr}</button>
+        <button type="button" class="dm-card__btn dm-card__btn--copy" data-dm-copy aria-label="Copy the ${esc(c.label)} link">${DM_LABELS.copy}</button>${c.download ? `
+        <a class="dm-card__btn dm-card__btn--download" href="${esc(c.download)}" download="diegonmarcos-contact.vcf" aria-label="Download the ${esc(c.label)} (.vcf)">${DM_LABELS.download}</a>` : ''}
       </div>
       <div class="dm-card__qr" id="${id}" hidden></div>
     </article>`;
   };
-  // The VCard card (#2007): exactly four buttons, Show Qr Code | Open (the image of the digital vCard) | Download (the .vcf) | Copy (the contact).
-  const vcardHtml = () => {
-    const id = `dm-qr-${++seq}`;
-    return `
-    <article class="dm-card dm-card--vcard" data-channel="${esc(DM_VCARD.label)}" data-url="${esc(DM_VCARD.vcf)}" data-copy="${esc(DM_VCARD.text)}">
-      <header class="dm-card__head">
-        <span class="dm-card__icon" aria-hidden="true">${DM_VCARD.icon}</span>
-        <div class="dm-card__id">
-          <h3 class="dm-card__label">${esc(DM_VCARD.label)}</h3>
-          <p class="dm-card__link">Save Diego as a contact</p>
-        </div>
-      </header>
-      <div class="dm-card__actions">
-        <button type="button" class="dm-card__btn dm-card__btn--qr" aria-expanded="false" aria-controls="${id}" data-dm-qr data-dm-view>Show Qr Code</button>
-        <a class="dm-card__btn dm-card__btn--open" href="${esc(DM_VCARD.image)}" target="_blank" rel="noopener" aria-label="Open the image of the Personal VCard">Open</a>
-        <a class="dm-card__btn dm-card__btn--download" href="${esc(DM_VCARD.vcf)}" download="diegonmarcos-contact.vcf" aria-label="Download the Personal VCard (.vcf)">Download</a>
-        <button type="button" class="dm-card__btn dm-card__btn--copy" data-dm-copy aria-label="Copy the Personal VCard contact">Copy</button>
-      </div>
-      <div class="dm-card__qr" id="${id}" hidden></div>
-    </article>`;
+  const channelCard = (c: DMChannel): DMCard => {
+    const mail = c.url.startsWith('mailto:');
+    return { label: c.label, icon: c.icon, sub: shown(c.url), url: c.url, open: c.url, copy: mail ? c.url.replace(/^mailto:/, '') : c.url, mods: c.style === 'primary' ? 'dm-card--primary' : '', newTab: !mail };
   };
+  // The VCard: Open shows the vCard CARD page (#2007), the QR encodes the .vcf (scan to save the contact), Copy the card's URL, Download the .vcf.
+  const vcardCard: DMCard = { label: DM_VCARD.label, icon: DM_VCARD.icon, sub: DM_VCARD.sub, url: DM_VCARD.vcf, open: DM_VCARD.image, copy: DM_VCARD.page, mods: 'dm-card--vcard', newTab: true, download: DM_VCARD.vcf, view: DM_VCARD.page };
+  const all: { id: string; title: string; cards: DMCard[] }[] = [{ id: 'vcard', title: DM_VCARD.label, cards: [vcardCard] }, ...DM_GROUPS.map(g => ({ id: g.id, title: g.title, cards: g.items.map(channelCard) }))];
+  const total = all.reduce((n, g) => n + g.cards.length, 0);
 
   el.innerHTML = `
     <div class="dms-page">
       <div class="dms-header">
-        <h1 class="dms-title">DMs</h1>
-        <p class="dms-subtitle">All channels to reach Diego</p>
+        <h1 class="dms-title">${DM_LABELS.title}</h1>
+        <p class="dms-subtitle">${DM_LABELS.subtitle}</p>
+        <nav class="dms-jump" aria-label="${DM_LABELS.jump}">
+          ${all.map(g => `<a class="dms-jump__link" href="#dm-g-${esc(g.id)}">${esc(g.title)}<span>${g.cards.length}</span></a>`).join('')}
+        </nav>
       </div>
-      <section class="dms-group" data-group="vcard" aria-labelledby="dm-g-vcard">
-        <h2 class="dms-group__title" id="dm-g-vcard">Personal VCard</h2>
-        <div class="dms-section dm-section--vcard">${vcardHtml()}</div>
-      </section>
-      ${DM_GROUPS.map(g => `
+      ${all.map(g => `
         <section class="dms-group" data-group="${esc(g.id)}" aria-labelledby="dm-g-${esc(g.id)}">
-          <h2 class="dms-group__title" id="dm-g-${esc(g.id)}">${esc(g.title)}</h2>
-          <div class="dms-section dm-section--${esc(g.id)}">${g.items.map(cardHtml).join('')}</div>
+          <h2 class="dms-group__title" id="dm-g-${esc(g.id)}">${esc(g.title)}<span class="dms-group__count">${g.cards.length}</span></h2>
+          <div class="dms-section dm-section--${esc(g.id)}">${g.cards.map(cardHtml).join('')}</div>
         </section>
       `).join('')}
+      <p class="dms-total">${total} ${DM_LABELS.total}</p>
       <p class="dms-status" role="status" aria-live="polite"></p>
     </div>
   `;
@@ -3399,15 +3397,13 @@ function renderDMs(): void {
     qrBtn.addEventListener('click', () => {
       const open = qrBox.hidden;
       if (open && !qrBox.firstChild) {
-        qrBox.innerHTML = dmQrSvg(url, esc(name)) + `<p class="dm-card__qr-caption">Scan to open ${esc(name)}</p>`
-          + (qrBtn.hasAttribute('data-dm-view') ? `<a class="dm-card__qr-page" href="${esc(DM_VCARD.page)}" target="_blank" rel="noopener">Open the VCard page</a>` : '');
+        qrBox.innerHTML = `<div class="dm-card__qr-panel">${dmQrSvg(url, esc(name))}</div><p class="dm-card__qr-caption">${DM_LABELS.scan} ${esc(name)}</p><p class="dm-card__qr-url">${esc(shown(url))}</p>`
+          + (card.dataset.view ? `<a class="dm-card__qr-page" href="${esc(card.dataset.view)}" target="_blank" rel="noopener">${DM_LABELS.view}</a>` : '');
       }
       qrBox.hidden = !open;
-      qrBtn.setAttribute('aria-expanded', String(open));
-      const isView = qrBtn.hasAttribute('data-dm-view');
-      qrBtn.textContent = open ? (isView ? 'Hide Qr Code' : 'Hide QR code') : (isView ? 'Show Qr Code' : 'Show QR code');
+      qrBtn.setAttribute('aria-expanded', String(open));   // the label never changes (#2021): the state is aria-expanded and the pressed style
     });
-    const copyText = card.dataset.copy ?? url.replace(/^mailto:/, '');
+    const copyText = card.dataset.copy || url;
     const copyBtn = card.querySelector('[data-dm-copy]') as HTMLButtonElement | null;
     copyBtn?.addEventListener('click', async () => {
       let ok = true;
@@ -3418,9 +3414,10 @@ function renderDMs(): void {
         try { ok = document.execCommand('copy'); } catch { ok = false; }
         t.remove();
       }
-      copyBtn.textContent = ok ? 'Copied' : 'Copy failed';
+      copyBtn.classList.toggle('is-done', ok);
       status.textContent = ok ? `${name} link copied` : `Could not copy the ${name} link`;
-      setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1500);
+      card.dataset.copied = ok ? copyText : '';
+      setTimeout(() => { copyBtn.classList.remove('is-done'); }, 1500);
     });
   });
 }

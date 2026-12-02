@@ -54,7 +54,7 @@ jobs:
           python3 sw-rehash.py
       - name: Render guard on the built dist
         run: node test-media-render.js --out "$RUNNER_TEMP/render-report.json"
-      - name: DMs cards guard on the built dist (every channel a card, Show QR code + Open, the QR decodes to the deep link)
+      - name: DMs cards guard on the built dist (every card Open, QR Code, Copy in that order, the QR decodes to the deep link, no site nav when embedded)
         run: node test-dms-cards.js
       - name: DMs mutations, the guard must go red on a dropped channel, a changed link and a QR of another text
         run: |
@@ -64,6 +64,16 @@ jobs:
           sed -i -E 's/\.addData\(([a-zA-Z_$]+),/.addData("https:\/\/example.com",/' "$RUNNER_TEMP/dms-qr/script.js"
           sed -i 's/id:"legacy"/id:"legacyx"/' "$RUNNER_TEMP/dms-group/script.js"
           sed -i 's#diegonmarcos-contact.vcf#x-contact.vcf#g' "$RUNNER_TEMP/dms-vcf/script.js"
+          # #2021: another spelling of the QR label, the embedded view drawing the site nav again, Open no longer the one filled action
+          for m in label embed primary; do cp -r dist "$RUNNER_TEMP/dms-$m-$GITHUB_RUN_ID"; done
+          sed -i 's/qr:"QR Code"/qr:"Show QR code"/' "$RUNNER_TEMP/dms-label-$GITHUB_RUN_ID/script.js"
+          sed -i 's/is-embedded/is-embeddedx/g' "$RUNNER_TEMP/dms-embed-$GITHUB_RUN_ID/script.js"
+          sed -i 's/dm-card__btn--open/dm-card__btn--openx/g' "$RUNNER_TEMP/dms-primary-$GITHUB_RUN_ID/style-dms.css"
+          for m in label embed primary; do
+            cmp -s dist/script.js "$RUNNER_TEMP/dms-$m-$GITHUB_RUN_ID/script.js" && cmp -s dist/style-dms.css "$RUNNER_TEMP/dms-$m-$GITHUB_RUN_ID/style-dms.css" && { echo "mutation $m did not apply"; exit 2; }
+            if node test-dms-cards.js --dist "$RUNNER_TEMP/dms-$m-$GITHUB_RUN_ID"; then echo "DMs guard stayed green on mutation $m"; exit 1; fi
+            echo "mutation $m went red, as required"
+          done
           for m in drop href qr group vcf; do
             cmp -s dist/script.js "$RUNNER_TEMP/dms-$m/script.js" && { echo "mutation $m did not apply"; exit 2; }
             if node test-dms-cards.js --dist "$RUNNER_TEMP/dms-$m"; then echo "DMs guard stayed green on mutation $m"; exit 1; fi
