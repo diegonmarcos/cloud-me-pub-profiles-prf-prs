@@ -19,7 +19,7 @@ const VCARD_IMG = 'https://linktree.diegonmarcos.com/vcard-personal.html';   // 
 const GROUPS = [
   ['vcard', [['Personal VCard', VCF]]],
   ['email', [['Mail', 'mailto:me@diegonmarcos.com'], ['mailMe', 'mailto:42@diegonmarcos.com']]],
-  ['instant', [['Wapp0', 'https://wa.me/34680614213'], ['Wapp1', 'https://wa.me/4915176069920'], ['Telegram', 'https://t.me/diegonmarcos'], ['Viber', 'viber://chat?number=%2B4915176069920'], ['Matrix', 'https://matrix.to/#/@diegonmarcos:matrix.org']]],
+  ['instant', [['Wapp0', 'https://wa.me/34634769833'], ['Wapp1', 'https://wa.me/4915176069920'], ['Telegram', 'https://t.me/diegonmarcos'], ['Viber', 'viber://chat?number=%2B4915176069920'], ['Matrix', 'https://matrix.to/#/@diegonmarcos:matrix.org']]],
   ['social', [['igDM', 'https://ig.me/m/diegonmarcos'], ['XDM', 'https://x.com/messages/compose?recipient_id=171055690'], ['LinkedinDM', 'https://linkedin.com/in/diegonmarcos']]],
   ['legacy', [['ICQ', 'https://icq.com/chat']]],
   ['aggregator', [['myBeeper', 'https://beeper.com']]],

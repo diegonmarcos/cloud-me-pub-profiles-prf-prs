@@ -3277,7 +3277,7 @@ const DM_GROUPS: DMGroup[] = [
     { label: 'mailMe', url: 'mailto:42@diegonmarcos.com', glyph: 'mail', tint: '#a78bfa' },
   ]},
   { id: 'instant', title: 'Instant messaging', items: [
-    { label: 'Wapp0', url: 'https://wa.me/34680614213', glyph: 'bubble', tint: '#2fd673' },
+    { label: 'Wapp0', url: 'https://wa.me/34634769833', glyph: 'bubble', tint: '#2fd673' },
     { label: 'Wapp1', url: 'https://wa.me/4915176069920', glyph: 'bubble', tint: '#2fd673' },
     { label: 'Telegram', url: 'https://t.me/diegonmarcos', glyph: 'plane', tint: '#3fb4ee' },
     { label: 'Viber', url: 'viber://chat?number=%2B4915176069920', glyph: 'phone', tint: '#9a86ff' },
