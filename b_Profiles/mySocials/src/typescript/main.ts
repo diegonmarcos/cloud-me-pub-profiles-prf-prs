@@ -3427,7 +3427,7 @@ function renderDMs(): void {
   let current = -1, spyTick = false;
   const spy = (): void => {
     spyTick = false;
-    const line = jump.getBoundingClientRect().bottom + 24;
+    const line = jump.getBoundingClientRect().bottom + 120;   // a group counts as on screen once its header is in the top part of the view
     let at = 0;
     sections.forEach((sec, i) => { if (sec.getBoundingClientRect().top <= line) at = i; });
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) at = sections.length - 1;
