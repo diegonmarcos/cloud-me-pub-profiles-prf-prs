@@ -3267,36 +3267,58 @@ function navigate(theme: Theme, push = true): void {
 
 // #1999 DMs: every channel is a CARD with two actions, "Show QR code" and "Open" (plus tap-to-copy). The deep links below are the
 // single source; the QR of a card encodes exactly its Open link (generated in the browser by qrcode-generator, no PNGs).
-type DMChannel = { label: string; url: string; icon: string; style?: string };
+type DMChannel = { label: string; url: string; glyph: string; tint: string; style?: string };
 type DMGroup = { id: string; title: string; items: DMChannel[] };
 // #2003 the channels grouped by TYPE (each distinct channel once; the duplicated trailing Mail of #1999 is gone).
+// #2021 `glyph` names the card's line icon (DM_GLYPHS, drawn for this page) and `tint` is the channel's own colour on its icon tile.
 const DM_GROUPS: DMGroup[] = [
   { id: 'email', title: 'Email', items: [
-    { label: 'Mail', url: 'mailto:me@diegonmarcos.com', icon: '✉️', style: 'primary' },
-    { label: 'mailMe', url: 'mailto:42@diegonmarcos.com', icon: '✉️' },
+    { label: 'Mail', url: 'mailto:me@diegonmarcos.com', glyph: 'mail', tint: '#a78bfa', style: 'primary' },
+    { label: 'mailMe', url: 'mailto:42@diegonmarcos.com', glyph: 'mail', tint: '#a78bfa' },
   ]},
   { id: 'instant', title: 'Instant messaging', items: [
-    { label: 'Wapp0', url: 'https://wa.me/34680614213', icon: '💬' },
-    { label: 'Wapp1', url: 'https://wa.me/4915176069920', icon: '💬' },
-    { label: 'Telegram', url: 'https://t.me/diegonmarcos', icon: '✈️' },
-    { label: 'Viber', url: 'viber://chat?number=%2B4915176069920', icon: '📞' },
-    { label: 'Matrix', url: 'https://matrix.to/#/@diegonmarcos:matrix.org', icon: '🔗' },
+    { label: 'Wapp0', url: 'https://wa.me/34680614213', glyph: 'bubble', tint: '#2fd673' },
+    { label: 'Wapp1', url: 'https://wa.me/4915176069920', glyph: 'bubble', tint: '#2fd673' },
+    { label: 'Telegram', url: 'https://t.me/diegonmarcos', glyph: 'plane', tint: '#3fb4ee' },
+    { label: 'Viber', url: 'viber://chat?number=%2B4915176069920', glyph: 'phone', tint: '#9a86ff' },
+    { label: 'Matrix', url: 'https://matrix.to/#/@diegonmarcos:matrix.org', glyph: 'matrix', tint: '#2bd4a4' },
   ]},
   { id: 'social', title: 'Social DMs', items: [
-    { label: 'igDM', url: 'https://ig.me/m/diegonmarcos', icon: '📷' },
-    { label: 'XDM', url: 'https://x.com/messages/compose?recipient_id=171055690', icon: '🐦' },
-    { label: 'LinkedinDM', url: 'https://linkedin.com/in/diegonmarcos', icon: '💼' },
+    { label: 'igDM', url: 'https://ig.me/m/diegonmarcos', glyph: 'camera', tint: '#ff6b9d' },
+    { label: 'XDM', url: 'https://x.com/messages/compose?recipient_id=171055690', glyph: 'cross', tint: '#aab3c5' },
+    { label: 'LinkedinDM', url: 'https://linkedin.com/in/diegonmarcos', glyph: 'in', tint: '#4aa3ff' },
   ]},
   { id: 'legacy', title: 'Legacy', items: [
-    { label: 'ICQ', url: 'https://icq.com/chat', icon: '🆔' },
+    { label: 'ICQ', url: 'https://icq.com/chat', glyph: 'flower', tint: '#8be04a' },
   ]},
   { id: 'aggregator', title: 'Aggregator', items: [
-    { label: 'myBeeper', url: 'https://beeper.com', icon: '📟' },
+    { label: 'myBeeper', url: 'https://beeper.com', glyph: 'bubbles', tint: '#7d95ff' },
   ]},
 ];
+// #2021 the card icons: line glyphs drawn for this page (24 x 24, stroke = the channel tint). No emoji (they differ per device), no third-party icon set.
+const DM_GLYPHS: Record<string, string> = {
+  mail: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.8 7.6 12 13.4l8.2-5.8"/>',
+  bubble: '<path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8l-1.2 4.2 4.3-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9.3 8.7c-.4 2.5 2.5 5.7 5.4 6l1-1.3-1.7-1.1-.9.7c-.9-.4-1.8-1.3-2.2-2.2l.7-.9-1.1-1.7z" fill="currentColor" stroke="none"/>',
+  plane: '<path d="M20.5 4.5 3.5 11l5 2 2 6 3-4 4.5 3.5z"/><path d="m8.5 13 8-6"/>',
+  phone: '<path d="M6.5 4h3L11 8 9 9.5a10 10 0 0 0 5.5 5.5L16 13l4 1.5v3a2 2 0 0 1-2 2A15.5 15.5 0 0 1 4.5 6a2 2 0 0 1 2-2z"/>',
+  matrix: '<path d="M6.5 4H4v16h2.500M17.5 4H20v16h-2.5"/><path d="M8.3 15.500v-5.500m0 1.800c.5-1.9 3.7-1.9 3.7.2v3.500m0-3.500c.5-2.1 3.7-2.1 3.7.2v3.3"/>',
+  camera: '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".9" fill="currentColor" stroke="none"/>',
+  cross: '<path d="M5 4.5 19 19.500M19 4.5 5 19.5"/>',
+  in: '<rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.3 11v5M8.3 7.900v.1M11.8 16v-5m0 2.300c.3-3 4.2-3 4.2.2V16"/>',
+  flower: '<circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="6" r="2.6"/><circle cx="17.2" cy="9" r="2.6"/><circle cx="17.2" cy="15" r="2.6"/><circle cx="12" cy="18" r="2.6"/><circle cx="6.8" cy="15" r="2.6"/><circle cx="6.8" cy="9" r="2.6"/>',
+  bubbles: '<path d="M4 6.500A2.5 2.5 0 0 1 6.5 4h7A2.5 2.5 0 0 1 16 6.500v4a2.5 2.5 0 0 1-2.5 2.500H9l-3.2 2.800V13A2.5 2.5 0 0 1 4 10.500z"/><path d="M18.5 9.200a2.5 2.5 0 0 1 1.5 2.300v3.700a2.5 2.5 0 0 1-1.8 2.400V20l-2.9-2.300h-3.5"/>',
+  vcard: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10.8" r="2"/><path d="M5.6 16c.7-2 5.1-2 5.8 0M14 10h4.500M14 13.500h3"/>',
+  open: '<path d="M8 16 16 8M9.5 8H16v6.5"/>',
+  qr: '<rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><path d="M13.5 13.500h2.500v2.500M20 13.500v2M13.5 20h2M18 17.500h2V20"/>',
+  copy: '<rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 5.500a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2"/>',
+  done: '<path d="m5 12.5 4.5 4.500L19 7.5"/>',
+  download: '<path d="M12 4v11m-4.5-4.500L12 15l4.5-4.500M5 19.500h14"/>',
+};
+const dmGlyph = (name: string, cls = 'dm-glyph'): string =>
+  `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${DM_GLYPHS[name] || ''}</svg>`;
 // The Personal VCard (the #1995 linktree assets): the .vcf to download / open into Contacts, and its view page.
 const DM_VCARD = {
-  label: 'Personal VCard', icon: '📇',
+  label: 'Personal VCard', glyph: 'vcard', tint: '#c4b5fd', name: 'Diego Coelho Marcos', mark: 'VCARD', lines: ['https://linktree.diegonmarcos.com', 'https://diegonmarcos.com', 'Socials @diegonmarcos'],
   vcf: 'https://linktree.diegonmarcos.com/public/diegonmarcos-contact.vcf',
   page: 'https://linktree.diegonmarcos.com/vcard-personal.html',
   sub: 'Save Diego as a contact',
@@ -3330,7 +3352,7 @@ function renderDMs(): void {
     return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
   // What the card shows under its name: the link without its scheme.
-  const shown = (u: string) => decodeURIComponent(u.replace(/^(mailto:|https?:\/\/|viber:\/\/)/, ''));
+  const shown = (u: string) => decodeURIComponent(u.replace(/^(mailto:|https?:\/\/|viber:\/\/chat\?number=)/, ''));
 
   // #2021 inside the Cloud Me app the native nav already exists: the site's floating nav and home button are not drawn over the cards.
   // Embedded = the page was asked for with ?nav=... or ?embed=... (the app's embed URLs), or it runs in an Android WebView.
@@ -3338,34 +3360,42 @@ function renderDMs(): void {
 
   // #2021 ONE card for every channel and for the VCard: Open | QR Code | Copy, in that order, the same labels everywhere, Open the one
   // primary action. `open` is where Open goes, `url` what the QR encodes, `copy` what Copy puts on the clipboard; the VCard adds Download.
-  type DMCard = { label: string; icon: string; sub: string; url: string; open: string; copy: string; mods: string; newTab: boolean; download?: string; view?: string };
+  type DMCard = { label: string; glyph: string; tint: string; sub: string; url: string; open: string; copy: string; mods: string; newTab: boolean; download?: string; view?: string; preview?: string };
   let seq = 0;
   const cardHtml = (c: DMCard) => {
     const id = `dm-qr-${++seq}`;
     return `
-    <article class="dm-card ${c.mods}" data-channel="${esc(c.label)}" data-url="${esc(c.url)}" data-copy="${esc(c.copy)}"${c.view ? ` data-view="${esc(c.view)}"` : ''}>
+    <article class="dm-card ${c.mods}" style="--tint:${c.tint}" data-channel="${esc(c.label)}" data-url="${esc(c.url)}" data-copy="${esc(c.copy)}"${c.view ? ` data-view="${esc(c.view)}"` : ''}>${c.preview || ''}
       <header class="dm-card__head">
-        <span class="dm-card__icon" aria-hidden="true">${c.icon}</span>
+        <span class="dm-card__icon" aria-hidden="true">${dmGlyph(c.glyph)}</span>
         <div class="dm-card__id">
           <h3 class="dm-card__label">${esc(c.label)}</h3>
-          <p class="dm-card__link">${esc(c.sub)}</p>
+          <p class="dm-card__link${c.sub === shown(c.url) ? '' : ' dm-card__link--text'}">${esc(c.sub)}</p>
         </div>
       </header>
       <div class="dm-card__actions">
-        <a class="dm-card__btn dm-card__btn--open" href="${esc(c.open)}"${c.newTab ? ' target="_blank" rel="noopener"' : ''} aria-label="Open ${esc(c.label)}">${DM_LABELS.open}</a>
-        <button type="button" class="dm-card__btn dm-card__btn--qr" aria-expanded="false" aria-controls="${id}" aria-label="QR code for ${esc(c.label)}" data-dm-qr>${DM_LABELS.qr}</button>
-        <button type="button" class="dm-card__btn dm-card__btn--copy" data-dm-copy aria-label="Copy the ${esc(c.label)} link">${DM_LABELS.copy}</button>${c.download ? `
-        <a class="dm-card__btn dm-card__btn--download" href="${esc(c.download)}" download="diegonmarcos-contact.vcf" aria-label="Download the ${esc(c.label)} (.vcf)">${DM_LABELS.download}</a>` : ''}
+        <a class="dm-card__btn dm-card__btn--open" href="${esc(c.open)}"${c.newTab ? ' target="_blank" rel="noopener"' : ''} aria-label="Open ${esc(c.label)}">${DM_LABELS.open}${dmGlyph('open')}</a>
+        <button type="button" class="dm-card__btn dm-card__btn--qr" aria-expanded="false" aria-controls="${id}" aria-label="QR code for ${esc(c.label)}" data-dm-qr>${dmGlyph('qr')}${DM_LABELS.qr}</button>
+        <button type="button" class="dm-card__btn dm-card__btn--copy" data-dm-copy aria-label="Copy the ${esc(c.label)} link">${dmGlyph('copy', 'dm-glyph dm-glyph--copy')}${dmGlyph('done', 'dm-glyph dm-glyph--done')}${DM_LABELS.copy}</button>${c.download ? `
+        <a class="dm-card__btn dm-card__btn--download" href="${esc(c.download)}" download="diegonmarcos-contact.vcf" aria-label="Download the ${esc(c.label)} (.vcf)">${dmGlyph('download')}${DM_LABELS.download}</a>` : ''}
       </div>
       <div class="dm-card__qr" id="${id}" hidden></div>
     </article>`;
   };
   const channelCard = (c: DMChannel): DMCard => {
     const mail = c.url.startsWith('mailto:');
-    return { label: c.label, icon: c.icon, sub: shown(c.url), url: c.url, open: c.url, copy: mail ? c.url.replace(/^mailto:/, '') : c.url, mods: c.style === 'primary' ? 'dm-card--primary' : '', newTab: !mail };
+    return { label: c.label, glyph: c.glyph, tint: c.tint, sub: shown(c.url), url: c.url, open: c.url, copy: mail ? c.url.replace(/^mailto:/, '') : c.url, mods: c.style === 'primary' ? 'dm-card--primary' : '', newTab: !mail };
   };
   // The VCard: Open shows the vCard CARD page (#2007), the QR encodes the .vcf (scan to save the contact), Copy the card's URL, Download the .vcf.
-  const vcardCard: DMCard = { label: DM_VCARD.label, icon: DM_VCARD.icon, sub: DM_VCARD.sub, url: DM_VCARD.vcf, open: DM_VCARD.image, copy: DM_VCARD.page, mods: 'dm-card--vcard', newTab: true, download: DM_VCARD.vcf, view: DM_VCARD.page };
+  // #2021 the VCard card opens with a small version of the owner's purple card (name, VCARD mark, the code at the right): what Open shows.
+  const vcardPreview = `
+      <div class="dm-vcard" aria-hidden="true">
+        <p class="dm-vcard__name">${esc(DM_VCARD.name)}</p>
+        ${DM_VCARD.lines.map(l => `<p class="dm-vcard__line">${esc(shown(l))}</p>`).join('')}
+        <span class="dm-vcard__mark">${esc(DM_VCARD.mark)}</span>
+        <span class="dm-vcard__qr">${dmGlyph('qr')}</span>
+      </div>`;
+  const vcardCard: DMCard = { label: DM_VCARD.label, glyph: DM_VCARD.glyph, tint: DM_VCARD.tint, preview: vcardPreview, sub: DM_VCARD.sub, url: DM_VCARD.vcf, open: DM_VCARD.image, copy: DM_VCARD.page, mods: 'dm-card--vcard', newTab: true, download: DM_VCARD.vcf, view: DM_VCARD.page };
   const all: { id: string; title: string; cards: DMCard[] }[] = [{ id: 'vcard', title: DM_VCARD.label, cards: [vcardCard] }, ...DM_GROUPS.map(g => ({ id: g.id, title: g.title, cards: g.items.map(channelCard) }))];
   const total = all.reduce((n, g) => n + g.cards.length, 0);
 
@@ -3373,11 +3403,11 @@ function renderDMs(): void {
     <div class="dms-page">
       <div class="dms-header">
         <h1 class="dms-title">${DM_LABELS.title}</h1>
-        <p class="dms-subtitle">${DM_LABELS.subtitle}</p>
-        <nav class="dms-jump" aria-label="${DM_LABELS.jump}">
-          ${all.map(g => `<a class="dms-jump__link" href="#dm-g-${esc(g.id)}">${esc(g.title)}<span>${g.cards.length}</span></a>`).join('')}
-        </nav>
-      </div>
+        <p class="dms-subtitle">${DM_LABELS.subtitle}<span class="dms-subtitle__count">${total} ${DM_LABELS.total}</span></p>
+        </div>
+      <nav class="dms-jump" aria-label="${DM_LABELS.jump}">
+        ${all.map(g => `<a class="dms-jump__link" href="#dm-g-${esc(g.id)}">${esc(g.title)}<span>${g.cards.length}</span></a>`).join('')}
+      </nav>
       ${all.map(g => `
         <section class="dms-group" data-group="${esc(g.id)}" aria-labelledby="dm-g-${esc(g.id)}">
           <h2 class="dms-group__title" id="dm-g-${esc(g.id)}">${esc(g.title)}<span class="dms-group__count">${g.cards.length}</span></h2>
@@ -3390,6 +3420,25 @@ function renderDMs(): void {
   `;
 
   const status = el.querySelector('.dms-status') as HTMLElement;
+  // #2021 the chip of the group on screen is marked (aria-current) and kept in view in the sticky row
+  const chips = Array.from(el.querySelectorAll<HTMLAnchorElement>('.dms-jump__link'));
+  const sections = Array.from(el.querySelectorAll<HTMLElement>('section.dms-group'));
+  const jump = el.querySelector('.dms-jump') as HTMLElement;
+  let current = -1, spyTick = false;
+  const spy = (): void => {
+    spyTick = false;
+    const line = jump.getBoundingClientRect().bottom + 24;
+    let at = 0;
+    sections.forEach((sec, i) => { if (sec.getBoundingClientRect().top <= line) at = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) at = sections.length - 1;
+    if (at === current) return;
+    current = at;
+    chips.forEach((c, i) => { if (i === at) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current'); });
+    const c = chips[at];
+    jump.scrollTo({ left: Math.max(0, c.offsetLeft - (jump.clientWidth - c.offsetWidth) / 2), behavior: 'auto' });
+  };
+  window.addEventListener('scroll', () => { if (!spyTick) { spyTick = true; requestAnimationFrame(spy); } }, { passive: true });
+  spy();
   el.querySelectorAll<HTMLElement>('.dm-card').forEach(card => {
     const url = card.dataset.url || '', name = card.dataset.channel || '';
     const qrBox = card.querySelector('.dm-card__qr') as HTMLElement;
