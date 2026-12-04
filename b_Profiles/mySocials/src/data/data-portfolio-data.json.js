@@ -769,6 +769,16 @@
    "body": "beacon",
    "line": "The sites, each with its QR code.",
    "target": "page:pers/pers-websites"
+  },
+  {
+   "id": "pers-qrcode",
+   "group": "connect",
+   "label": "QR Codes",
+   "visibility": "external",
+   "href": "https://linktree.diegonmarcos.com/qrcode.html",
+   "body": "beacon",
+   "line": "Every QR code of the linktree site: the vCards and the links.",
+   "target": "page:pers/pers-qrcode"
   }
  ],
  "chapters": [
@@ -929,7 +939,8 @@
      "ids": [
       "pers-vcard-personal",
       "dms-top",
-      "pers-websites"
+      "pers-websites",
+      "pers-qrcode"
      ]
     }
    ]

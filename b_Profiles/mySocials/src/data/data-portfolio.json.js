@@ -170,7 +170,9 @@
     { "id": "dms-top", "group": "connect", "label": "DMs", "visibility": "public", "href": "dms.html", "body": "beacon",
       "line": "Every channel to reach me, each a card with a QR code." },
     { "id": "pers-websites", "group": "connect", "label": "Websites", "visibility": "external", "href": "https://linktree.diegonmarcos.com/qrcode.html", "body": "beacon",
-      "line": "The sites, each with its QR code." }
+      "line": "The sites, each with its QR code." },
+    { "id": "pers-qrcode", "group": "connect", "label": "QR Codes", "visibility": "external", "href": "https://linktree.diegonmarcos.com/qrcode.html", "body": "beacon",
+      "line": "Every QR code of the linktree site: the vCards and the links." }
   ],
   "chapters": [
     {
@@ -216,7 +218,7 @@
       "title": "Connect",
       "lead": "The closest orbit. One page holds every channel, each with its own QR code.",
       "blocks": [
-        { "kind": "entries", "ids": ["pers-vcard-personal", "dms-top", "pers-websites"] }
+        { "kind": "entries", "ids": ["pers-vcard-personal", "dms-top", "pers-websites", "pers-qrcode"] }
       ]
     }
   ],
