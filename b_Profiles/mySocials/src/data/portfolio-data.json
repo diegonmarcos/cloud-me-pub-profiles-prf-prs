@@ -736,6 +736,16 @@
    "target": "page:pers/articles"
   },
   {
+   "id": "pers-vcard-personal",
+   "group": "connect",
+   "label": "VCard Personal",
+   "visibility": "external",
+   "href": "https://linktree.diegonmarcos.com/vcard-personal.html",
+   "body": "beacon",
+   "line": "The personal card, with its QR code.",
+   "target": "page:pers/pers-vcard-personal"
+  },
+  {
    "id": "dms-top",
    "group": "connect",
    "label": "DMs",
@@ -744,6 +754,16 @@
    "body": "beacon",
    "line": "Every channel to reach me, each a card with a QR code.",
    "target": "page:pers/dms-top"
+  },
+  {
+   "id": "pers-websites",
+   "group": "connect",
+   "label": "Websites",
+   "visibility": "external",
+   "href": "https://linktree.diegonmarcos.com/qrcode.html",
+   "body": "beacon",
+   "line": "The sites, each with its QR code.",
+   "target": "page:pers/pers-websites"
   }
  ],
  "chapters": [
@@ -902,7 +922,9 @@
     {
      "kind": "entries",
      "ids": [
-      "dms-top"
+      "pers-vcard-personal",
+      "dms-top",
+      "pers-websites"
      ]
     }
    ]

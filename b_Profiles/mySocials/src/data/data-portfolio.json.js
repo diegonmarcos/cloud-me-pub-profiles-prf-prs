@@ -165,8 +165,12 @@
       "fact": { "count": { "html": "articles.html", "pattern": "^\\s*title: \"(.+)\",\\s*$", "len": true }, "unit": "pieces" },
       "collection": { "html": "articles.html", "pattern": "^\\s*title: \"(.+)\",\\s*$" } },
 
+    { "id": "pers-vcard-personal", "group": "connect", "label": "VCard Personal", "visibility": "external", "href": "https://linktree.diegonmarcos.com/vcard-personal.html", "body": "beacon",
+      "line": "The personal card, with its QR code." },
     { "id": "dms-top", "group": "connect", "label": "DMs", "visibility": "public", "href": "dms.html", "body": "beacon",
-      "line": "Every channel to reach me, each a card with a QR code." }
+      "line": "Every channel to reach me, each a card with a QR code." },
+    { "id": "pers-websites", "group": "connect", "label": "Websites", "visibility": "external", "href": "https://linktree.diegonmarcos.com/qrcode.html", "body": "beacon",
+      "line": "The sites, each with its QR code." }
   ],
   "chapters": [
     {
@@ -212,7 +216,7 @@
       "title": "Connect",
       "lead": "The closest orbit. One page holds every channel, each with its own QR code.",
       "blocks": [
-        { "kind": "entries", "ids": ["dms-top"] }
+        { "kind": "entries", "ids": ["pers-vcard-personal", "dms-top", "pers-websites"] }
       ]
     }
   ],
