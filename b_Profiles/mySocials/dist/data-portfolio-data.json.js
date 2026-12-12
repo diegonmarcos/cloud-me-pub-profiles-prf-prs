@@ -11,14 +11,14 @@
   "target_prefix": "page:pers/"
  },
  "meta": {
-  "title": "Diego, in four orbits",
+  "title": "Diego, in five orbits",
   "description": "A personal portfolio: profiles, achievements and references, drawn as one orrery.",
   "theme_color": "#0b0414"
  },
  "hero": {
   "eyebrow": "Pers / Personal",
   "title_lead": "Diego,",
-  "title_tail": "in four orbits.",
+  "title_tail": "in five orbits.",
   "tagline": "Spanish and Brazilian roots, Asian soul, Berlin vibes",
   "portrait": {
    "src": "portfolio-portrait.webp",
@@ -40,7 +40,7 @@
  },
  "labels": {
   "index_title": "The index",
-  "index_lead": "Twenty pages, four orbits. Everything under Pers is here.",
+  "index_lead": "Twenty-six pages, five orbits. Everything under Pers is here.",
   "search": "Filter pages",
   "search_placeholder": "Type a page name",
   "filter_all": "All",
@@ -86,9 +86,18 @@
    "tilt": -11
   },
   {
+   "id": "trackers",
+   "label": "Trackers",
+   "numeral": "III",
+   "line": "What I measure, day by day.",
+   "hue": "#7fd1ff",
+   "radius": 2.12,
+   "tilt": -14
+  },
+  {
    "id": "refs",
    "label": "Refs",
-   "numeral": "III",
+   "numeral": "IV",
    "line": "What I keep coming back to.",
    "hue": "#f3b765",
    "radius": 2.4,
@@ -97,7 +106,7 @@
   {
    "id": "connect",
    "label": "Connect",
-   "numeral": "IV",
+   "numeral": "V",
    "line": "How to reach me.",
    "hue": "#ff9fb4",
    "radius": 0.76,
@@ -197,15 +206,6 @@
    "target": "page:pers/social"
   },
   {
-   "id": "health",
-   "group": "profiles",
-   "label": "Health",
-   "visibility": "device",
-   "body": "sealed",
-   "line": "Trackers, plan and record.",
-   "target": "page:pers/health"
-  },
-  {
    "id": "astro",
    "group": "profiles",
    "label": "Astro",
@@ -291,6 +291,42 @@
    "body": "sealed",
    "line": "The goals set for fifty.",
    "target": "page:pers/by50"
+  },
+  {
+   "id": "trk-nav",
+   "group": "trackers",
+   "label": "Nav",
+   "visibility": "device",
+   "body": "sealed",
+   "line": "Where I have been: the timeline of places and trips.",
+   "target": "page:pers/trk-nav"
+  },
+  {
+   "id": "trk-health",
+   "group": "trackers",
+   "label": "Health",
+   "visibility": "device",
+   "body": "sealed",
+   "line": "Trackers, plan and record.",
+   "target": "page:pers/trk-health"
+  },
+  {
+   "id": "trk-money",
+   "group": "trackers",
+   "label": "Money",
+   "visibility": "device",
+   "body": "sealed",
+   "line": "Daily spending, with Analytics and Statements.",
+   "target": "page:pers/trk-money"
+  },
+  {
+   "id": "trk-media",
+   "group": "trackers",
+   "label": "Media",
+   "visibility": "device",
+   "body": "sealed",
+   "line": "The photos and videos, in Cloud Gallery.",
+   "target": "page:pers/trk-media"
   },
   {
    "id": "shelf",
@@ -864,7 +900,6 @@
       "pers-profiles",
       "social",
       "astro",
-      "health",
       "dd"
      ]
     }
@@ -891,8 +926,25 @@
    ]
   },
   {
-   "id": "refs",
+   "id": "trackers",
    "kicker": "Orbit III",
+   "title": "Trackers",
+   "lead": "Four trackers: Nav, Health, Money and Media. They are written on the phone and they stay there.",
+   "blocks": [
+    {
+     "kind": "sealed",
+     "ids": [
+      "trk-nav",
+      "trk-health",
+      "trk-money",
+      "trk-media"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "refs",
+   "kicker": "Orbit IV",
    "title": "Refs",
    "lead": "Six collections. Each body in the orrery is built from its own list: one object per book, record, bottle, film.",
    "blocks": [
@@ -930,7 +982,7 @@
   },
   {
    "id": "connect",
-   "kicker": "Orbit IV",
+   "kicker": "Orbit V",
    "title": "Connect",
    "lead": "The closest orbit. One page holds every channel, each with its own QR code.",
    "blocks": [
@@ -951,7 +1003,7 @@
   "lines": [
    "Drawn with three.js, bundled with the page. Every shape is procedural: no downloaded models.",
    "Each count and list is read from the same data files that feed the pages it points to.",
-   "Health, DD and the Achieves ledgers are private. They appear here as sealed bodies and open only inside Cloud Me.",
+   "Health, DD, the Achieves ledgers and the Trackers are private. They appear here as sealed bodies and open only inside Cloud Me.",
    "Display type: Instrument Serif, SIL Open Font License 1.1."
   ]
  }

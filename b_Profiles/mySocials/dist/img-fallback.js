@@ -61,7 +61,7 @@
     img.setAttribute('data-orig-src', s);
     if (!img.getAttribute('width')) img.setAttribute('width', t.w);
     if (!img.getAttribute('height')) img.setAttribute('height', t.h);
-    img.setAttribute('loading', 'lazy');
+    if (img.getAttribute('loading') !== 'eager') img.setAttribute('loading', 'lazy'); // #1980 an explicit eager stays (the 30-circle story strip: a horizontal row the browser never scrolls into view)
     img.setAttribute('decoding', 'async');
     img.setAttribute('src', t.src);
   }
@@ -89,7 +89,8 @@
       var t = thumbOf(u);
       if (!t) return all;
       var dim = (/\swidth=/i.test(pre + post) ? '' : ' width="' + t.w + '"') + (/\sheight=/i.test(pre + post) ? '' : ' height="' + t.h + '"');
-      return a + pre + ' data-mt="1" data-orig-src="' + u + '" loading="lazy" decoding="async"' + dim + srcEq + q + t.src + q + post.replace(/\sloading=(["'])[^"']*\1/i, '').replace(/\sdecoding=(["'])[^"']*\1/i, '');
+      var load = /\sloading=(["'])eager\1/i.test(pre + post) ? 'eager' : 'lazy';
+      return a + pre + ' data-mt="1" data-orig-src="' + u + '" loading="' + load + '" decoding="async"' + dim + srcEq + q + t.src + q + post.replace(/\sloading=(["'])[^"']*\1/i, '').replace(/\sdecoding=(["'])[^"']*\1/i, '');
     });
     h = h.replace(/(<video\b)([^>]*?)\ssrc=(["'])([^"']+)\3/gi, function (all, a, pre, q, u) {
       var t = thumbOf(u);

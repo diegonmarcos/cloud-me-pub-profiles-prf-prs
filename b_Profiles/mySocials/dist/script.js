@@ -3834,7 +3834,7 @@ void main() {
     <div class="ig-story__item" data-story-idx="${he}">
       <div class="ig-story__ring">
         <div class="ig-story__avatar">
-          <img src="${ee(J.media)}" alt="story ${he+1}" loading="lazy" decoding="async" onerror="this.closest('.ig-story__item').remove()">
+          <img src="${ee(J.media)}" alt="story ${he+1}" loading="eager" decoding="async" onerror="this.closest('.ig-story__item').remove()">
           ${c(J.media)?'<span class="ig-story__play">\u25B6</span>':""}
         </div>
       </div>
