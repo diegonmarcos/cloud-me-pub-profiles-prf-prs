@@ -334,7 +334,7 @@ const STYLES: Record<string, (e: Entry) => HTMLElement> = {
   titles: e => h('ol', { class: 'pf-titles' }, ...(e.collection as Dict[]).map(r => h('li', null, r.title))),
 };
 const BLOCKS: Record<string, (b: Dict, hue: string) => HTMLElement> = {
-  portrait: () => h('figure', { class: 'pf-portrait' }, h('img', { src: D.hero.portrait.src, alt: D.hero.portrait.alt, width: 96, height: 96, loading: 'lazy', decoding: 'async' }), h('figcaption', null, D.hero.tagline)),
+  portrait: () => h('figure', { class: 'pf-portrait' }, h('img', { src: D.hero.portrait.src, alt: D.hero.portrait.alt, width: 96, height: 96, loading: 'eager', decoding: 'async' }), h('figcaption', null, D.hero.tagline)),
   prompts: b => h('dl', { class: 'pf-prompts' }, ...b.rows.map((r: Dict) => h('div', null, h('dt', null, r.q), h('dd', null, r.a)))),
   facts: b => h('dl', { class: 'pf-facts' }, ...b.rows.map((r: Dict) => h('div', null, h('dt', null, r.label), h('dd', null, r.value)))),
   chips: b => h('div', null, h('p', { class: 'pf-sub' }, b.title), h('ul', { class: 'pf-chips' }, ...b.rows.map((r: string) => h('li', null, r)))),
