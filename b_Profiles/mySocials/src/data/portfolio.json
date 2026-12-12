@@ -2,14 +2,14 @@
   "_description": "#2020 Personal portfolio (portfolio.html): the one page that represents every page of Cloud Me > Pers. This file is the declared content and structure. gen-portfolio.py resolves each `fact`, `collection` and `feed` against the already published data files of this folder and writes data-portfolio.json.js (PORTAL_DATA.portfolio); the page renders from that and holds no content literals. PRIVACY: an entry with visibility `device` carries no data and no public link, only a label and what kind of thing it is; its content lives in the Cloud Me app. Nothing from profile-health.json, profile-dd.json or the mock strava.json is read.",
   "app": { "section": "pers", "bridge": "CloudMeNav", "target_prefix": "page:pers/" },
   "meta": {
-    "title": "Diego, in four orbits",
+    "title": "Diego, in five orbits",
     "description": "A personal portfolio: profiles, achievements and references, drawn as one orrery.",
     "theme_color": "#0b0414"
   },
   "hero": {
     "eyebrow": "Pers / Personal",
     "title_lead": "Diego,",
-    "title_tail": "in four orbits.",
+    "title_tail": "in five orbits.",
     "tagline": { "file": "social.json", "path": "bio/0" },
     "portrait": { "image": "media/profile-photo.jpg", "out": "portfolio-portrait.webp", "size": 360, "alt": "Portrait of Diego" },
     "hint_3d": "Drag to turn. Tap a body to read it.",
@@ -28,7 +28,7 @@
   },
   "labels": {
     "index_title": "The index",
-    "index_lead": "Twenty pages, four orbits. Everything under Pers is here.",
+    "index_lead": "Twenty-six pages, five orbits. Everything under Pers is here.",
     "search": "Filter pages",
     "search_placeholder": "Type a page name",
     "filter_all": "All",
@@ -74,9 +74,18 @@
       "tilt": -11
     },
     {
+      "id": "trackers",
+      "label": "Trackers",
+      "numeral": "III",
+      "line": "What I measure, day by day.",
+      "hue": "#7fd1ff",
+      "radius": 2.12,
+      "tilt": -14
+    },
+    {
       "id": "refs",
       "label": "Refs",
-      "numeral": "III",
+      "numeral": "IV",
       "line": "What I keep coming back to.",
       "hue": "#f3b765",
       "radius": 2.4,
@@ -85,7 +94,7 @@
     {
       "id": "connect",
       "label": "Connect",
-      "numeral": "IV",
+      "numeral": "V",
       "line": "How to reach me.",
       "hue": "#ff9fb4",
       "radius": 0.76,
@@ -110,8 +119,6 @@
     { "id": "social", "group": "profiles", "label": "Social", "visibility": "public", "href": "social.html", "body": "gem",
       "line": "The short version of me: photos, prompts, interests.",
       "fact": { "count": { "file": "social.json", "path": "interests", "len": true }, "unit": "interests" } },
-    { "id": "health", "group": "profiles", "label": "Health", "visibility": "device", "body": "sealed",
-      "line": "Trackers, plan and record." },
     { "id": "astro", "group": "profiles", "label": "Astro", "visibility": "external", "href": "https://diegonmarcos.github.io/myAstro/", "body": "ringed",
       "line": "The sky, as it was and as it is." },
     { "id": "dd", "group": "profiles", "label": "DD", "visibility": "device", "body": "sealed",
@@ -133,6 +140,15 @@
       "line": "The goals set for forty." },
     { "id": "by50", "group": "achieves", "label": "By 50", "visibility": "device", "body": "sealed",
       "line": "The goals set for fifty." },
+
+    { "id": "trk-nav", "group": "trackers", "label": "Nav", "visibility": "device", "body": "sealed",
+      "line": "Where I have been: the timeline of places and trips." },
+    { "id": "trk-health", "group": "trackers", "label": "Health", "visibility": "device", "body": "sealed",
+      "line": "Trackers, plan and record." },
+    { "id": "trk-money", "group": "trackers", "label": "Money", "visibility": "device", "body": "sealed",
+      "line": "Daily spending, with Analytics and Statements." },
+    { "id": "trk-media", "group": "trackers", "label": "Media", "visibility": "device", "body": "sealed",
+      "line": "The photos and videos, in Cloud Gallery." },
 
     { "id": "shelf", "group": "refs", "label": "Shelf", "visibility": "public", "href": "shelf.html", "body": "books",
       "line": "The books on the shelf.",
@@ -181,7 +197,7 @@
         { "kind": "facts", "source": { "file": "social.json", "path": "facts" }, "show": ["home", "languages", "work", "education"], "key": "icon", "label": "label", "value": "value" },
         { "kind": "chips", "title": "Interests", "source": { "file": "social.json", "path": "interests" } },
         { "kind": "feeds", "title": "Media, by the numbers", "entry": "pers-profiles" },
-        { "kind": "entries", "ids": ["pers-profiles", "social", "astro", "health", "dd"] }
+        { "kind": "entries", "ids": ["pers-profiles", "social", "astro", "dd"] }
       ]
     },
     {
@@ -194,8 +210,17 @@
       ]
     },
     {
-      "id": "refs",
+      "id": "trackers",
       "kicker": "Orbit III",
+      "title": "Trackers",
+      "lead": "Four trackers: Nav, Health, Money and Media. They are written on the phone and they stay there.",
+      "blocks": [
+        { "kind": "sealed", "ids": ["trk-nav", "trk-health", "trk-money", "trk-media"] }
+      ]
+    },
+    {
+      "id": "refs",
+      "kicker": "Orbit IV",
       "title": "Refs",
       "lead": "Six collections. Each body in the orrery is built from its own list: one object per book, record, bottle, film.",
       "blocks": [
@@ -209,7 +234,7 @@
     },
     {
       "id": "connect",
-      "kicker": "Orbit IV",
+      "kicker": "Orbit V",
       "title": "Connect",
       "lead": "The closest orbit. One page holds every channel, each with its own QR code.",
       "blocks": [
@@ -222,7 +247,7 @@
     "lines": [
       "Drawn with three.js, bundled with the page. Every shape is procedural: no downloaded models.",
       "Each count and list is read from the same data files that feed the pages it points to.",
-      "Health, DD and the Achieves ledgers are private. They appear here as sealed bodies and open only inside Cloud Me.",
+      "Health, DD, the Achieves ledgers and the Trackers are private. They appear here as sealed bodies and open only inside Cloud Me.",
       "Display type: Instrument Serif, SIL Open Font License 1.1."
     ]
   }

@@ -17,6 +17,17 @@ const DATA = JSON.parse(fs.readFileSync(path.join(__dirname, 'src/data/portfolio
 const ENTRIES = DATA.entries, PREFIX = 'page:pers/';
 const SHIPPED = ['portfolio.html', 'portfolio.js', 'portfolio-3d.js', 'style-portfolio.css', 'data-portfolio-data.json.js', 'portfolio-portrait.webp'];
 const bad = [];
+// #2089 Trackers orbit (parity): between Achieves and Refs with Nav, Health, Money, Media; Health moved here from Profiles, nothing else left
+{
+  const g = DATA.groups.map(x => x.id);
+  if (g.join() !== 'profiles,achieves,trackers,refs,connect') bad.push(`orbits are ${g}, want profiles,achieves,trackers,refs,connect`);
+  const t = ENTRIES.filter(e => e.group === 'trackers').map(e => e.id);
+  if (t.join() !== 'trk-nav,trk-health,trk-money,trk-media') bad.push(`Trackers holds ${t}`);
+  if (ENTRIES.some(e => e.id === 'health' || (e.group === 'profiles' && /health/i.test(e.id)))) bad.push('Health is still in Profiles');
+  for (const id of ['personal-hub', 'pers-profiles', 'social', 'astro', 'dd', 'geo', 'endurance', 'growth', 'community', 'by30', 'by40', 'by50', 'shelf', 'vinyl', 'bar'])
+    if (!ENTRIES.some(e => e.id === id)) bad.push(`entry ${id} was lost`);
+  if (!DATA.chapters.some(c => c.id === 'trackers')) bad.push('no Trackers chapter');
+}
 (async () => {
   for (const f of SHIPPED) if (!fs.existsSync(path.join(distDir, f))) bad.push(`dist lacks ${f}`);
   if (bad.length) { console.log('FAIL\n' + bad.map(b => '  - ' + b).join('\n')); process.exit(1); }

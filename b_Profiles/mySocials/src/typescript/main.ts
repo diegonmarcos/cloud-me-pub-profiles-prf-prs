@@ -269,7 +269,7 @@ function renderInstagram(): void {
     </div>`).join('');
 
   // Stories bar — first 30 stories in horizontal scrollable circles (like IG's real story bar).
-  // Each circle shows a thumbnail; mp4/webm/mov get a play-icon overlay.
+  // Each circle shows a thumbnail; mp4/webm/mov get a play-icon overlay. #1980 the 30 small same-origin thumbnails load eagerly: a lazy image in a horizontally scrolled row stayed pending.
   const MAX_STORIES = 30;
   const isVideo = (url: string) => /\.(mp4|webm|mov|mkv|avi)(\?|$)/i.test(url);
   const storiesSlice = (d.stories || []).slice(0, MAX_STORIES);
@@ -277,7 +277,7 @@ function renderInstagram(): void {
     <div class="ig-story__item" data-story-idx="${i}">
       <div class="ig-story__ring">
         <div class="ig-story__avatar">
-          <img src="${esc(s.media)}" alt="story ${i + 1}" loading="lazy" decoding="async" onerror="this.closest('.ig-story__item').remove()">
+          <img src="${esc(s.media)}" alt="story ${i + 1}" loading="eager" decoding="async" onerror="this.closest('.ig-story__item').remove()">
           ${isVideo(s.media) ? '<span class="ig-story__play">▶</span>' : ''}
         </div>
       </div>
