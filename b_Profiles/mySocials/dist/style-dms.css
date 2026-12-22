@@ -218,7 +218,7 @@ html.is-embedded .dms-page {
 }
 
 .dm-card--vcard {
-  grid-column: 1/-1;
+  grid-column: 1 / -1;
 }
 
 .dm-card__head {
@@ -370,7 +370,7 @@ html.is-embedded .dms-page {
 }
 
 .dm-card__btn--download {
-  grid-column: 1/-1;
+  grid-column: 1 / -1;
   min-height: 42px;
   background: transparent;
   color: var(--dm-muted);
@@ -438,7 +438,7 @@ html.is-embedded .dms-page {
 
 .dm-vcard__qr {
   grid-column: 2;
-  grid-row: 1/-1;
+  grid-row: 1 / -1;
   align-self: start;
   width: 68px;
   height: 68px;
@@ -556,11 +556,11 @@ html.is-embedded .dms-page {
     align-items: center;
   }
   .dm-card--vcard .dm-vcard {
-    grid-row: 1/span 2;
+    grid-row: 1 / span 2;
     min-height: 170px;
   }
   .dm-card--vcard .dm-card__qr {
-    grid-column: 1/-1;
+    grid-column: 1 / -1;
   }
 }
 @media (prefers-reduced-motion: reduce) {
