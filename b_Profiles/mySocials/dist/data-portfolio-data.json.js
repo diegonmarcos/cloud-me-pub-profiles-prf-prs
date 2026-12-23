@@ -40,7 +40,7 @@
  },
  "labels": {
   "index_title": "The index",
-  "index_lead": "Twenty-six pages, five orbits. Everything under Pers is here.",
+  "index_lead": "Twenty-seven pages, five orbits. Everything under Pers is here.",
   "search": "Filter pages",
   "search_placeholder": "Type a page name",
   "filter_all": "All",
@@ -214,6 +214,16 @@
    "body": "ringed",
    "line": "The sky, as it was and as it is.",
    "target": "page:pers/astro"
+  },
+  {
+   "id": "prakriti",
+   "group": "profiles",
+   "label": "Prakriti",
+   "visibility": "external",
+   "href": "https://diegonmarcos.github.io/pakriti/",
+   "body": "ringed",
+   "line": "The Ayurvedic clinical profile.",
+   "target": "page:pers/prakriti"
   },
   {
    "id": "dd",
@@ -900,6 +910,7 @@
       "pers-profiles",
       "social",
       "astro",
+      "prakriti",
       "dd"
      ]
     }
