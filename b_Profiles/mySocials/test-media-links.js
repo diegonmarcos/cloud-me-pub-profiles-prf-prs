@@ -9,6 +9,7 @@
  * Default: serves ./dist on a local port. */
 const fs = require('fs'), path = require('path'), http = require('http');
 const { chromium } = require('playwright');
+const { settleTransient } = require('./link-transient');
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
 const distDir = path.resolve(arg('--dist', path.join(__dirname, 'dist')));
 const baseArg = arg('--base', ''), outFile = arg('--out', ''), onlyArg = arg('--only', '');
@@ -80,6 +81,9 @@ const rawOf = u => { const m = /^https:\/\/cdn\.jsdelivr\.net\/gh\/diegonmarcos\
     // a jsDelivr failure recovered through the raw second source is served: drop it
     const real = bad.filter(b => !(rawOf(b.url) && ok.has(rawOf(b.url)))).filter((b, i, a) => a.findIndex(x => x.kind === b.kind && x.url === b.url) === i)
       .filter(b => !(b.kind === 'dom-placeholder' && ok.has(rawOf(b.url) || '')));
+    const settled = await settleTransient(real, u => ctx.request.get(u).then(r => r.status()).catch(() => null));
+    real.splice(0, real.length, ...settled.bad);
+    settled.warnings.forEach(w => console.log(`::warning::${p}: ${w}`));
     report[p] = real; total += real.length;
     console.log(`${real.length ? 'FAIL' : 'ok  '} ${p}: ${real.length} broken`);
     real.slice(0, 8).forEach(b => console.log(`   ${b.kind} ${b.status} ${b.url.slice(0, 170)}`));

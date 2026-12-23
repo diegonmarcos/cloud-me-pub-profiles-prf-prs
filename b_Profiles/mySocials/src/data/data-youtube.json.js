@@ -1,5 +1,5 @@
 // GENERATED FROM youtube.json by front-data-json-js-wrapper.sh — DO NOT EDIT BY HAND.
-// Re-generate with: bash a_Portals/linktree/src/data/build.sh
+// Re-generate with: bash Lnktree/linktree/src/data/build.sh
 (function () {
   var g = (typeof globalThis !== "undefined") ? globalThis : (typeof window !== "undefined" ? window : this);
   g.PORTAL_DATA = g.PORTAL_DATA || {};
@@ -21,7 +21,6 @@
         },
         {
           "title": "Anyma - ARTBAT - Argy - Miss Monique I Melodic Techno & Progressive House Mix Vol. 1 [2025] 4K",
-          "thumbnail": "https://i.ytimg.com/vi/oqIvcWOIfg0/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDBuzJVXYXUxOgHeiOqAKZPXpg5Ig",
           "thumb_status": "dead-404",
           "thumb_checked": "2026-12-22",
           "duration": "1:21:04"

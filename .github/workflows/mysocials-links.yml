@@ -36,6 +36,8 @@ jobs:
         run: |
           npm i --no-save --no-audit --no-fund playwright
           npx playwright install --with-deps chromium
+      - name: Transient rules (openlibrary dropped connections retry, a real 404 stays red)
+        run: node test-link-transient.js
       - name: Check dist (every page)
         if: ${{ !inputs.red }}
         run: node test-media-links.js --out "$RUNNER_TEMP/dist-report.json" || node test-media-links.js --out "$RUNNER_TEMP/dist-report.json"
