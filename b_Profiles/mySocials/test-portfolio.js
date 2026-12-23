@@ -24,7 +24,7 @@ const bad = [];
   const t = ENTRIES.filter(e => e.group === 'trackers').map(e => e.id);
   if (t.join() !== 'trk-nav,trk-health,trk-money,trk-media') bad.push(`Trackers holds ${t}`);
   if (ENTRIES.some(e => e.id === 'health' || (e.group === 'profiles' && /health/i.test(e.id)))) bad.push('Health is still in Profiles');
-  for (const id of ['personal-hub', 'pers-profiles', 'social', 'astro', 'dd', 'geo', 'endurance', 'growth', 'community', 'by30', 'by40', 'by50', 'shelf', 'vinyl', 'bar'])
+  for (const id of ['personal-hub', 'pers-profiles', 'social', 'astro', 'prakriti', 'dd', 'geo', 'endurance', 'growth', 'community', 'by30', 'by40', 'by50', 'shelf', 'vinyl', 'bar'])
     if (!ENTRIES.some(e => e.id === id)) bad.push(`entry ${id} was lost`);
   if (!DATA.chapters.some(c => c.id === 'trackers')) bad.push('no Trackers chapter');
 }

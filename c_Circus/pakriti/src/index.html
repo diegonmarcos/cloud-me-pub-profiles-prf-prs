@@ -1,0 +1,2164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rogi Pariksha Patrika — Ayurvedic Clinical Profile</title>
+
+  <!-- Google Fonts: Cormorant Garamond for sacred editorial display + Plus Jakarta Sans for crisp modern UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+          },
+          colors: {
+            jungle: {
+              950: '#030A07',
+              900: '#07150F',
+              850: '#0B2017',
+              800: '#102C20',
+              700: '#19402F',
+              600: '#245841',
+            },
+            canopy: '#EDF7F1',
+            fern: '#92B4A2',
+            moss: {
+              DEFAULT: '#48B884',
+              dark: '#329367',
+            },
+            turmeric: {
+              DEFAULT: '#EAB34B',
+              dark: '#CC942B',
+            },
+            terracotta: {
+              DEFAULT: '#EE7B54',
+            },
+            vata: {
+              DEFAULT: '#7CC6FE',
+            },
+            pitta: {
+              DEFAULT: '#FF865B',
+            },
+            kapha: {
+              DEFAULT: '#52D195',
+            },
+          }
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-deep: #030A07;
+      --gold: #EAB34B;
+      --emerald: #48B884;
+      --vata: #7CC6FE;
+      --pitta: #FF865B;
+      --kapha: #52D195;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% -5%, rgba(36, 88, 65, 0.42) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 45% at 88% 8%, rgba(234, 179, 75, 0.16) 0%, transparent 50%),
+        radial-gradient(ellipse 75% 60% at 50% 100%, rgba(18, 64, 45, 0.45) 0%, transparent 60%);
+      background-attachment: fixed;
+    }
+
+    /* Luxe Botanical Glassmorphism Cards */
+    .glass-card {
+      background: linear-gradient(155deg, rgba(14, 38, 28, 0.82) 0%, rgba(6, 19, 13, 0.92) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(120, 185, 148, 0.16);
+      box-shadow:
+        0 20px 50px -15px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card-gold {
+      background: linear-gradient(145deg, rgba(18, 46, 33, 0.88) 0%, rgba(8, 22, 15, 0.95) 60%, rgba(32, 26, 12, 0.85) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(234, 179, 75, 0.32);
+      box-shadow:
+        0 24px 60px -15px rgba(0, 0, 0, 0.85),
+        0 0 40px -12px rgba(234, 179, 75, 0.18),
+        inset 0 1px 0 0 rgba(234, 179, 75, 0.25);
+    }
+
+    .glass-subcard {
+      background: linear-gradient(160deg, rgba(7, 21, 15, 0.75) 0%, rgba(3, 11, 8, 0.88) 100%);
+      border: 1px solid rgba(110, 170, 138, 0.14);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+    }
+
+    /* Custom Styled Select Dropdown */
+    .botanical-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23EAB34B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.9rem center;
+      padding-right: 2.6rem;
+    }
+    .botanical-select option {
+      background-color: #07150F;
+      color: #EDF7F1;
+    }
+
+    /* Animations */
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes reverseSpin {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes floatSway {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+    @keyframes pulseDash {
+      to { stroke-dashoffset: -120; }
+    }
+    @keyframes sporeFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.25; }
+      50% { transform: translate(12px, -18px) scale(1.35); opacity: 0.7; }
+    }
+
+    .spin-sacred {
+      animation: slowSpin 70s linear infinite;
+      transform-origin: center;
+    }
+    .spin-sacred-rev {
+      animation: reverseSpin 95s linear infinite;
+      transform-origin: center;
+    }
+    .sway-leaf {
+      animation: floatSway 9s ease-in-out infinite;
+    }
+    .nadi-wave-anim {
+      stroke-dasharray: 8 4;
+      animation: pulseDash 4s linear infinite;
+    }
+    .spore {
+      animation: sporeFloat 7s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #040D09;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1A4331;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2C6B4F;
+    }
+
+    @media print {
+      header, aside, #drawerBackdrop, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #06140E !important;
+        color: #EDF7F1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-canopy font-sans antialiased min-h-screen selection:bg-turmeric/30 selection:text-white relative overflow-x-hidden">
+
+  <!-- ========================================================= -->
+  <!-- AMBIENT NOCTURNAL JUNGLE CANOPY & BIOLUMINESCENT SPORES   -->
+  <!-- ========================================================= -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <!-- Top-left Layered Monstera & Fern Canopy SVG -->
+    <svg class="absolute -top-10 -left-12 w-80 sm:w-[420px] h-80 sm:h-[420px] text-moss/15 sway-leaf" viewBox="0 0 300 300" fill="currentColor">
+      <path d="M15,15 C110,15 205,65 265,175 C215,145 165,135 125,140 C175,165 215,205 235,250 C180,220 130,205 85,208 C115,235 138,265 148,290 C70,255 18,165 15,15 Z" />
+      <path d="M5,80 C70,85 130,120 170,195 C135,178 95,172 65,178 C95,198 120,228 130,260 C70,235 20,170 5,80 Z" opacity="0.55" />
+    </svg>
+
+    <!-- Top-right Golden Sacred Mandala Filigree -->
+    <svg class="absolute -top-28 -right-28 w-96 sm:w-[500px] h-96 sm:h-[500px] text-turmeric/10 spin-sacred" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.6">
+      <circle cx="100" cy="100" r="88" stroke-dasharray="3 3" />
+      <circle cx="100" cy="100" r="72" />
+      <circle cx="100" cy="100" r="54" stroke-dasharray="6 2" />
+      <polygon points="100,18 171,141 29,141" />
+      <polygon points="100,182 171,59 29,59" />
+      <circle cx="100" cy="100" r="28" />
+    </svg>
+
+    <!-- Bottom-right Jungle Palm Frond -->
+    <svg class="absolute -bottom-16 -right-12 w-96 h-96 text-jungle-600/35 sway-leaf" style="animation-delay: -4s;" viewBox="0 0 260 260" fill="currentColor">
+      <path d="M250,245 C235,145 175,65 65,20 C95,62 115,105 112,142 C82,108 45,86 12,76 C40,128 70,175 122,208 C90,204 62,208 38,222 C110,250 188,256 250,245 Z" />
+    </svg>
+
+    <!-- Bioluminescent Jungle Spores -->
+    <span class="spore absolute top-1/4 left-[12%] w-1.5 h-1.5 rounded-full bg-turmeric shadow-[0_0_12px_#EAB34B]"></span>
+    <span class="spore absolute top-2/3 left-[82%] w-2 h-2 rounded-full bg-moss shadow-[0_0_14px_#48B884]" style="animation-delay: -2.5s;"></span>
+    <span class="spore absolute top-1/2 left-[28%] w-1 h-1 rounded-full bg-vata shadow-[0_0_10px_#7CC6FE]" style="animation-delay: -4.2s;"></span>
+    <span class="spore absolute top-[18%] left-[68%] w-1.5 h-1.5 rounded-full bg-turmeric shadow-[0_0_12px_#EAB34B]" style="animation-delay: -1.3s;"></span>
+  </div>
+
+  <!-- Top Luminous Iridescent Accent Line -->
+  <div class="h-1 w-full bg-gradient-to-r from-vata via-moss via-50% to-turmeric relative z-40"></div>
+
+  <!-- ========================================================= -->
+  <!-- SLIDE-OUT LEFT HAMBURGER NAVIGATION DRAWER                -->
+  <!-- ========================================================= -->
+  <div
+    id="drawerBackdrop"
+    class="fixed inset-0 bg-black/75 backdrop-blur-sm z-40 hidden opacity-0 transition-opacity duration-300"
+    aria-hidden="true"
+  ></div>
+
+  <aside
+    id="leftDrawer"
+    aria-label="Ayurvedic Variable Categories"
+    class="fixed top-0 left-0 bottom-0 w-[330px] max-w-[88vw] bg-jungle-950/95 backdrop-blur-2xl border-r border-moss/25 z-50 transform -translate-x-full transition-transform duration-300 ease-out flex flex-col shadow-[20px_0_60px_rgba(0,0,0,0.85)]"
+  >
+    <!-- Drawer Header -->
+    <div class="p-5 border-b border-moss/15 flex items-center justify-between bg-gradient-to-r from-jungle-900 to-jungle-950">
+      <div class="flex items-center gap-3.5">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-turmeric/25 to-moss/15 border border-turmeric/40 text-turmeric flex items-center justify-center shadow-[0_0_20px_rgba(234,179,75,0.2)]">
+          <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M32 8C24 20 22 32 32 46C42 32 40 20 32 8Z" fill="currentColor" fill-opacity="0.25"/>
+            <path d="M32 46C18 41 11 29 14 17C22 23 28 33 32 46Z"/>
+            <path d="M32 46C46 41 53 29 50 17C42 23 36 33 32 46Z"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.24em] text-turmeric font-semibold">Vaidya Apothecary</p>
+          <p class="font-serif text-2xl font-bold text-canopy leading-none mt-0.5">Dosha Matrix</p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="closeDrawerBtn"
+        aria-label="Close navigation menu"
+        class="p-2.5 rounded-xl bg-jungle-850 hover:bg-jungle-800 text-fern hover:text-canopy border border-moss/20 transition cursor-pointer"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Drawer Navigation Items -->
+    <nav id="tabList" role="tablist" class="flex-1 overflow-y-auto p-4 space-y-2">
+      <p class="px-3 pt-1 pb-1 text-[10px] font-bold uppercase tracking-[0.22em] text-turmeric/90">Synthesis Dashboard</p>
+
+      <!-- Profile Homepage Button -->
+      <button
+        type="button"
+        role="tab"
+        data-tab="results"
+        aria-selected="true"
+        class="tab-btn w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold transition-all border cursor-pointer bg-gradient-to-r from-turmeric to-amber-500 text-jungle-950 border-turmeric shadow-[0_0_25px_rgba(234,179,75,0.35)]"
+      >
+        <span class="flex items-center gap-3">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span>Profile Overview</span>
+        </span>
+        <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-md bg-jungle-950/20 font-bold">Home</span>
+      </button>
+
+      <div class="pt-5 pb-1 px-3 flex items-center justify-between">
+        <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-fern">Diagnostic Inputs</p>
+        <span class="text-[11px] text-moss font-semibold bg-moss/10 border border-moss/25 px-2 py-0.5 rounded-full">32 Variables</span>
+      </div>
+
+      <!-- 1. Physical -->
+      <button
+        type="button"
+        role="tab"
+        data-tab="physical"
+        aria-selected="false"
+        class="tab-btn w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl text-sm font-medium transition-all border cursor-pointer bg-jungle-900/80 text-fern hover:text-canopy hover:bg-jungle-850 border-moss/15"
+      >
+        <span class="flex items-center gap-3">
+          <span class="w-7 h-7 rounded-lg bg-moss/15 border border-moss/30 text-moss flex items-center justify-center text-xs font-bold">01</span>
+          <span>Physical Anatomy</span>
+        </span>
+        <span class="text-xs text-fern/70">6</span>
+      </button>
+
+      <!-- 2. Physiological -->
+      <button
+        type="button"
+        role="tab"
+        data-tab="physiological"
+        aria-selected="false"
+        class="tab-btn w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl text-sm font-medium transition-all border cursor-pointer bg-jungle-900/80 text-fern hover:text-canopy hover:bg-jungle-850 border-moss/15"
+      >
+        <span class="flex items-center gap-3">
+          <span class="w-7 h-7 rounded-lg bg-pitta/15 border border-pitta/30 text-pitta flex items-center justify-center text-xs font-bold">02</span>
+          <span>Physiology &amp; Agni</span>
+        </span>
+        <span class="text-xs text-fern/70">6</span>
+      </button>
+
+      <!-- 3. Mental -->
+      <button
+        type="button"
+        role="tab"
+        data-tab="mental"
+        aria-selected="false"
+        class="tab-btn w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl text-sm font-medium transition-all border cursor-pointer bg-jungle-900/80 text-fern hover:text-canopy hover:bg-jungle-850 border-moss/15"
+      >
+        <span class="flex items-center gap-3">
+          <span class="w-7 h-7 rounded-lg bg-vata/15 border border-vata/30 text-vata flex items-center justify-center text-xs font-bold">03</span>
+          <span>Mind &amp; Maha Gunas</span>
+        </span>
+        <span class="text-xs text-fern/70">6</span>
+      </button>
+
+      <!-- 4. Clinical Exam -->
+      <button
+        type="button"
+        role="tab"
+        data-tab="clinical"
+        aria-selected="false"
+        class="tab-btn w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl text-sm font-medium transition-all border cursor-pointer bg-jungle-900/80 text-fern hover:text-canopy hover:bg-jungle-850 border-moss/15"
+      >
+        <span class="flex items-center gap-3">
+          <span class="w-7 h-7 rounded-lg bg-turmeric/15 border border-turmeric/30 text-turmeric flex items-center justify-center text-xs font-bold">04</span>
+          <span>Ashtavidha Clinical</span>
+        </span>
+        <span class="text-xs text-fern/70">8</span>
+      </button>
+
+      <!-- 5. Context & Lineage -->
+      <button
+        type="button"
+        role="tab"
+        data-tab="context"
+        aria-selected="false"
+        class="tab-btn w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl text-sm font-medium transition-all border cursor-pointer bg-jungle-900/80 text-fern hover:text-canopy hover:bg-jungle-850 border-moss/15"
+      >
+        <span class="flex items-center gap-3">
+          <span class="w-7 h-7 rounded-lg bg-kapha/15 border border-kapha/30 text-kapha flex items-center justify-center text-xs font-bold">05</span>
+          <span>Ecology &amp; Lineage</span>
+        </span>
+        <span class="text-xs text-fern/70">6</span>
+      </button>
+    </nav>
+
+    <!-- Drawer Footer Controls -->
+    <div class="p-4 border-t border-moss/15 bg-jungle-950/90 space-y-3">
+      <div class="flex items-center justify-between text-xs px-1">
+        <span class="text-fern">Innate Blueprint:</span>
+        <strong id="drawerPrakritiLabel" class="text-turmeric font-semibold tracking-wide">Vata-Pitta</strong>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button
+          type="button"
+          id="randomizeBtn"
+          class="px-3 py-2.5 rounded-xl text-xs font-semibold bg-moss/15 hover:bg-moss/25 text-canopy border border-moss/35 transition cursor-pointer flex items-center justify-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5 text-turmeric" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+          Randomize
+        </button>
+        <button
+          type="button"
+          id="resetBtn"
+          class="px-3 py-2.5 rounded-xl text-xs font-medium bg-jungle-900 hover:bg-jungle-800 text-fern hover:text-canopy border border-moss/20 transition cursor-pointer"
+        >
+          Reset Baseline
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================================================= -->
+  <!-- TOP NAVIGATION BAR WITH HAMBURGER TRIGGER                 -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-30 bg-jungle-950/80 backdrop-blur-xl border-b border-moss/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-20 py-3 flex items-center justify-between gap-3">
+      <!-- Hamburger Button + Brand -->
+      <div class="flex items-center gap-3 sm:gap-4">
+        <button
+          type="button"
+          id="openDrawerBtn"
+          aria-label="Open variable inputs menu"
+          aria-expanded="false"
+          aria-controls="leftDrawer"
+          class="px-3.5 py-2.5 rounded-2xl bg-gradient-to-b from-jungle-800 to-jungle-900 hover:from-jungle-700 hover:to-jungle-850 text-canopy border border-turmeric/35 hover:border-turmeric/70 shadow-[0_0_20px_rgba(234,179,75,0.14)] transition-all flex items-center gap-2.5 cursor-pointer group"
+        >
+          <svg class="w-5 h-5 text-turmeric group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="15" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+          <span class="text-xs font-semibold uppercase tracking-[0.15em] text-canopy">Variables</span>
+        </button>
+
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex w-10 h-10 rounded-2xl bg-moss/10 border border-moss/30 text-turmeric items-center justify-center">
+            <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="32" cy="32" r="24" stroke-opacity="0.35" stroke-dasharray="4 3"/>
+              <path d="M32 12C25 22 23 33 32 45C41 33 39 22 32 12Z" fill="currentColor" fill-opacity="0.22"/>
+              <path d="M32 45C19 40 13 30 16 19C23 24 28 33 32 45Z"/>
+              <path d="M32 45C45 40 51 30 48 19C41 24 36 33 32 45Z"/>
+            </svg>
+          </div>
+          <div>
+            <p id="currentViewCrumb" class="text-[10px] uppercase tracking-[0.24em] text-turmeric font-semibold">Sacred Constitutional Synthesis</p>
+            <h1 class="font-serif text-2xl sm:text-3xl font-bold text-canopy tracking-wide leading-none mt-0.5">
+              Rogi Pariksha <span class="italic font-normal text-moss">Patrika</span>
+            </h1>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Status Badges & Quick Return -->
+      <div class="flex items-center gap-2.5">
+        <div class="hidden md:flex items-center gap-2.5 glass-subcard rounded-2xl px-3.5 py-2 text-xs">
+          <span class="w-2 h-2 rounded-full bg-moss shadow-[0_0_8px_#48B884] animate-pulse"></span>
+          <span class="text-fern">Prakriti:</span>
+          <strong id="headerPrakritiLabel" class="font-bold text-canopy tracking-wide">Vata-Pitta</strong>
+          <span class="text-jungle-600">|</span>
+          <span class="text-fern">Vikriti:</span>
+          <strong id="headerVikritiLabel" class="font-bold text-turmeric tracking-wide">Elevated Vata</strong>
+        </div>
+
+        <button
+          type="button"
+          id="topHomeBtn"
+          class="hidden items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-gradient-to-r from-turmeric to-amber-500 hover:from-amber-400 hover:to-turmeric text-jungle-950 transition shadow-[0_0_24px_rgba(234,179,75,0.35)] cursor-pointer"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span>View Profile</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- MAIN CONTENT AREA                                         -->
+  <!-- ========================================================= -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 relative z-10">
+    <main>
+      <form id="ayurvedaForm" novalidate>
+
+        <!-- ========================================================= -->
+        <!-- HOMEPAGE: RICH GRAPHICAL PROFILE DASHBOARD                -->
+        <!-- ========================================================= -->
+        <section id="panel-results" role="tabpanel" class="tab-panel space-y-7">
+
+          <!-- 1. LUXURY HERO: CONSTITUTIONAL ARCHETYPE + SACRED YANTRA RADAR -->
+          <div class="glass-card-gold rounded-[2rem] p-6 sm:p-9 lg:p-10 relative overflow-hidden">
+            <!-- Subtle Background Radial Glow -->
+            <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-moss/15 blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-28 -right-20 w-96 h-96 rounded-full bg-turmeric/15 blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <!-- Left 7 Cols: Constitutional Identity & Action Bar -->
+              <div class="lg:col-span-7 space-y-5">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-turmeric/15 border border-turmeric/40 text-turmeric text-[11px] font-bold uppercase tracking-[0.2em]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-turmeric"></span>
+                    Constitutional Blueprint
+                  </span>
+                  <span id="heroBalancePill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-terracotta/15 border border-terracotta/35 text-terracotta text-[11px] font-semibold uppercase tracking-wider">
+                    Active Shift: Elevated Vata
+                  </span>
+                </div>
+
+                <div>
+                  <p id="outArchetypeSubtitle" class="font-serif italic text-xl sm:text-2xl text-turmeric/90">
+                    The Kinetic Flame &amp; Etheric Wind
+                  </p>
+                  <h2 id="outArchetypeTitle" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-canopy tracking-tight leading-[1.08] mt-1">
+                    Vata-Pitta Prakriti
+                  </h2>
+                </div>
+
+                <p id="outHeadlineSummary" class="text-sm sm:text-base text-fern leading-relaxed max-w-2xl">
+                  Your lifelong biological foundation blends mobile Ether-Air with transformative Fire, while current clinical signs reveal elevated Vata requiring warm, unctuous, grounding nourishment.
+                </p>
+
+                <!-- Mini Dosha Donut Rings Row -->
+                <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-2 max-w-xl">
+                  <!-- Vata Mini Ring -->
+                  <div class="glass-subcard rounded-2xl p-3 sm:p-4 flex items-center gap-3">
+                    <svg class="w-12 h-12 shrink-0 -rotate-90" viewBox="0 0 44 44">
+                      <circle cx="22" cy="22" r="17" fill="none" stroke="rgba(124,198,254,0.14)" stroke-width="4" />
+                      <circle id="ringVata" cx="22" cy="22" r="17" fill="none" stroke="#7CC6FE" stroke-width="4" stroke-linecap="round" stroke-dasharray="106.8" stroke-dashoffset="58" class="transition-all duration-700" />
+                    </svg>
+                    <div>
+                      <p class="text-[11px] uppercase tracking-wider text-vata font-bold">Vata</p>
+                      <p id="heroRingVVal" class="text-lg sm:text-xl font-bold text-canopy leading-tight">45%</p>
+                      <p class="text-[10px] text-fern">Prakriti</p>
+                    </div>
+                  </div>
+
+                  <!-- Pitta Mini Ring -->
+                  <div class="glass-subcard rounded-2xl p-3 sm:p-4 flex items-center gap-3">
+                    <svg class="w-12 h-12 shrink-0 -rotate-90" viewBox="0 0 44 44">
+                      <circle cx="22" cy="22" r="17" fill="none" stroke="rgba(255,134,91,0.14)" stroke-width="4" />
+                      <circle id="ringPitta" cx="22" cy="22" r="17" fill="none" stroke="#FF865B" stroke-width="4" stroke-linecap="round" stroke-dasharray="106.8" stroke-dashoffset="64" class="transition-all duration-700" />
+                    </svg>
+                    <div>
+                      <p class="text-[11px] uppercase tracking-wider text-pitta font-bold">Pitta</p>
+                      <p id="heroRingPVal" class="text-lg sm:text-xl font-bold text-canopy leading-tight">40%</p>
+                      <p class="text-[10px] text-fern">Prakriti</p>
+                    </div>
+                  </div>
+
+                  <!-- Kapha Mini Ring -->
+                  <div class="glass-subcard rounded-2xl p-3 sm:p-4 flex items-center gap-3">
+                    <svg class="w-12 h-12 shrink-0 -rotate-90" viewBox="0 0 44 44">
+                      <circle cx="22" cy="22" r="17" fill="none" stroke="rgba(82,209,149,0.14)" stroke-width="4" />
+                      <circle id="ringKapha" cx="22" cy="22" r="17" fill="none" stroke="#52D195" stroke-width="4" stroke-linecap="round" stroke-dasharray="106.8" stroke-dashoffset="90" class="transition-all duration-700" />
+                    </svg>
+                    <div>
+                      <p class="text-[11px] uppercase tracking-wider text-kapha font-bold">Kapha</p>
+                      <p id="heroRingKVal" class="text-lg sm:text-xl font-bold text-canopy leading-tight">15%</p>
+                      <p class="text-[10px] text-fern">Prakriti</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap gap-3 pt-2 no-print">
+                  <button
+                    type="button"
+                    id="editInputsHeroBtn"
+                    class="inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-gradient-to-r from-moss to-emerald-600 hover:from-emerald-400 hover:to-moss text-jungle-950 text-sm font-bold transition shadow-[0_0_25px_rgba(72,184,132,0.35)] cursor-pointer"
+                  >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+                    Adjust 32 Diagnostic Inputs
+                  </button>
+
+                  <button
+                    type="button"
+                    id="heroRandomBtn"
+                    class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-jungle-850/90 hover:bg-jungle-800 border border-turmeric/35 text-sm font-semibold text-turmeric transition cursor-pointer"
+                  >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+                    Simulate Case
+                  </button>
+
+                  <button
+                    type="button"
+                    id="copySummaryBtn"
+                    class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-jungle-900/90 hover:bg-jungle-800 border border-moss/25 text-sm font-medium text-canopy transition cursor-pointer"
+                  >
+                    <svg class="w-4 h-4 text-fern" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    Copy Synthesis
+                  </button>
+
+                  <button
+                    type="button"
+                    id="printReportBtn"
+                    class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-jungle-900/90 hover:bg-jungle-800 border border-moss/25 text-sm font-medium text-fern hover:text-canopy transition cursor-pointer"
+                  >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                    Print
+                  </button>
+                </div>
+              </div>
+
+              <!-- Right 5 Cols: SACRED TRI-DOSHA YANTRA RADAR GRAPHIC (LIVE SVG) -->
+              <div class="lg:col-span-5 flex flex-col items-center">
+                <div class="glass-subcard rounded-[1.75rem] p-5 sm:p-6 w-full max-w-md border border-turmeric/25 relative">
+                  <div class="flex items-center justify-between text-xs mb-2">
+                    <span class="uppercase tracking-[0.18em] text-turmeric font-bold text-[10px]">Tri-Dosha Yantra</span>
+                    <div class="flex items-center gap-3 text-[11px]">
+                      <span class="flex items-center gap-1.5 text-turmeric font-semibold">
+                        <span class="w-2.5 h-2.5 rounded-full bg-turmeric inline-block"></span> Prakriti
+                      </span>
+                      <span class="flex items-center gap-1.5 text-vata font-semibold">
+                        <span class="w-2.5 h-2.5 rounded-full bg-terracotta inline-block"></span> Vikriti
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- Dynamic Sacred Geometry Radar SVG -->
+                  <svg id="doshaYantraSvg" class="w-full h-auto max-h-[300px] mx-auto overflow-visible" viewBox="0 0 320 300" aria-label="Tri-Dosha Sacred Geometry Chart">
+                    <defs>
+                      <radialGradient id="yantraGlow" cx="50%" cy="52%" r="50%">
+                        <stop offset="0%" stop-color="#EAB34B" stop-opacity="0.16" />
+                        <stop offset="60%" stop-color="#48B884" stop-opacity="0.06" />
+                        <stop offset="100%" stop-color="#030A07" stop-opacity="0" />
+                      </radialGradient>
+                      <linearGradient id="prakritiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#EAB34B" stop-opacity="0.45" />
+                        <stop offset="100%" stop-color="#48B884" stop-opacity="0.25" />
+                      </linearGradient>
+                      <linearGradient id="vikritiGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#EE7B54" stop-opacity="0.42" />
+                        <stop offset="100%" stop-color="#7CC6FE" stop-opacity="0.32" />
+                      </linearGradient>
+                    </defs>
+
+                    <!-- Ambient Center Halo -->
+                    <circle cx="160" cy="162" r="120" fill="url(#yantraGlow)" />
+
+                    <!-- Rotating Outer Lotus Mandala Ring -->
+                    <g class="spin-sacred-rev" style="transform-origin: 160px 162px;">
+                      <circle cx="160" cy="162" r="108" fill="none" stroke="rgba(234,179,75,0.2)" stroke-width="0.8" stroke-dasharray="3 4" />
+                      <circle cx="160" cy="162" r="98" fill="none" stroke="rgba(72,184,132,0.16)" stroke-width="0.7" />
+                    </g>
+
+                    <!-- Concentric Guide Rings (33%, 66%, 100% scale) -->
+                    <circle cx="160" cy="162" r="32" fill="none" stroke="rgba(146,180,162,0.16)" stroke-width="1" stroke-dasharray="2 3" />
+                    <circle cx="160" cy="162" r="64" fill="none" stroke="rgba(146,180,162,0.18)" stroke-width="1" stroke-dasharray="2 3" />
+                    <circle cx="160" cy="162" r="96" fill="none" stroke="rgba(234,179,75,0.25)" stroke-width="1.1" />
+
+                    <!-- Outer Base Sacred Triangle -->
+                    <polygon points="160,66 243.1,210 76.9,210" fill="none" stroke="rgba(234,179,75,0.22)" stroke-width="1" />
+
+                    <!-- 3 Axis Spokes from Center (160, 162) -->
+                    <!-- Vata Top (160, 66), Pitta Bottom-Right (243.1, 210), Kapha Bottom-Left (76.9, 210) -->
+                    <line x1="160" y1="162" x2="160" y2="66" stroke="rgba(124,198,254,0.35)" stroke-width="1.2" />
+                    <line x1="160" y1="162" x2="243.1" y2="210" stroke="rgba(255,134,91,0.35)" stroke-width="1.2" />
+                    <line x1="160" y1="162" x2="76.9" y2="210" stroke="rgba(82,209,149,0.35)" stroke-width="1.2" />
+
+                    <!-- Dynamic Prakriti Polygon -->
+                    <polygon
+                      id="yantraPrakritiPoly"
+                      points="160,105 205,188 135,176"
+                      fill="url(#prakritiGrad)"
+                      stroke="#EAB34B"
+                      stroke-width="2.2"
+                      stroke-linejoin="round"
+                      class="transition-all duration-700"
+                    />
+
+                    <!-- Dynamic Vikriti Polygon -->
+                    <polygon
+                      id="yantraVikritiPoly"
+                      points="160,88 192,180 135,176"
+                      fill="url(#vikritiGrad)"
+                      stroke="#EE7B54"
+                      stroke-width="2"
+                      stroke-dasharray="5 3"
+                      stroke-linejoin="round"
+                      class="transition-all duration-700"
+                    />
+
+                    <!-- Vertex Dots for Prakriti -->
+                    <circle id="pDotV" cx="160" cy="105" r="4" fill="#EAB34B" />
+                    <circle id="pDotP" cx="205" cy="188" r="4" fill="#EAB34B" />
+                    <circle id="pDotK" cx="135" cy="176" r="4" fill="#EAB34B" />
+
+                    <!-- Vertex Dots for Vikriti -->
+                    <circle id="vDotV" cx="160" cy="88" r="4" fill="#EE7B54" stroke="#030A07" stroke-width="1.2" />
+                    <circle id="vDotP" cx="192" cy="180" r="4" fill="#EE7B54" stroke="#030A07" stroke-width="1.2" />
+                    <circle id="vDotK" cx="135" cy="176" r="4" fill="#EE7B54" stroke="#030A07" stroke-width="1.2" />
+
+                    <!-- Center Bindu -->
+                    <circle cx="160" cy="162" r="3" fill="#EDF7F1" />
+
+                    <!-- Apex Labels & Elemental Glyphs -->
+                    <!-- VATA APEX -->
+                    <g transform="translate(160, 34)">
+                      <rect x="-42" y="-14" width="84" height="24" rx="12" fill="rgba(7,21,15,0.9)" stroke="rgba(124,198,254,0.45)" stroke-width="1" />
+                      <text x="0" y="2" text-anchor="middle" fill="#7CC6FE" font-size="11" font-weight="700" letter-spacing="1">VATA • AIR</text>
+                    </g>
+
+                    <!-- PITTA APEX -->
+                    <g transform="translate(256, 234)">
+                      <rect x="-46" y="-13" width="92" height="24" rx="12" fill="rgba(7,21,15,0.9)" stroke="rgba(255,134,91,0.45)" stroke-width="1" />
+                      <text x="0" y="3" text-anchor="middle" fill="#FF865B" font-size="11" font-weight="700" letter-spacing="1">PITTA • FIRE</text>
+                    </g>
+
+                    <!-- KAPHA APEX -->
+                    <g transform="translate(64, 234)">
+                      <rect x="-50" y="-13" width="100" height="24" rx="12" fill="rgba(7,21,15,0.9)" stroke="rgba(82,209,149,0.45)" stroke-width="1" />
+                      <text x="0" y="3" text-anchor="middle" fill="#52D195" font-size="11" font-weight="700" letter-spacing="1">KAPHA • EARTH</text>
+                    </g>
+                  </svg>
+
+                  <p class="text-[11px] text-center text-fern/90 mt-1">
+                    Divergence between the <span class="text-turmeric font-medium">solid gold blueprint</span> and <span class="text-terracotta font-medium">dashed coral state</span> reveals active doshic drift.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. PANCHAMAHABHUTA (THE 5 GREAT ELEMENTS GRAPHIC BAR) -->
+          <div class="glass-card rounded-[2rem] p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-moss">Elemental Composition</span>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-canopy">Panchamahabhuta Matrix</h3>
+              </div>
+              <p class="text-xs text-fern">Synthesized live from your innate &amp; active Tridosha proportions</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+              <!-- Ether / Akasha -->
+              <div class="glass-subcard rounded-2xl p-4 relative overflow-hidden group hover:border-vata/40 transition">
+                <div class="flex items-center justify-between mb-3">
+                  <div class="w-10 h-10 rounded-xl bg-indigo-400/15 border border-indigo-300/30 text-indigo-300 flex items-center justify-center">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+                  </div>
+                  <span id="elemEtherVal" class="text-xl font-bold text-canopy">22%</span>
+                </div>
+                <p class="font-serif text-lg font-bold text-indigo-200">Akasha <span class="text-xs font-sans font-normal text-fern">(Ether)</span></p>
+                <p class="text-[11px] text-fern mt-0.5">Space, subtlety &amp; sound</p>
+                <div class="w-full h-1.5 bg-jungle-950 rounded-full mt-3 overflow-hidden">
+                  <div id="elemEtherBar" class="h-full bg-gradient-to-r from-indigo-400 to-vata rounded-full transition-all duration-700" style="width: 22%"></div>
+                </div>
+              </div>
+
+              <!-- Air / Vayu -->
+              <div class="glass-subcard rounded-2xl p-4 relative overflow-hidden group hover:border-vata/40 transition">
+                <div class="flex items-center justify-between mb-3">
+                  <div class="w-10 h-10 rounded-xl bg-vata/15 border border-vata/30 text-vata flex items-center justify-center">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2"/><path d="M12.59 19.41A2 2 0 1 0 14 16H2"/><path d="M17.73 7.73A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+                  </div>
+                  <span id="elemAirVal" class="text-xl font-bold text-canopy">25%</span>
+                </div>
+                <p class="font-serif text-lg font-bold text-vata">Vayu <span class="text-xs font-sans font-normal text-fern">(Air)</span></p>
+                <p class="text-[11px] text-fern mt-0.5">Motion, nerve impulse &amp; breath</p>
+                <div class="w-full h-1.5 bg-jungle-950 rounded-full mt-3 overflow-hidden">
+                  <div id="elemAirBar" class="h-full bg-vata rounded-full transition-all duration-700" style="width: 25%"></div>
+                </div>
+              </div>
+
+              <!-- Fire / Agni -->
+              <div class="glass-subcard rounded-2xl p-4 relative overflow-hidden group hover:border-pitta/40 transition">
+                <div class="flex items-center justify-between mb-3">
+                  <div class="w-10 h-10 rounded-xl bg-pitta/15 border border-pitta/30 text-pitta flex items-center justify-center">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.5 4-2 6-2 10a5 5 0 0 0 10 0c0-3-2-5-3-7-1 2-2 3-3 3 0-3 1-5-2-6z"/></svg>
+                  </div>
+                  <span id="elemFireVal" class="text-xl font-bold text-canopy">24%</span>
+                </div>
+                <p class="font-serif text-lg font-bold text-pitta">Tejas <span class="text-xs font-sans font-normal text-fern">(Fire)</span></p>
+                <p class="text-[11px] text-fern mt-0.5">Metabolism, radiance &amp; clarity</p>
+                <div class="w-full h-1.5 bg-jungle-950 rounded-full mt-3 overflow-hidden">
+                  <div id="elemFireBar" class="h-full bg-gradient-to-r from-pitta to-turmeric rounded-full transition-all duration-700" style="width: 24%"></div>
+                </div>
+              </div>
+
+              <!-- Water / Jala -->
+              <div class="glass-subcard rounded-2xl p-4 relative overflow-hidden group hover:border-teal-400/40 transition">
+                <div class="flex items-center justify-between mb-3">
+                  <div class="w-10 h-10 rounded-xl bg-teal-400/15 border border-teal-400/30 text-teal-300 flex items-center justify-center">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                  </div>
+                  <span id="elemWaterVal" class="text-xl font-bold text-canopy">17%</span>
+                </div>
+                <p class="font-serif text-lg font-bold text-teal-300">Jala <span class="text-xs font-sans font-normal text-fern">(Water)</span></p>
+                <p class="text-[11px] text-fern mt-0.5">Cohesion, plasma &amp; moisture</p>
+                <div class="w-full h-1.5 bg-jungle-950 rounded-full mt-3 overflow-hidden">
+                  <div id="elemWaterBar" class="h-full bg-gradient-to-r from-teal-400 to-kapha rounded-full transition-all duration-700" style="width: 17%"></div>
+                </div>
+              </div>
+
+              <!-- Earth / Prithvi -->
+              <div class="glass-subcard rounded-2xl p-4 relative overflow-hidden group hover:border-kapha/40 transition col-span-2 sm:col-span-1">
+                <div class="flex items-center justify-between mb-3">
+                  <div class="w-10 h-10 rounded-xl bg-kapha/15 border border-kapha/30 text-kapha flex items-center justify-center">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 19 2 19"/><line x1="7" y1="13" x2="17" y2="13"/></svg>
+                  </div>
+                  <span id="elemEarthVal" class="text-xl font-bold text-canopy">12%</span>
+                </div>
+                <p class="font-serif text-lg font-bold text-kapha">Prithvi <span class="text-xs font-sans font-normal text-fern">(Earth)</span></p>
+                <p class="text-[11px] text-fern mt-0.5">Structure, bone density &amp; endurance</p>
+                <div class="w-full h-1.5 bg-jungle-950 rounded-full mt-3 overflow-hidden">
+                  <div id="elemEarthBar" class="h-full bg-kapha rounded-full transition-all duration-700" style="width: 12%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. PRAKRITI VS VIKRITI DETAILED SPECTRUM CARDS -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Prakriti Card -->
+            <div class="glass-card rounded-[2rem] p-6 sm:p-7">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-moss bg-moss/10 border border-moss/30 px-3 py-1 rounded-full">Immutable Baseline</span>
+                  <h3 class="font-serif text-2xl sm:text-3xl font-bold text-canopy mt-3">Prakriti Distribution</h3>
+                </div>
+                <span id="outPrakritiBadge" class="px-4 py-1.5 rounded-xl bg-turmeric/15 border border-turmeric/40 font-bold text-sm text-turmeric">Vata-Pitta</span>
+              </div>
+              <p class="text-xs text-fern mt-1.5">Determined by skeletal frame, baseline metabolism, cognitive temperament, and lineage.</p>
+
+              <div class="space-y-4 mt-6">
+                <div>
+                  <div class="flex justify-between text-sm mb-1.5">
+                    <span class="font-semibold text-vata flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-vata"></span>Vata <span class="font-normal text-xs text-fern">(Ether + Air)</span></span>
+                    <span id="prakritiVVal" class="font-bold text-canopy">45%</span>
+                  </div>
+                  <div class="w-full h-3 bg-jungle-950/90 border border-moss/15 rounded-full overflow-hidden p-0.5">
+                    <div id="prakritiVBar" class="h-full bg-gradient-to-r from-sky-500 to-vata rounded-full transition-all duration-700" style="width: 45%"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-sm mb-1.5">
+                    <span class="font-semibold text-pitta flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-pitta"></span>Pitta <span class="font-normal text-xs text-fern">(Fire + Water)</span></span>
+                    <span id="prakritiPVal" class="font-bold text-canopy">40%</span>
+                  </div>
+                  <div class="w-full h-3 bg-jungle-950/90 border border-moss/15 rounded-full overflow-hidden p-0.5">
+                    <div id="prakritiPBar" class="h-full bg-gradient-to-r from-orange-500 to-turmeric rounded-full transition-all duration-700" style="width: 40%"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-sm mb-1.5">
+                    <span class="font-semibold text-kapha flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-kapha"></span>Kapha <span class="font-normal text-xs text-fern">(Earth + Water)</span></span>
+                    <span id="prakritiKVal" class="font-bold text-canopy">15%</span>
+                  </div>
+                  <div class="w-full h-3 bg-jungle-950/90 border border-moss/15 rounded-full overflow-hidden p-0.5">
+                    <div id="prakritiKBar" class="h-full bg-gradient-to-r from-emerald-600 to-kapha rounded-full transition-all duration-700" style="width: 15%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Vikriti Card -->
+            <div class="glass-card rounded-[2rem] p-6 sm:p-7">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-terracotta bg-terracotta/10 border border-terracotta/30 px-3 py-1 rounded-full">Dynamic Present State</span>
+                  <h3 class="font-serif text-2xl sm:text-3xl font-bold text-canopy mt-3">Vikriti Expression</h3>
+                </div>
+                <span id="outVikritiBadge" class="px-4 py-1.5 rounded-xl bg-terracotta/15 border border-terracotta/40 font-bold text-sm text-terracotta">Elevated Vata</span>
+              </div>
+              <p class="text-xs text-fern mt-1.5">Measured from Nadi pulse, tongue Ama, elimination, sleep quality, stress reactivity, and season.</p>
+
+              <div class="space-y-4 mt-6">
+                <div>
+                  <div class="flex justify-between text-sm mb-1.5">
+                    <span class="font-semibold text-vata flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-vata"></span>Vata <span id="deltaV" class="font-normal text-xs text-fern"></span></span>
+                    <span id="vikritiVVal" class="font-bold text-canopy">60%</span>
+                  </div>
+                  <div class="w-full h-3 bg-jungle-950/90 border border-moss/15 rounded-full overflow-hidden p-0.5">
+                    <div id="vikritiVBar" class="h-full bg-gradient-to-r from-sky-500 to-vata rounded-full transition-all duration-700" style="width: 60%"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-sm mb-1.5">
+                    <span class="font-semibold text-pitta flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-pitta"></span>Pitta <span id="deltaP" class="font-normal text-xs text-fern"></span></span>
+                    <span id="vikritiPVal" class="font-bold text-canopy">25%</span>
+                  </div>
+                  <div class="w-full h-3 bg-jungle-950/90 border border-moss/15 rounded-full overflow-hidden p-0.5">
+                    <div id="vikritiPBar" class="h-full bg-gradient-to-r from-orange-500 to-turmeric rounded-full transition-all duration-700" style="width: 25%"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-sm mb-1.5">
+                    <span class="font-semibold text-kapha flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-kapha"></span>Kapha <span id="deltaK" class="font-normal text-xs text-fern"></span></span>
+                    <span id="vikritiKVal" class="font-bold text-canopy">15%</span>
+                  </div>
+                  <div class="w-full h-3 bg-jungle-950/90 border border-moss/15 rounded-full overflow-hidden p-0.5">
+                    <div id="vikritiKBar" class="h-full bg-gradient-to-r from-emerald-600 to-kapha rounded-full transition-all duration-700" style="width: 15%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. CLINICAL BIO-PILLARS WITH LIVE GRAPHICS (NADI WAVE, AGNI FLAME, AMA, SATVA) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Pillar 1: Nadi Pariksha Live Pulse Wave SVG -->
+            <div class="glass-card rounded-3xl p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between">
+                  <p class="text-[10px] uppercase tracking-[0.2em] text-vata font-bold">Nadi Pariksha</p>
+                  <span id="outNadiBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-vata/15 text-vata font-semibold">Sarpa (Snake)</span>
+                </div>
+                <p id="outNadiTitle" class="font-serif text-xl font-bold text-canopy mt-1">Vata Radial Wave</p>
+              </div>
+
+              <!-- Live Oscilloscope SVG Graphic -->
+              <div class="my-3 bg-jungle-950/80 border border-moss/15 rounded-2xl p-2.5">
+                <svg class="w-full h-12 overflow-visible" viewBox="0 0 200 48">
+                  <line x1="0" y1="24" x2="200" y2="24" stroke="rgba(146,180,162,0.15)" stroke-width="1" stroke-dasharray="2 2" />
+                  <path
+                    id="nadiSvgPath"
+                    d="M 0 24 Q 10 6, 18 24 T 34 24 Q 40 38, 48 24 T 68 24 Q 75 4, 83 24 T 102 24 Q 112 40, 122 24 T 142 24 Q 150 7, 160 24 T 180 24 L 200 24"
+                    fill="none"
+                    stroke="#7CC6FE"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    class="nadi-wave-anim"
+                  />
+                </svg>
+              </div>
+              <p id="outNadiDesc" class="text-xs text-fern">Fast, subtle, irregular pulse wave felt under the index finger.</p>
+            </div>
+
+            <!-- Pillar 2: Agni Digestive Flame Graphic -->
+            <div class="glass-card rounded-3xl p-5 flex flex-col justify-between">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <p class="text-[10px] uppercase tracking-[0.2em] text-turmeric font-bold">Jatharagni</p>
+                  <p id="outAgni" class="font-serif text-xl font-bold text-canopy mt-1">Vishama (Erratic)</p>
+                </div>
+                <!-- Dynamic Flame SVG -->
+                <div class="w-11 h-11 rounded-2xl bg-turmeric/15 border border-turmeric/30 flex items-center justify-center shrink-0">
+                  <svg id="agniFlameSvg" class="w-6 h-6 text-turmeric transition-transform duration-500" viewBox="0 0 24 24" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 2c.5 4-2 6-2 10a5 5 0 0 0 10 0c0-3-2-5-3-7-1 2-2 3-3 3 0-3 1-5-2-6z"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="my-3">
+                <div class="flex justify-between text-[11px] text-fern mb-1">
+                  <span>Metabolic Intensity</span>
+                  <span id="agniMeterLabel" class="text-turmeric font-semibold">Fluctuating</span>
+                </div>
+                <div class="w-full h-2 bg-jungle-950 rounded-full overflow-hidden">
+                  <div id="agniMeterBar" class="h-full bg-gradient-to-r from-vata via-turmeric to-pitta rounded-full transition-all duration-500" style="width: 52%"></div>
+                </div>
+              </div>
+              <p id="outAgniDesc" class="text-xs text-fern">Needs warm, punctual, spiced meals to stabilize rhythm.</p>
+            </div>
+
+            <!-- Pillar 3: Ama & Tongue Clarity Graphic -->
+            <div class="glass-card rounded-3xl p-5 flex flex-col justify-between">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <p class="text-[10px] uppercase tracking-[0.2em] text-terracotta font-bold">Ama &amp; Srotas</p>
+                  <p id="outAma" class="font-serif text-xl font-bold text-canopy mt-1">Mild Ama</p>
+                </div>
+                <div class="w-11 h-11 rounded-2xl bg-moss/15 border border-moss/30 flex items-center justify-center shrink-0 text-moss">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c-4.5 0-7 3-7 7.5 0 5 3 10.5 7 10.5s7-5.5 7-10.5C19 6 16.5 3 12 3z"/><path d="M12 7v8"/></svg>
+                </div>
+              </div>
+              <div class="my-3">
+                <div class="flex justify-between text-[11px] text-fern mb-1">
+                  <span>Channel Purity</span>
+                  <span id="amaPurityLabel" class="text-moss font-semibold">72% Clear</span>
+                </div>
+                <div class="w-full h-2 bg-jungle-950 rounded-full overflow-hidden">
+                  <div id="amaPurityBar" class="h-full bg-gradient-to-r from-terracotta to-moss rounded-full transition-all duration-500" style="width: 72%"></div>
+                </div>
+              </div>
+              <p id="outAmaDesc" class="text-xs text-fern">Assessed via Jihva coating and Mala buoyancy.</p>
+            </div>
+
+            <!-- Pillar 4: Manas Guna & Ojas Vitality -->
+            <div class="glass-card rounded-3xl p-5 flex flex-col justify-between">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <p class="text-[10px] uppercase tracking-[0.2em] text-kapha font-bold">Manas &amp; Ojas</p>
+                  <p id="outGuna" class="font-serif text-xl font-bold text-canopy mt-1">Rajas • Madhyama</p>
+                </div>
+                <div class="w-11 h-11 rounded-2xl bg-kapha/15 border border-kapha/30 flex items-center justify-center shrink-0 text-kapha">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M19.07 4.93l-2.12 2.12M7.05 16.95l-2.12 2.12"/></svg>
+                </div>
+              </div>
+              <div class="my-3">
+                <p id="outStrength" class="text-xs font-semibold text-turmeric">Madhyama Sara Vitality</p>
+                <p id="outChannelDesc" class="text-[11px] text-fern mt-0.5 truncate">Focus: Manovaha Srotas</p>
+              </div>
+              <p id="outGunaDesc" class="text-xs text-fern">Anchor active Rajasic drive with Sattvic evening stillness.</p>
+            </div>
+          </div>
+
+          <!-- 5. CHIKITSA: BOTANICAL APOTHECARY PRESCRIPTION PLAN -->
+          <div class="glass-card rounded-[2rem] p-6 sm:p-9 relative overflow-hidden">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-moss/15">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-turmeric">Samanya &amp; Vishesha Chikitsa</span>
+                <h3 class="font-serif text-3xl sm:text-4xl font-bold text-canopy mt-1">
+                  Therapeutic Protocol: <span id="outFocusTitle" class="text-turmeric italic">Pacify Excess Vata</span>
+                </h3>
+              </div>
+              <span id="outQualitiesBadge" class="text-xs font-semibold bg-turmeric/15 border border-turmeric/35 px-4 py-2.5 rounded-2xl text-turmeric self-start md:self-center">
+                Antidote Qualities: Warm • Moist • Unctuous • Grounding
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-7">
+              <!-- Ahara (Diet) -->
+              <div class="glass-subcard rounded-3xl p-6 border-t-2 border-t-moss">
+                <div class="flex items-center gap-3 mb-4">
+                  <div class="w-9 h-9 rounded-xl bg-moss/15 text-moss flex items-center justify-center">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+                  </div>
+                  <div>
+                    <h4 class="font-serif text-xl font-bold text-canopy">Ahara</h4>
+                    <p class="text-[11px] text-fern">Six-Taste Culinary Alchemy</p>
+                  </div>
+                </div>
+                <ul id="outDietList" class="space-y-3 text-sm text-canopy/90 list-disc pl-4 marker:text-moss leading-relaxed"></ul>
+              </div>
+
+              <!-- Dinacharya (Daily Rhythm) -->
+              <div class="glass-subcard rounded-3xl p-6 border-t-2 border-t-turmeric">
+                <div class="flex items-center gap-3 mb-4">
+                  <div class="w-9 h-9 rounded-xl bg-turmeric/15 text-turmeric flex items-center justify-center">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+                  </div>
+                  <div>
+                    <h4 class="font-serif text-xl font-bold text-canopy">Dinacharya</h4>
+                    <p class="text-[11px] text-fern">Circadian Rituals &amp; Bodywork</p>
+                  </div>
+                </div>
+                <ul id="outRoutineList" class="space-y-3 text-sm text-canopy/90 list-disc pl-4 marker:text-turmeric leading-relaxed"></ul>
+              </div>
+
+              <!-- Dravyaguna & Pranayama -->
+              <div class="glass-subcard rounded-3xl p-6 border-t-2 border-t-vata">
+                <div class="flex items-center gap-3 mb-4">
+                  <div class="w-9 h-9 rounded-xl bg-vata/15 text-vata flex items-center justify-center">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                  </div>
+                  <div>
+                    <h4 class="font-serif text-xl font-bold text-canopy">Dravyaguna</h4>
+                    <p class="text-[11px] text-fern">Botanicals &amp; Pranic Breath</p>
+                  </div>
+                </div>
+                <ul id="outMindList" class="space-y-3 text-sm text-canopy/90 list-disc pl-4 marker:text-vata leading-relaxed"></ul>
+              </div>
+            </div>
+
+            <!-- Ecological & Constitutional Modifiers Footer Strip -->
+            <div id="outContextStrip" class="mt-7 glass-subcard rounded-2xl p-4 text-xs text-fern flex flex-wrap items-center justify-between gap-4"></div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- INPUT CATEGORY 1: PHYSICAL ANATOMY                        -->
+        <!-- ========================================================= -->
+        <section id="panel-physical" role="tabpanel" class="tab-panel hidden glass-card rounded-[2rem] p-6 sm:p-9">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-6 border-b border-moss/15">
+            <div>
+              <span class="inline-block text-[10px] font-bold uppercase tracking-[0.22em] text-moss bg-moss/10 border border-moss/30 px-3 py-1 rounded-full mb-2">Category 01 • Prakriti Foundation</span>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-canopy">Physical &amp; Anatomical Traits</h2>
+              <p class="text-sm text-fern mt-1">Structural characteristics set at birth that anchor your lifelong Prakriti ratio.</p>
+            </div>
+            <span class="text-xs text-turmeric bg-turmeric/10 border border-turmeric/30 px-3.5 py-1.5 rounded-xl font-semibold self-start sm:self-auto">6 Variables</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-7">
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="bodyFrame" class="block text-sm font-semibold text-canopy">Body Frame &amp; Bone Structure <span class="text-xs font-normal text-turmeric">(Akriti)</span></label>
+              <p class="text-xs text-fern mt-1 mb-3.5">Skeletal proportions independent of temporary weight shifts.</p>
+              <select id="bodyFrame" data-scope="prakriti" data-weight="2" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="V" selected>Slender, narrow frame, light prominent bones (Vata)</option>
+                <option value="P">Medium, athletic, symmetrical build (Pitta)</option>
+                <option value="K">Broad shoulders/hips, sturdy heavy bone structure (Kapha)</option>
+              </select>
+            </div>
+
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="weightTendency" class="block text-sm font-semibold text-canopy">Lifelong Weight Tendency</label>
+              <p class="text-xs text-fern mt-1 mb-3.5">Innate ease of gaining or shedding body mass.</p>
+              <select id="weightTendency" data-scope="prakriti" data-weight="2" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="V">Naturally lean, hard to gain weight (Vata)</option>
+                <option value="P" selected>Moderate weight, gains or loses with focused effort (Pitta)</option>
+                <option value="K">Gains easily, retains mass, slow to lose (Kapha)</option>
+              </select>
+            </div>
+
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="skinType" class="block text-sm font-semibold text-canopy">Skin Texture &amp; Luster <span class="text-xs font-normal text-turmeric">(Twak)</span></label>
+              <p class="text-xs text-fern mt-1 mb-3.5">Natural oiliness, warmth, thickness, and reactivity.</p>
+              <select id="skinType" data-scope="both" data-weight="1.5" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="V" selected>Dry, thin, cool, prone to roughness or chapping (Vata)</option>
+                <option value="P">Warm, sensitive, prone to redness, freckles, or breakouts (Pitta)</option>
+                <option value="K">Thick, cool, smooth, naturally dewy and hydrated (Kapha)</option>
+              </select>
+            </div>
+
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="hairType" class="block text-sm font-semibold text-canopy">Hair Density &amp; Texture <span class="text-xs font-normal text-turmeric">(Kesha)</span></label>
+              <p class="text-xs text-fern mt-1 mb-3.5">Strand thickness, luster, and aging pattern.</p>
+              <select id="hairType" data-scope="prakriti" data-weight="1.5" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="V">Dry, wavy/frizzy, wispy, prone to split ends (Vata)</option>
+                <option value="P" selected>Fine, soft, straight, prone to early graying or thinning (Pitta)</option>
+                <option value="K">Thick, dense, lustrous, rich natural oils (Kapha)</option>
+              </select>
+            </div>
+
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="eyesNails" class="block text-sm font-semibold text-canopy">Eyes &amp; Nails Baseline</label>
+              <p class="text-xs text-fern mt-1 mb-3.5">Gaze quality and nail plate strength.</p>
+              <select id="eyesNails" data-scope="prakriti" data-weight="1.5" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="V" selected>Active darting eyes; brittle or vertically ridged nails (Vata)</option>
+                <option value="P">Sharp, bright, light-sensitive eyes; pink flexible nails (Pitta)</option>
+                <option value="K">Large, serene eyes with thick lashes; strong smooth nails (Kapha)</option>
+              </select>
+            </div>
+
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="jointsTeeth" class="block text-sm font-semibold text-canopy">Joints &amp; Dental Structure <span class="text-xs font-normal text-turmeric">(Sandhi)</span></label>
+              <p class="text-xs text-fern mt-1 mb-3.5">Joint lubrication/popping and enamel structure.</p>
+              <select id="jointsTeeth" data-scope="prakriti" data-weight="1.5" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="V">Prominent, cracking/popping joints; irregular teeth (Vata)</option>
+                <option value="P" selected>Loose, agile joints; medium teeth, tender gums (Pitta)</option>
+                <option value="K">Well-padded, cushioned joints; large, gleaming white teeth (Kapha)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-between gap-3 mt-8 pt-6 border-t border-moss/15">
+            <button type="button" data-goto="results" class="nav-step-btn px-5 py-3 rounded-2xl bg-jungle-850 hover:bg-jungle-800 text-turmeric border border-turmeric/30 text-sm font-semibold transition cursor-pointer">
+              ← Return to Profile
+            </button>
+            <button type="button" data-goto="physiological" class="nav-step-btn px-6 py-3 rounded-2xl bg-moss hover:bg-moss-dark text-jungle-950 text-sm font-bold transition cursor-pointer">
+              Next: Physiology &amp; Agni →
+            </button>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- INPUT CATEGORY 2: PHYSIOLOGICAL & AGNI                    -->
+        <!-- ========================================================= -->
+        <section id="panel-physiological" role="tabpanel" class="tab-panel hidden glass-card rounded-[2rem] p-6 sm:p-9">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-6 border-b border-moss/15">
+            <div>
+              <span class="inline-block text-[10px] font-bold uppercase tracking-[0.22em] text-pitta bg-pitta/10 border border-pitta/30 px-3 py-1 rounded-full mb-2">Category 02 • Metabolic Fire</span>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-canopy">Physiology, Agni &amp; Biorhythms</h2>
+              <p class="text-sm text-fern mt-1">Digestive potency, sleep architecture, thermal regulation, and taste cravings.</p>
+            </div>
+            <span class="text-xs text-turmeric bg-turmeric/10 border border-turmeric/30 px-3.5 py-1.5 rounded-xl font-semibold self-start sm:self-auto">6 Variables</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-7">
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="appetite" class="block text-sm font-semibold text-canopy">Digestive Fire &amp; Hunger <span class="text-xs font-normal text-turmeric">(Jatharagni)</span></label>
+              <p class="text-xs text-fern mt-1 mb-3.5">Consistency and intensity of daily mealtime hunger.</p>
+              <select id="appetite" data-scope="both" data-weight="2" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="V" selected>Erratic &amp; variable; fluctuates from ravenous to forgetful (Vishama / Vata)</option>
+                <option value="P">Intense &amp; punctual; hangry if meals are delayed (Tikshna / Pitta)</option>
+                <option value="K">Mild &amp; slow; comfortable skipping breakfast (Manda / Kapha)</option>
+                <option value="B">Steady, pleasant hunger with clean digestion (Sama Agni)</option>
+              </select>
+            </div>
+
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="digestion" class="block text-sm font-semibold text-canopy">Gut Transit &amp; Post-Meal State <span class="text-xs font-normal text-turmeric">(Koshtha)</span></label>
+              <p class="text-xs text-fern mt-1 mb-3.5">Typical digestive comfort after eating.</p>
+              <select id="digestion" data-scope="vikriti" data-weight="2" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="V" selected>Gas, distension, gurgling, dry or irregular elimination (Vata)</option>
+                <option value="P">Rapid digestion, acid reflux, warmth, or loose elimination (Pitta)</option>
+                <option value="K">Post-meal heaviness, drowsiness, slow sluggish transit (Kapha)</option>
+                <option value="B">Effortless lightness and regular daily elimination (Balanced)</option>
+              </select>
+            </div>
+
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="sleepPattern" class="block text-sm font-semibold text-canopy">Sleep Architecture &amp; Dreams <span class="text-xs font-normal text-turmeric">(Nidra)</span></label>
+              <p class="text-xs text-fern mt-1 mb-3.5">Depth of rest and nocturnal dream themes.</p>
+              <select id="sleepPattern" data-scope="vikriti" data-weight="1.8" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="V" selected>Light, interrupted sleep, kinetic/flying dreams (Vata)</option>
+                <option value="P">Moderate 6–7 hrs, vivid fiery or problem-solving dreams (Pitta)</option>
+                <option value="K">Deep, prolonged sleep, groggy waking, serene dreams (Kapha)</option>
+              </select>
+            </div>
+
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="energyPattern" class="block text-sm font-semibold text-canopy">Daily Pranic Stamina</label>
+              <p class="text-xs text-fern mt-1 mb-3.5">How energy crests and ebbs from dawn to dusk.</p>
+              <select id="energyPattern" data-scope="both" data-weight="1.5" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="V">Quick creative bursts followed by sudden fatigue (Vata)</option>
+                <option value="P" selected>High-output, laser-focused drive that risks burnout (Pitta)</option>
+                <option value="K">Slow morning ignition with marathon endurance (Kapha)</option>
+              </select>
+            </div>
+
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="thermoregulation" class="block text-sm font-semibold text-canopy">Thermal Comfort &amp; Perspiration</label>
+              <p class="text-xs text-fern mt-1 mb-3.5">Extremity warmth and sweat volume.</p>
+              <select id="thermoregulation" data-scope="both" data-weight="1.5" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="V">Cold hands/feet, craves sun &amp; warmth, minimal sweat (Vata)</option>
+                <option value="P" selected>Runs warm, flushes easily, profuse warm perspiration (Pitta)</option>
+                <option value="K">Cool skin, dislikes cold damp weather, moderate sweat (Kapha)</option>
+              </select>
+            </div>
+
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="tasteCravings" class="block text-sm font-semibold text-canopy">Instinctive Taste Cravings <span class="text-xs font-normal text-turmeric">(Rasa)</span></label>
+              <p class="text-xs text-fern mt-1 mb-3.5">Flavors you reach for when tired or stressed.</p>
+              <select id="tasteCravings" data-scope="vikriti" data-weight="1.2" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="V" selected>Warm soups, salty/crunchy snacks, or grounding sweets (Vata)</option>
+                <option value="P">Chilled drinks, juicy fruits, or bold spicy/savory fare (Pitta)</option>
+                <option value="K">Creamy desserts, pastries, or pungent spices for stimulation (Kapha)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-between gap-3 mt-8 pt-6 border-t border-moss/15">
+            <button type="button" data-goto="physical" class="nav-step-btn px-5 py-3 rounded-2xl bg-jungle-850 hover:bg-jungle-800 text-canopy border border-moss/25 text-sm font-medium transition cursor-pointer">
+              ← Previous: Physical
+            </button>
+            <button type="button" data-goto="mental" class="nav-step-btn px-6 py-3 rounded-2xl bg-moss hover:bg-moss-dark text-jungle-950 text-sm font-bold transition cursor-pointer">
+              Next: Mind &amp; Gunas →
+            </button>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- INPUT CATEGORY 3: MIND & MAHA GUNAS                       -->
+        <!-- ========================================================= -->
+        <section id="panel-mental" role="tabpanel" class="tab-panel hidden glass-card rounded-[2rem] p-6 sm:p-9">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-6 border-b border-moss/15">
+            <div>
+              <span class="inline-block text-[10px] font-bold uppercase tracking-[0.22em] text-vata bg-vata/10 border border-vata/30 px-3 py-1 rounded-full mb-2">Category 03 • Manas Prakriti</span>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-canopy">Mind, Emotion &amp; Maha Gunas</h2>
+              <p class="text-sm text-fern mt-1">Cognitive processing, stress reflexes, psychological Satva, and consciousness quality.</p>
+            </div>
+            <span class="text-xs text-turmeric bg-turmeric/10 border border-turmeric/30 px-3.5 py-1.5 rounded-xl font-semibold self-start sm:self-auto">6 Variables</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-7">
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="cognition" class="block text-sm font-semibold text-canopy">Learning &amp; Memory Retention <span class="text-xs font-normal text-turmeric">(Dhi / Smriti)</span></label>
+              <p class="text-xs text-fern mt-1 mb-3.5">Speed of comprehension versus long-term memory imprint.</p>
+              <select id="cognition" data-scope="prakriti" data-weight="1.5" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="V" selected>Rapid intuitive grasp, eclectic ideas, forgets quickly (Vata)</option>
+                <option value="P">Penetrating, logical, structured recall (Pitta)</option>
+                <option value="K">Unhurried absorption with near-permanent recall (Kapha)</option>
+              </select>
+            </div>
+
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="speechPace" class="block text-sm font-semibold text-canopy">Vocal Cadence &amp; Kinetic Tempo</label>
+              <p class="text-xs text-fern mt-1 mb-3.5">Natural pace of speaking, gesturing, and moving.</p>
+              <select id="speechPace" data-scope="prakriti" data-weight="1.5" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="V">Animated, rapid speech; quick agile movements (Vata)</option>
+                <option value="P" selected>Precise, persuasive speech; purposeful stride (Pitta)</option>
+                <option value="K">Resonant, soothing speech; measured graceful pace (Kapha)</option>
+              </select>
+            </div>
+
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="stressResponse" class="block text-sm font-semibold text-canopy">Acute Stress Reflex</label>
+              <p class="text-xs text-fern mt-1 mb-3.5">Default emotional wave under uncertainty or overload.</p>
+              <select id="stressResponse" data-scope="vikriti" data-weight="2" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="V" selected>Overthinking, anxious apprehension, insomnia (Vata)</option>
+                <option value="P">Frustration, sharp criticism, heated impatience (Pitta)</option>
+                <option value="K">Emotional withdrawal, numbness, heavy inertia (Kapha)</option>
+              </select>
+            </div>
+
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="decisionStyle" class="block text-sm font-semibold text-canopy">Decision Architecture</label>
+              <p class="text-xs text-fern mt-1 mb-3.5">Relationship with routine, novelty, and commitment.</p>
+              <select id="decisionStyle" data-scope="prakriti" data-weight="1.2" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="V">Improvisational, thrives on novelty, changes mind often (Vata)</option>
+                <option value="P" selected>Strategic, decisive, metrics- and goal-oriented (Pitta)</option>
+                <option value="K">Steady, loyal, anchors into time-tested traditions (Kapha)</option>
+              </select>
+            </div>
+
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="mentalGuna" class="block text-sm font-semibold text-canopy">Prevailing Consciousness Quality <span class="text-xs font-normal text-turmeric">(Maha Guna)</span></label>
+              <p class="text-xs text-fern mt-1 mb-3.5">Subtle vibrational tone of awareness right now.</p>
+              <select id="mentalGuna" data-scope="meta" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="Sattva">Sattva — Luminous clarity, equanimity, inner peace</option>
+                <option value="Rajas" selected>Rajas — Kinetic ambition, craving, perpetual motion</option>
+                <option value="Tamas">Tamas — Veiled heaviness, exhaustion, mental fog</option>
+              </select>
+            </div>
+
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="satvaResilience" class="block text-sm font-semibold text-canopy">Mental Fortitude <span class="text-xs font-normal text-turmeric">(Satva Pariksha)</span></label>
+              <p class="text-xs text-fern mt-1 mb-3.5">Capacity to endure adversity and adhere to protocols.</p>
+              <select id="satvaResilience" data-scope="meta" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="Pravara (High)">Pravara — Unshakeable composure under adversity</option>
+                <option value="Madhyama (Moderate)" selected>Madhyama — Steady resilience when supported by ritual</option>
+                <option value="Avara (Sensitive)">Avara — Highly porous nervous system; requires gentle care</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-between gap-3 mt-8 pt-6 border-t border-moss/15">
+            <button type="button" data-goto="physiological" class="nav-step-btn px-5 py-3 rounded-2xl bg-jungle-850 hover:bg-jungle-800 text-canopy border border-moss/25 text-sm font-medium transition cursor-pointer">
+              ← Previous: Physiology
+            </button>
+            <button type="button" data-goto="clinical" class="nav-step-btn px-6 py-3 rounded-2xl bg-moss hover:bg-moss-dark text-jungle-950 text-sm font-bold transition cursor-pointer">
+              Next: Ashtavidha Clinical →
+            </button>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- INPUT CATEGORY 4: ASHTAVIDHA & DASHAVIDHA CLINICAL EXAM   -->
+        <!-- ========================================================= -->
+        <section id="panel-clinical" role="tabpanel" class="tab-panel hidden glass-card rounded-[2rem] p-6 sm:p-9">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-6 border-b border-moss/15">
+            <div>
+              <span class="inline-block text-[10px] font-bold uppercase tracking-[0.22em] text-turmeric bg-turmeric/10 border border-turmeric/30 px-3 py-1 rounded-full mb-2">Category 04 • Classical Vaidya Diagnostics</span>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-canopy">Ashtavidha &amp; Dashavidha Exam</h2>
+              <p class="text-sm text-fern mt-1">Eight-fold clinical biomarkers (pulse, tongue, stool, urine, voice) &amp; tissue vitality.</p>
+            </div>
+            <span class="text-xs text-turmeric bg-turmeric/10 border border-turmeric/30 px-3.5 py-1.5 rounded-xl font-semibold self-start sm:self-auto">8 Variables</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-7">
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="pulseNadi" class="block text-sm font-semibold text-canopy">Radial Pulse Wave <span class="text-xs font-normal text-turmeric">(Nadi Pariksha)</span></label>
+              <p class="text-xs text-fern mt-1 mb-3.5">Subtle wave archetype felt beneath the three diagnostic fingers.</p>
+              <select id="pulseNadi" data-scope="vikriti" data-weight="2.5" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="V" selected>Subtle, rapid, irregular — Sarpa / Snake gait (Vata)</option>
+                <option value="P">Bounding, prominent, warm — Manduka / Frog leap (Pitta)</option>
+                <option value="K">Deep, slow, rolling — Hamsa / Swan glide (Kapha)</option>
+                <option value="B">Harmonious, rhythmic, balanced wave (Sama Nadi)</option>
+              </select>
+            </div>
+
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="tongueJihva" class="block text-sm font-semibold text-canopy">Tongue Topography <span class="text-xs font-normal text-turmeric">(Jihva Pariksha)</span></label>
+              <p class="text-xs text-fern mt-1 mb-3.5">Unbrushed morning coating, fissures, color, and margins.</p>
+              <select id="tongueJihva" data-scope="vikriti" data-weight="2.5" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="B">Rose-pink, supple, clean surface — Nirama (Balanced)</option>
+                <option value="V" selected>Dry, central cracks, thin gray/tan film, quivering (Vata)</option>
+                <option value="P">Crimson tip/margins, yellow-ochre coating (Pitta)</option>
+                <option value="K">Pale, swollen scalloped sides, thick white coating (Kapha)</option>
+              </select>
+            </div>
+
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="stoolMala" class="block text-sm font-semibold text-canopy">Elimination &amp; Buoyancy <span class="text-xs font-normal text-turmeric">(Mala Pariksha)</span></label>
+              <p class="text-xs text-fern mt-1 mb-3.5">Classical water-buoyancy check for heavy Ama residue.</p>
+              <select id="stoolMala" data-scope="vikriti" data-weight="1.8" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="B">Cohesive, floats effortlessly, minimal odor (Nirama)</option>
+                <option value="V" selected>Dry, fragmented, dark, or sluggish frequency (Vata)</option>
+                <option value="P">Unformed, urgent, warm, sharp odor (Pitta)</option>
+                <option value="K">Dense, sticky, sinks heavily, mucus strands (Sama / Kapha)</option>
+              </select>
+            </div>
+
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="urineMutra" class="block text-sm font-semibold text-canopy">Urinary Clarity <span class="text-xs font-normal text-turmeric">(Mutra Pariksha)</span></label>
+              <p class="text-xs text-fern mt-1 mb-3.5">Morning hue, transparency, and volume.</p>
+              <select id="urineMutra" data-scope="vikriti" data-weight="1.5" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="B" selected>Clear pale straw, steady hydration (Balanced)</option>
+                <option value="V">Scanty, pale watery, frequent urge (Vata)</option>
+                <option value="P">Concentrated amber/gold with warmth (Pitta)</option>
+                <option value="K">Cloudy, milky, or foamy volume (Kapha)</option>
+              </select>
+            </div>
+
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="voiceTouch" class="block text-sm font-semibold text-canopy">Voice &amp; Tactile Palpation <span class="text-xs font-normal text-turmeric">(Shabda &amp; Sparsha)</span></label>
+              <p class="text-xs text-fern mt-1 mb-3.5">Timbre of throat resonance and skin temperature.</p>
+              <select id="voiceTouch" data-scope="vikriti" data-weight="1.5" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="V">raspy/airy voice; cool dry skin surface (Vata)</option>
+                <option value="P" selected>Clear projecting voice; distinctly warm skin (Pitta)</option>
+                <option value="K">Deep velvety voice; cool, supple, plump skin (Kapha)</option>
+              </select>
+            </div>
+
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="activeSymptom" class="block text-sm font-semibold text-canopy">Chief Active Complaint <span class="text-xs font-normal text-turmeric">(Vikriti Lakshana)</span></label>
+              <p class="text-xs text-fern mt-1 mb-3.5">Most prominent imbalance asking for attention today.</p>
+              <select id="activeSymptom" data-scope="vikriti" data-weight="2.5" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="V" selected>Nervous restlessness, dryness, bloating, or insomnia (Vata)</option>
+                <option value="P">Acid heat, skin flare-ups, tension headaches, irritability (Pitta)</option>
+                <option value="K">Sinus mucus, sluggish heaviness, edema, brain fog (Kapha)</option>
+                <option value="B">Symptom-free — vibrant equilibrium (Swastha)</option>
+              </select>
+            </div>
+
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="tissueSara" class="block text-sm font-semibold text-canopy">Seven-Tissue Excellence <span class="text-xs font-normal text-turmeric">(Dhatu Sara)</span></label>
+              <p class="text-xs text-fern mt-1 mb-3.5">Structural integrity across plasma, blood, muscle, bone &amp; Ojas.</p>
+              <select id="tissueSara" data-scope="meta" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="Pravara">Pravara — Radiant immunity, dense bone &amp; muscle tone</option>
+                <option value="Madhyama" selected>Madhyama — Sound vitality with occasional depletion</option>
+                <option value="Avara">Avara — Delicate tissues needing Rasayana rebuilding</option>
+              </select>
+            </div>
+
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="vyayamaShakti" class="block text-sm font-semibold text-canopy">Exertion Capacity <span class="text-xs font-normal text-turmeric">(Vyayama Shakti)</span></label>
+              <p class="text-xs text-fern mt-1 mb-3.5">Physical threshold before brow sweat or breathlessness.</p>
+              <select id="vyayamaShakti" data-scope="meta" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="High Endurance">Pravara — Thrives on vigorous athletic training</option>
+                <option value="Moderate Stamina" selected>Madhyama — Best with rhythmic moderate movement</option>
+                <option value="Gentle Restorative">Avara — Requires gentle soma-restorative yoga</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-between gap-3 mt-8 pt-6 border-t border-moss/15">
+            <button type="button" data-goto="mental" class="nav-step-btn px-5 py-3 rounded-2xl bg-jungle-850 hover:bg-jungle-800 text-canopy border border-moss/25 text-sm font-medium transition cursor-pointer">
+              ← Previous: Mind &amp; Gunas
+            </button>
+            <button type="button" data-goto="context" class="nav-step-btn px-6 py-3 rounded-2xl bg-moss hover:bg-moss-dark text-jungle-950 text-sm font-bold transition cursor-pointer">
+              Next: Ecology &amp; Lineage →
+            </button>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- INPUT CATEGORY 5: ECOLOGY, SEASON & LINEAGE (NO NAME)     -->
+        <!-- ========================================================= -->
+        <section id="panel-context" role="tabpanel" class="tab-panel hidden glass-card rounded-[2rem] p-6 sm:p-9">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-6 border-b border-moss/15">
+            <div>
+              <span class="inline-block text-[10px] font-bold uppercase tracking-[0.22em] text-kapha bg-kapha/10 border border-kapha/30 px-3 py-1 rounded-full mb-2">Category 05 • Desha, Kala &amp; Kula</span>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-canopy">Ecology, Season &amp; Lineage</h2>
+              <p class="text-sm text-fern mt-1">Environmental habitat, circadian life stage, seasonal weather, and ancestral imprints.</p>
+            </div>
+            <span class="text-xs text-turmeric bg-turmeric/10 border border-turmeric/30 px-3.5 py-1.5 rounded-xl font-semibold self-start sm:self-auto">6 Variables</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-7">
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="lifeStage" class="block text-sm font-semibold text-canopy">Biological Life Epoch <span class="text-xs font-normal text-turmeric">(Vaya)</span></label>
+              <p class="text-xs text-fern mt-1 mb-3.5">Chronological stage naturally amplifying one primary dosha.</p>
+              <select id="lifeStage" data-scope="modifier" data-weight="0.8" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="K">Balyavastha — Youth &amp; Growth (Kapha epoch)</option>
+                <option value="P" selected>Madhyavastha — Prime Adulthood (Pitta epoch)</option>
+                <option value="V">Vriddhavastha — Elder Wisdom (Vata epoch)</option>
+              </select>
+            </div>
+
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="climateDesha" class="block text-sm font-semibold text-canopy">Bioregion &amp; Habitat <span class="text-xs font-normal text-turmeric">(Bhumi Desha)</span></label>
+              <p class="text-xs text-fern mt-1 mb-3.5">Moisture and terrain of your living environment.</p>
+              <select id="climateDesha" data-scope="modifier" data-weight="0.8" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="V">Jangala — Arid, alpine, dry or windswept terrain (Vata)</option>
+                <option value="K" selected>Anupa — Lush tropical rainforest, coastal or humid (Kapha/Pitta)</option>
+                <option value="B">Sadharana — Temperate mixed biome (Balanced)</option>
+              </select>
+            </div>
+
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="currentSeason" class="block text-sm font-semibold text-canopy">Prevailing Season <span class="text-xs font-normal text-turmeric">(Ritu Kala)</span></label>
+              <p class="text-xs text-fern mt-1 mb-3.5">Immediate atmospheric cycle influencing Vikriti.</p>
+              <select id="currentSeason" data-scope="modifier" data-weight="0.8" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="V" selected>Autumn / Early Winter — Crisp, dry, breezy (Vata Ritu)</option>
+                <option value="P">Summer / Late Monsoon — Radiant heat &amp; humidity (Pitta Ritu)</option>
+                <option value="K">Late Winter / Spring — Cool, damp, heavy (Kapha Ritu)</option>
+              </select>
+            </div>
+
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="satmya" class="block text-sm font-semibold text-canopy">Dietary &amp; Climatic Adaptability <span class="text-xs font-normal text-turmeric">(Oka Satmya)</span></label>
+              <p class="text-xs text-fern mt-1 mb-3.5">Resilience to unfamiliar cuisines, travel, and schedule changes.</p>
+              <select id="satmya" data-scope="meta" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="Sarva-Rasa (High)">Pravara — Digests all 6 tastes &amp; climates seamlessly</option>
+                <option value="Madhyama (Moderate)" selected>Madhyama — Adapts well with mild seasonal care</option>
+                <option value="Eka-Rasa (Sensitive)">Avara — Highly sensitive; thrives on simple familiar fare</option>
+              </select>
+            </div>
+
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="familyLineage" class="block text-sm font-semibold text-canopy">Ancestral Predisposition <span class="text-xs font-normal text-turmeric">(Kulaja)</span></label>
+              <p class="text-xs text-fern mt-1 mb-3.5">Constitutional patterns running through family lineage.</p>
+              <select id="familyLineage" data-scope="prakriti" data-weight="1" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="V" selected>Neurological sensitivity, joint dryness, or leanness (Vata)</option>
+                <option value="P">Metabolic heat, vascular/skin reactivity, strong drive (Pitta)</option>
+                <option value="K">Kaphic longevity, slow metabolism, or congestion (Kapha)</option>
+                <option value="B">Diverse / Balanced ancestral tapestry (Sama)</option>
+              </select>
+            </div>
+
+            <div class="glass-subcard rounded-2xl p-5">
+              <label for="srotasFocus" class="block text-sm font-semibold text-canopy">Target Bodily Pathway <span class="text-xs font-normal text-turmeric">(Srotas)</span></label>
+              <p class="text-xs text-fern mt-1 mb-3.5">Internal channel prioritized for rejuvenation.</p>
+              <select id="srotasFocus" data-scope="meta" class="botanical-select w-full rounded-xl border border-moss/25 bg-jungle-900/90 px-4 py-3 text-sm text-canopy focus:outline-none focus:border-turmeric transition">
+                <option value="Manovaha (Mind & Nervous System)" selected>Manovaha — Mind, sleep &amp; subtle nerve pathways</option>
+                <option value="Annavaha (Digestive Tract)">Annavaha — Gastrointestinal &amp; nutrient alchemy</option>
+                <option value="Pranavaha (Respiratory Flow)">Pranavaha — Pranic breath &amp; broncho-vitality</option>
+                <option value="Raktavaha (Blood & Skin Radiance)">Raktavaha — Hepatic circulation &amp; skin luster</option>
+                <option value="Rasayana (Total Ojas Longevity)">Rasayana — Comprehensive Ojas &amp; cellular renewal</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-between gap-3 mt-8 pt-6 border-t border-moss/15">
+            <button type="button" data-goto="clinical" class="nav-step-btn px-5 py-3 rounded-2xl bg-jungle-850 hover:bg-jungle-800 text-canopy border border-moss/25 text-sm font-medium transition cursor-pointer">
+              ← Previous: Clinical Exam
+            </button>
+            <button type="button" data-goto="results" class="nav-step-btn px-7 py-3.5 rounded-2xl bg-gradient-to-r from-turmeric to-amber-500 hover:from-amber-400 hover:to-turmeric text-jungle-950 text-sm font-bold transition shadow-[0_0_25px_rgba(234,179,75,0.4)] cursor-pointer">
+              Synthesize Profile Dashboard ✦
+            </button>
+          </div>
+        </section>
+
+      </form>
+    </main>
+  </div>
+
+  <!-- Custom Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 glass-card-gold text-canopy text-sm font-medium px-5 py-3.5 rounded-2xl flex items-center gap-3 pointer-events-none"
+  >
+    <span class="w-2.5 h-2.5 rounded-full bg-turmeric shadow-[0_0_10px_#EAB34B]"></span>
+    <span id="toastMessage">Synthesis updated</span>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION LOGIC                                         -->
+  <!-- ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const form = document.getElementById('ayurvedaForm');
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      const navStepButtons = document.querySelectorAll('.nav-step-btn');
+      const toastEl = document.getElementById('toast');
+      const toastMessageEl = document.getElementById('toastMessage');
+
+      // Drawer references
+      const leftDrawer = document.getElementById('leftDrawer');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const openDrawerBtn = document.getElementById('openDrawerBtn');
+      const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+      const editInputsHeroBtn = document.getElementById('editInputsHeroBtn');
+      const topHomeBtn = document.getElementById('topHomeBtn');
+      const currentViewCrumb = document.getElementById('currentViewCrumb');
+
+      let toastTimer = null;
+
+      // Store initial defaults
+      const defaultValues = {};
+      form.querySelectorAll('select').forEach((el) => {
+        defaultValues[el.id] = el.value;
+      });
+
+      // Poetic Botanical Archetype Subtitles per Prakriti Combination
+      const ARCHETYPE_SUBTITLES = {
+        'Vata Dominant': 'The Etheric Wind & Creative Zephyr',
+        'Pitta Dominant': 'The Solar Alchemist & Sovereign Flame',
+        'Kapha Dominant': 'The Emerald Canopy & Deep Earth Anchor',
+        'Vata-Pitta': 'The Kinetic Flame & Etheric Wind',
+        'Pitta-Vata': 'The Radiant Torch & Swift Breeze',
+        'Pitta-Kapha': 'The Thermal Spring & Golden Sun',
+        'Kapha-Pitta': 'The Fertile Rainforest & Warm Amber',
+        'Vata-Kapha': 'The Mist Over Ancient Roots',
+        'Kapha-Vata': 'The Mossy Sanctuary & Mountain Air',
+        'Tri-Doshic (Sama)': 'The Sacred Lotus Equilibrium'
+      };
+
+      // Recommendations Knowledge Base
+      const RECOMMENDATIONS = {
+        V: {
+          title: 'Pacify Excess Vata',
+          qualities: 'Antidote Qualities: Warm • Moist • Unctuous • Grounding',
+          diet: [
+            'Prioritize Sweet, Sour, and Salty tastes to anchor light, dry mobile energy.',
+            'Savor warm spiced stews, root vegetables, kitchari, cultured ghee, and soaked almonds.',
+            'Minimize cold raw salads, dry crackers, iced beverages, and late-afternoon stimulants.',
+            'Honor unhurried, punctual meal windows to entrain Vishama Agni.'
+          ],
+          routine: [
+            'Establish sacred circadian anchors: consistent meal hours and lights-out by 10:00 PM.',
+            'Anoint the body with warm cured sesame oil (Abhyanga) prior to morning bathing.',
+            'Favor slow, earth-connected movement: restorative Hatha, forest walks, tai chi.',
+            'Create a warm, dim, screen-free twilight sanctuary to soothe Manovaha Srotas.'
+          ],
+          mind: [
+            'Warming digestive aromatics: fresh ginger rhizome, cardamom pod, Ceylon cinnamon, ajwain.',
+            'Classical Rasayana allies: Ashwagandha root, Brahmi (Gotu Kola), and warm nutmeg decoctions.',
+            'Practice Nadi Shodhana (alternate-nostril pranayama) for 7 minutes at dusk.'
+          ]
+        },
+        P: {
+          title: 'Pacify Excess Pitta',
+          qualities: 'Antidote Qualities: Cool • Soothing • Sweet • Moderately Dry',
+          diet: [
+            'Emphasize Sweet, Bitter, and Astringent tastes toclear excess metabolic heat.',
+            'Enjoy cooling botanicals: bitter greens, cucumber, coconut, sweet melons, basmati, and cilantro.',
+            'Scale back pungent chilies, sour ferments, fried foods, vinegar, and dark-roast coffee.',
+            'Make midday lunch your most substantial meal when solar Jatharagni peaks.'
+          ],
+          routine: [
+            'Step out of blazing midday heat; favor moonlight strolls beneath canopy shade or near water.',
+            'Practice soothing self-massage with organic coconut or sunflower oil.',
+            'Channel intensity into non-competitive movement: swimming, fluid yoga, nature cycling.',
+            'Weave playfulness and unscheduled spaciousness into high-output workdays.'
+          ],
+          mind: [
+            'Cooling carminative spices: sweet fennel seed, coriander, fresh mint, Damascus rose petals.',
+            'Classical Pitta tonics: Shatavari, Amalaki (Indian Gooseberry), Guduchi, and aloe inner gel.',
+            'Practice Sheetali (cooling curled-tongue breath) to soften sharp reactivity.'
+          ]
+        },
+        K: {
+          title: 'Pacify Excess Kapha',
+          qualities: 'Antidote Qualities: Warm • Light • Dry • Invigorating',
+          diet: [
+            'Highlight Pungent, Bitter, and Astringent tastes to awaken sluggish metabolism.',
+            'Favor light, aromatic meals: steamed bitter greens, mung dahl, millet, barley, and clear broths.',
+            'Reduce heavy cheeses, cold dairy, refined sweets, deep-fried foods, and late suppers.',
+            'Sip hot ginger-tulsi infusions between meals to metabolize residual Ama.'
+          ],
+          routine: [
+            'Rise before 6:00 AM (Brahma Muhurta) ahead of the heavy morning Kapha cycle.',
+            'Perform raw silk glove or dry herbal powder brushing (Garshana) to mobilize lymph.',
+            'Commit to brisk, sweat-inducing movement: uphill hiking, dynamic Vinyasa, interval training.',
+            'Invite fresh sensory inspiration, declutter living spaces, and avoid daytime napping.'
+          ],
+          mind: [
+            'Thermogenic aromatics: Piper nigrum (black pepper), turmeric root, dry ginger, clove.',
+            'Classical Kapha botanicals: Trikatu formula, Tulsi (Holy Basil), Punarnava, and Triphala.',
+            'Practice invigorating Bhastrika or Kapalabhati breathwork each morning.'
+          ]
+        },
+        B: {
+          title: 'Preserve Tri-Doshic Harmony',
+          qualities: 'Antidote Qualities: Seasonal Ritucharya • Sattvic Moderation',
+          diet: [
+            'Weave all six classical Rasas (Sweet, Sour, Salty, Pungent, Bitter, Astringent) into main meals.',
+            'Choose freshly cooked, prana-rich seasonal produce harvested from local ecosystems.',
+            'Leave one-quarter of stomach capacity spacious to allow effortless digestive alchemy.'
+          ],
+          routine: [
+            'Pivot culinary spices and oil massage bases subtly as local seasons transition (Ritucharya).',
+            'Protect deep restorative sleep and unhurried morning tongue-scraping & hydration rituals.',
+            'Cross-train strength, supple mobility, and quiet contemplative rest.'
+          ],
+          mind: [
+            'Balanced tridoshic spice triad: toasted cumin, coriander seed, fennel, and golden turmeric.',
+            'Nourish Ojas and Sattva through daily silent meditation, forest immersion, and creative joy.'
+          ]
+        }
+      };
+
+      // =========================================================================
+      // HAMBURGER DRAWER & NAVIGATION
+      // =========================================================================
+      const VIEW_LABELS = {
+        results: 'Sacred Constitutional Synthesis',
+        physical: 'Category 01 of 05 • Physical Anatomy',
+        physiological: 'Category 02 of 05 • Physiology & Agni',
+        mental: 'Category 03 of 05 • Mind & Maha Gunas',
+        clinical: 'Category 04 of 05 • Ashtavidha Clinical',
+        context: 'Category 05 of 05 • Ecology & Lineage'
+      };
+
+      function openDrawer() {
+        drawerBackdrop.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          drawerBackdrop.classList.remove('opacity-0');
+          drawerBackdrop.classList.add('opacity-100');
+          leftDrawer.classList.remove('-translate-x-full');
+        });
+        openDrawerBtn.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeDrawer() {
+        drawerBackdrop.classList.remove('opacity-100');
+        drawerBackdrop.classList.add('opacity-0');
+        leftDrawer.classList.add('-translate-x-full');
+        openDrawerBtn.setAttribute('aria-expanded', 'false');
+        setTimeout(() => {
+          if (leftDrawer.classList.contains('-translate-x-full')) {
+            drawerBackdrop.classList.add('hidden');
+          }
+        }, 300);
+      }
+
+      openDrawerBtn.addEventListener('click', openDrawer);
+      closeDrawerBtn.addEventListener('click', closeDrawer);
+      drawerBackdrop.addEventListener('click', closeDrawer);
+      editInputsHeroBtn.addEventListener('click', openDrawer);
+      topHomeBtn.addEventListener('click', () => switchTab('results'));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !leftDrawer.classList.contains('-translate-x-full')) {
+          closeDrawer();
+        }
+      });
+
+      function switchTab(tabId) {
+        tabButtons.forEach((btn) => {
+          const isActive = btn.dataset.tab === tabId;
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+
+          if (btn.dataset.tab === 'results') {
+            btn.className = isActive
+              ? 'tab-btn w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold transition-all border cursor-pointer bg-gradient-to-r from-turmeric to-amber-500 text-jungle-950 border-turmeric shadow-[0_0_25px_rgba(234,179,75,0.35)]'
+              : 'tab-btn w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold transition-all border cursor-pointer bg-turmeric/10 text-turmeric hover:bg-turmeric/20 border-turmeric/35';
+          } else {
+            btn.className = isActive
+              ? 'tab-btn w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl text-sm font-bold transition-all border cursor-pointer bg-moss/25 text-canopy border-moss shadow-[0_0_20px_rgba(72,184,132,0.2)]'
+              : 'tab-btn w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl text-sm font-medium transition-all border cursor-pointer bg-jungle-900/80 text-fern hover:text-canopy hover:bg-jungle-850 border-moss/15';
+          }
+        });
+
+        tabPanels.forEach((panel) => {
+          panel.classList.toggle('hidden', panel.id !== `panel-${tabId}`);
+        });
+
+        currentViewCrumb.textContent = VIEW_LABELS[tabId] || 'Sacred Constitutional Synthesis';
+        if (tabId === 'results') {
+          topHomeBtn.classList.add('hidden');
+          topHomeBtn.classList.remove('inline-flex');
+          calculateAndRenderProfile();
+        } else {
+          topHomeBtn.classList.remove('hidden');
+          topHomeBtn.classList.add('inline-flex');
+        }
+
+        closeDrawer();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      navStepButtons.forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.goto));
+      });
+
+      // =========================================================================
+      // GRAPHICAL SVG GEOMETRY HELPERS
+      // =========================================================================
+      function computeRadarTrianglePoints(pct) {
+        // Center: (160, 162), Max radius: 96 (at ~75%+ score scaled gracefully so 33% = ~48px, 65% = ~88px)
+        const cx = 160;
+        const cy = 162;
+        const maxR = 96;
+        const scaleR = (val) => {
+          // Non-linear boost so typical 15%-65% dosha values fill the sacred yantra Expressively
+          const clamped = Math.min(82, Math.max(10, val));
+          return (clamped / 75) * maxR;
+        };
+
+        const rV = scaleR(pct.V);
+        const rP = scaleR(pct.P);
+        const rK = scaleR(pct.K);
+
+        // Angles: Vata = -90deg (top), Pitta = +30deg (bottom-right), Kapha = +150deg (bottom-left)
+        const radV = (-90 * Math.PI) / 180;
+        const radP = (30 * Math.PI) / 180;
+        const radK = (150 * Math.PI) / 180;
+
+        return {
+          v: { x: +(cx + rV * Math.cos(radV)).toFixed(1), y: +(cy + rV * Math.sin(radV)).toFixed(1) },
+          p: { x: +(cx + rP * Math.cos(radP)).toFixed(1), y: +(cy + rP * Math.sin(radP)).toFixed(1) },
+          k: { x: +(cx + rK * Math.cos(radK)).toFixed(1), y: +(cy + rK * Math.sin(radK)).toFixed(1) }
+        };
+      }
+
+      function updateDonutRing(id, pct) {
+        const circumference = 2 * Math.PI * 17; // ~106.81
+        const offset = circumference - (pct / 100) * circumference;
+        const el = document.getElementById(id);
+        if (el) {
+          el.setAttribute('stroke-dasharray', circumference.toFixed(1));
+          el.setAttribute('stroke-dashoffset', offset.toFixed(1));
+        }
+      }
+
+      // =========================================================================
+      // AYURVEDIC SCORING & SYNTHESIS ENGINE
+      // =========================================================================
+      function normalizeScores(raw) {
+        const total = raw.V + raw.P + raw.K;
+        if (total <= 0) return { V: 34, P: 33, K: 33 };
+        const v = Math.round((raw.V / total) * 100);
+        const p = Math.round((raw.P / total) * 100);
+        const k = Math.max(0, 100 - v - p);
+        return { V: v, P: p, K: k };
+      }
+
+      function classifyDoshaType(pct) {
+        const entries = [
+          { key: 'V', name: 'Vata', val: pct.V },
+          { key: 'P', name: 'Pitta', val: pct.P },
+          { key: 'K', name: 'Kapha', val: pct.K }
+        ].sort((a, b) => b.val - a.val);
+
+        const [first, second, third] = entries;
+
+        if (first.val - third.val <= 12) {
+          return { label: 'Tri-Doshic (Sama)', primary: 'B', ordered: entries };
+        }
+        if (first.val - second.val <= 15) {
+          return { label: `${first.name}-${second.name}`, primary: first.key, ordered: entries };
+        }
+        return { label: `${first.name} Dominant`, primary: first.key, ordered: entries };
+      }
+
+      function calculateAndRenderProfile() {
+        try {
+          const prakritiRaw = { V: 0, P: 0, K: 0 };
+          const vikritiRaw = { V: 0, P: 0, K: 0 };
+
+          form.querySelectorAll('select[data-scope]').forEach((sel) => {
+            const scope = sel.dataset.scope;
+            const weight = parseFloat(sel.dataset.weight || '1');
+            const val = sel.value;
+
+            if (scope === 'meta') return;
+
+            const addScore = (target, code, w) => {
+              if (code === 'V' || code === 'P' || code === 'K') {
+                target[code] += w;
+              } else if (code === 'B') {
+                target.V += w / 3;
+                target.P += w / 3;
+                target.K += w / 3;
+              }
+            };
+
+            if (scope === 'prakriti') {
+              addScore(prakritiRaw, val, weight);
+            } else if (scope === 'vikriti') {
+              addScore(vikritiRaw, val, weight);
+            } else if (scope === 'both') {
+              addScore(prakritiRaw, val, weight * 0.65);
+              addScore(vikritiRaw, val, weight * 0.85);
+            } else if (scope === 'modifier') {
+              addScore(vikritiRaw, val, weight);
+            }
+          });
+
+          const prakritiPct = normalizeScores(prakritiRaw);
+          const vikritiPct = normalizeScores(vikritiRaw);
+
+          const prakritiClass = classifyDoshaType(prakritiPct);
+          const vikritiClass = classifyDoshaType(vikritiPct);
+
+          const deltas = {
+            V: vikritiPct.V - prakritiPct.V,
+            P: vikritiPct.P - prakritiPct.P,
+            K: vikritiPct.K - prakritiPct.K
+          };
+
+          const activeSymptomVal = document.getElementById('activeSymptom').value;
+          let priorityKey = vikritiClass.primary;
+          if (activeSymptomVal === 'B' && vikritiClass.primary === 'B') {
+            priorityKey = 'B';
+          } else if (priorityKey === 'B') {
+            const maxDeltaKey = ['V', 'P', 'K'].sort((a, b) => deltas[b] - deltas[a])[0];
+            priorityKey = deltas[maxDeltaKey] > 5 ? maxDeltaKey : 'B';
+          }
+
+          const doshaFullNames = { V: 'Vata', P: 'Pitta', K: 'Kapha', B: 'Balanced' };
+          const vikritiStatusText =
+            priorityKey === 'B' ? 'Sama Equilibrium' : `Elevated ${doshaFullNames[priorityKey]}`;
+
+          // 1. Update Header & Drawer Badges
+          document.getElementById('headerPrakritiLabel').textContent = prakritiClass.label;
+          document.getElementById('headerVikritiLabel').textContent = vikritiStatusText;
+          document.getElementById('drawerPrakritiLabel').textContent = prakritiClass.label;
+
+          // 2. Update Hero Archetype Titles (No Person Name)
+          document.getElementById('outArchetypeTitle').textContent = `${prakritiClass.label} Prakriti`;
+          document.getElementById('outArchetypeSubtitle').textContent =
+            ARCHETYPE_SUBTITLES[prakritiClass.label] || 'Sacred Mind-Body Constitution';
+          document.getElementById('heroBalancePill').textContent = `Current State: ${vikritiStatusText}`;
+
+          document.getElementById('outPrakritiBadge').textContent = prakritiClass.label;
+          document.getElementById('outVikritiBadge').textContent = vikritiStatusText;
+
+          document.getElementById('outHeadlineSummary').textContent =
+            priorityKey === 'B'
+              ? `Your innate biological blueprint is ${prakritiClass.label}, and your dynamic clinical markers align harmoniously with this baseline. Continue seasonal Ritucharya and Sattvic nourishment.`
+              : `Your lifelong constitutional blueprint is ${prakritiClass.label}, while point-in-time diagnostics indicate ${vikritiStatusText.toLowerCase()}. Classical Chikitsa prioritizes pacifying ${doshaFullNames[priorityKey]} first through opposite qualities.`;
+
+          // 3. Update Hero Donut Rings
+          document.getElementById('heroRingVVal').textContent = `${prakritiPct.V}%`;
+          document.getElementById('heroRingPVal').textContent = `${prakritiPct.P}%`;
+          document.getElementById('heroRingKVal').textContent = `${prakritiPct.K}%`;
+          updateDonutRing('ringVata', prakritiPct.V);
+          updateDonutRing('ringPitta', prakritiPct.P);
+          updateDonutRing('ringKapha', prakritiPct.K);
+
+          // 4. Update Sacred Tri-Dosha Yantra Radar SVG
+          const pPts = computeRadarTrianglePoints(prakritiPct);
+          const vPts = computeRadarTrianglePoints(vikritiPct);
+
+          document.getElementById('yantraPrakritiPoly').setAttribute(
+            'points',
+            `${pPts.v.x},${pPts.v.y} ${pPts.p.x},${pPts.p.y} ${pPts.k.x},${pPts.k.y}`
+          );
+          document.getElementById('yantraVikritiPoly').setAttribute(
+            'points',
+            `${vPts.v.x},${vPts.v.y} ${vPts.p.x},${vPts.p.y} ${vPts.k.x},${vPts.k.y}`
+          );
+
+          const setCircle = (id, pt) => {
+            const c = document.getElementById(id);
+            if (c) {
+              c.setAttribute('cx', pt.x);
+              c.setAttribute('cy', pt.y);
+            }
+          };
+          setCircle('pDotV', pPts.v);
+          setCircle('pDotP', pPts.p);
+          setCircle('pDotK', pPts.k);
+          setCircle('vDotV', vPts.v);
+          setCircle('vDotP', vPts.p);
+          setCircle('vDotK', vPts.k);
+
+          // 5. Update 5 Elements (Panchamahabhuta) Matrix
+          // Blend 55% Prakriti + 45% Vikriti for lived elemental expression:
+          // Vata = 50% Ether + 50% Air; Pitta = 75% Fire + 25% Water; Kapha = 55% Water + 45% Earth
+          const blendV = prakritiPct.V * 0.55 + vikritiPct.V * 0.45;
+          const blendP = prakritiPct.P * 0.55 + vikritiPct.P * 0.45;
+          const blendK = prakritiPct.K * 0.55 + vikritiPct.K * 0.45;
+
+          const ether = Math.round(blendV * 0.48);
+          const air = Math.round(blendV * 0.52);
+          const fire = Math.round(blendP * 0.72);
+          const water = Math.round(blendP * 0.28 + blendK * 0.52);
+          const earth = Math.max(4, 100 - ether - air - fire - water);
+
+          const setElem = (name, val) => {
+            document.getElementById(`elem${name}Val`).textContent = `${val}%`;
+            document.getElementById(`elem${name}Bar`).style.width = `${Math.min(100, val * 1.9)}%`;
+          };
+          setElem('Ether', ether);
+          setElem('Air', air);
+          setElem('Fire', fire);
+          setElem('Water', water);
+          setElem('Earth', earth);
+
+          // 6. Update Prakriti & Vikriti Linear Spectrums
+          document.getElementById('prakritiVVal').textContent = `${prakritiPct.V}%`;
+          document.getElementById('prakritiPVal').textContent = `${prakritiPct.P}%`;
+          document.getElementById('prakritiKVal').textContent = `${prakritiPct.K}%`;
+          document.getElementById('prakritiVBar').style.width = `${prakritiPct.V}%`;
+          document.getElementById('prakritiPBar').style.width = `${prakritiPct.P}%`;
+          document.getElementById('prakritiKBar').style.width = `${prakritiPct.K}%`;
+
+          const formatDelta = (d) => (d > 0 ? `(+${d}% drift)` : d < 0 ? `(${d}% drift)` : `(aligned)`);
+          document.getElementById('vikritiVVal').textContent = `${vikritiPct.V}%`;
+          document.getElementById('vikritiPVal').textContent = `${vikritiPct.P}%`;
+          document.getElementById('vikritiKVal').textContent = `${vikritiPct.K}%`;
+          document.getElementById('vikritiVBar').style.width = `${vikritiPct.V}%`;
+          document.getElementById('vikritiPBar').style.width = `${vikritiPct.P}%`;
+          document.getElementById('vikritiKBar').style.width = `${vikritiPct.K}%`;
+
+          document.getElementById('deltaV').textContent = formatDelta(deltas.V);
+          document.getElementById('deltaP').textContent = formatDelta(deltas.P);
+          document.getElementById('deltaK').textContent = formatDelta(deltas.K);
+
+          // 7. Update Nadi Pariksha Live SVG Waveform
+          const nadiVal = document.getElementById('pulseNadi').value;
+          const nadiConfigs = {
+            V: {
+              badge: 'Sarpa (Snake)',
+              title: 'Rapid Irregular Wave',
+              color: '#7CC6FE',
+              path: 'M 0 24 Q 7 6, 14 24 T 26 24 Q 33 40, 41 24 T 55 24 Q 62 4, 70 24 T 88 24 Q 95 38, 103 24 T 122 24 Q 129 6, 137 24 T 158 24 Q 168 39, 178 24 T 200 24',
+              desc: 'Fast, subtle, irregular pulse wave felt under the index finger.'
+            },
+            P: {
+              badge: 'Manduka (Frog)',
+              title: 'Bounding High-Amplitude',
+              color: '#FF865B',
+              path: 'M 0 28 L 14 28 L 22 4 L 30 42 L 38 24 L 58 28 L 66 4 L 74 42 L 82 24 L 104 28 L 112 4 L 120 42 L 128 24 L 150 28 L 158 4 L 166 42 L 174 24 L 200 26',
+              desc: 'Forceful, bounding, warm pulse leaping beneath the middle finger.'
+            },
+            K: {
+              badge: 'Hamsa (Swan)',
+              title: 'Deep Rolling Sinusoid',
+              color: '#52D195',
+              path: 'M 0 24 C 25 6, 40 6, 66 24 C 92 42, 108 42, 134 24 C 160 6, 175 6, 200 24',
+              desc: 'Slow, dignified, broad wave gliding beneath the ring finger.'
+            },
+            B: {
+              badge: 'Sama (Balanced)',
+              title: 'Harmonic Tri-Dosha Pulse',
+              color: '#EAB34B',
+              path: 'M 0 24 Q 16 10, 33 24 T 66 24 Q 83 10, 100 24 T 133 24 Q 150 10, 166 24 T 200 24',
+              desc: 'Even tempo, supple depth, and coherent pranic rhythm.'
+            }
+          };
+          const nCfg = nadiConfigs[nadiVal] || nadiConfigs.V;
+          document.getElementById('outNadiBadge').textContent = nCfg.badge;
+          document.getElementById('outNadiTitle').textContent = nCfg.title;
+          document.getElementById('outNadiDesc').textContent = nCfg.desc;
+          const nadiPathEl = document.getElementById('nadiSvgPath');
+          nadiPathEl.setAttribute('d', nCfg.path);
+          nadiPathEl.setAttribute('stroke', nCfg.color);
+
+          // 8. Update Agni Flame & Meter
+          const appetiteVal = document.getElementById('appetite').value;
+          const agniMap = {
+            V: { title: 'Vishama (Erratic)', meter: '52%', label: 'Variable Flame', scale: 'scale(0.95)', desc: 'Fluctuating appetite; ground with warm, oiled, punctual meals.' },
+            P: { title: 'Tikshna (Hyper-Sharp)', meter: '92%', label: 'Blazing Flame', scale: 'scale(1.2)', desc: 'High digestive heat; never skip midday meals and avoid excess chili.' },
+            K: { title: 'Manda (Low Ember)', meter: '30%', label: 'Gentle Ember', scale: 'scale(0.8)', desc: 'Slow metabolic burn; kindle with ginger, black pepper, and light fare.' },
+            B: { title: 'Sama (Golden Flame)', meter: '74%', label: 'Steady Alchemy', scale: 'scale(1.05)', desc: 'Clean nutrient transformation with zero post-meal heaviness.' }
+          };
+          const agCfg = agniMap[appetiteVal] || agniMap.V;
+          document.getElementById('outAgni').textContent = agCfg.title;
+          document.getElementById('agniMeterLabel').textContent = agCfg.label;
+          document.getElementById('agniMeterBar').style.width = agCfg.meter;
+          document.getElementById('agniFlameSvg').style.transform = agCfg.scale;
+          document.getElementById('outAgniDesc').textContent = agCfg.desc;
+
+          // 9. Update Ama & Channel Purity Meter
+          const tongueVal = document.getElementById('tongueJihva').value;
+          const stoolVal = document.getElementById('stoolMala').value;
+          let amaTitle = 'Nirama (Clear)';
+          let amaPurity = '95%';
+          let amaDesc = 'Clean pink tongue and buoyant elimination confirm unobstructed Srotas.';
+          if (tongueVal === 'K' || stoolVal === 'K') {
+            amaTitle = 'Sama (Elevated Ama)';
+            amaPurity = '40%';
+            amaDesc = 'Thick tongue coat or sinking stool signals metabolic residue; favor warm spiced broths.';
+          } else if (tongueVal !== 'B' || stoolVal !== 'B') {
+            amaTitle = 'Mild Ama Film';
+            amaPurity = '70%';
+            amaDesc = 'Subtle digestive residue; scrape tongue upon waking and sip warm water.';
+          }
+          document.getElementById('outAma').textContent = amaTitle;
+          document.getElementById('amaPurityLabel').textContent = `${amaPurity} Pure`;
+          document.getElementById('amaPurityBar').style.width = amaPurity;
+          document.getElementById('outAmaDesc').textContent = amaDesc;
+
+          // 10. Update Manas Guna & Ojas Card
+          const gunaVal = document.getElementById('mentalGuna').value;
+          const satvaShort = document.getElementById('satvaResilience').value.split(' ')[0];
+          document.getElementById('outGuna').textContent = `${gunaVal} • ${satvaShort}`;
+          const gunaTips = {
+            Sattva: 'Luminous mental equipoise; sustain via dawn silence and botanical nature.',
+            Rajas: 'High kinetic drive; temper overstimulation with slow evening breathwork.',
+            Tamas: 'Heavy mental veil; uplift with morning sunlight, movement, and pranic spices.'
+          };
+          document.getElementById('outGunaDesc').textContent = gunaTips[gunaVal];
+
+          const saraVal = document.getElementById('tissueSara').value;
+          const srotasVal = document.getElementById('srotasFocus').value;
+          document.getElementById('outStrength').textContent = `${saraVal} Dhatu Vitality`;
+          document.getElementById('outChannelDesc').textContent = `Pathway: ${srotasVal}`;
+
+          // 11. Update Chikitsa Protocol Lists
+          const plan = RECOMMENDATIONS[priorityKey] || RECOMMENDATIONS.B;
+          document.getElementById('outFocusTitle').textContent = plan.title;
+          document.getElementById('outQualitiesBadge').textContent = plan.qualities;
+
+          const renderList = (elId, items) => {
+            document.getElementById(elId).innerHTML = items.map((item) => `<li>${item}</li>`).join('');
+          };
+          renderList('outDietList', plan.diet);
+          renderList('outRoutineList', plan.routine);
+          renderList('outMindList', plan.mind);
+
+          // 12. Update Ecological Context Strip
+          const getShortOption = (id) => {
+            const sel = document.getElementById(id);
+            return sel.options[sel.selectedIndex].text.split('—')[0].trim();
+          };
+          document.getElementById('outContextStrip').innerHTML = `
+            <span><strong class="text-turmeric">Epoch:</strong> ${getShortOption('lifeStage')}</span>
+            <span><strong class="text-moss">Biome:</strong> ${getShortOption('climateDesha')}</span>
+            <span><strong class="text-vata">Season:</strong> ${getShortOption('currentSeason')}</span>
+            <span><strong class="text-canopy">Satmya:</strong> ${document.getElementById('satmya').value}</span>
+            <span><strong class="text-canopy">Exertion:</strong> ${document.getElementById('vyayamaShakti').value}</span>
+          `;
+        } catch (err) {
+          console.error('Synthesis calculation error:', err);
+          showToast('Error updating synthesis.');
+        }
+      }
+
+      // =========================================================================
+      // UTILITIES: TOAST, COPY, RANDOMIZE, RESET, PRINT
+      // =========================================================================
+      function showToast(message) {
+        toastMessageEl.textContent = message;
+        toastEl.classList.remove('translate-y-24', 'opacity-0');
+        toastEl.classList.add('translate-y-0', 'opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('translate-y-24', 'opacity-0');
+          toastEl.classList.remove('translate-y-0', 'opacity-100');
+        }, 2800);
+      }
+
+      function randomizeAllInputs() {
+        form.querySelectorAll('select').forEach((sel) => {
+          sel.selectedIndex = Math.floor(Math.random() * sel.options.length);
+        });
+        calculateAndRenderProfile();
+        closeDrawer();
+        showToast('Simulated new constitutional case');
+      }
+
+      document.getElementById('randomizeBtn').addEventListener('click', randomizeAllInputs);
+      document.getElementById('heroRandomBtn').addEventListener('click', randomizeAllInputs);
+
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        Object.keys(defaultValues).forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.value = defaultValues[id];
+        });
+        calculateAndRenderProfile();
+        closeDrawer();
+        showToast('Baseline diagnostic variables restored');
+      });
+
+      document.getElementById('copySummaryBtn').addEventListener('click', () => {
+        const prakriti = document.getElementById('outPrakritiBadge').textContent;
+        const vikriti = document.getElementById('outVikritiBadge').textContent;
+        const pV = document.getElementById('prakritiVVal').textContent;
+        const pP = document.getElementById('prakritiPVal').textContent;
+        const pK = document.getElementById('prakritiKVal').textContent;
+        const vV = document.getElementById('vikritiVVal').textContent;
+        const vP = document.getElementById('vikritiPVal').textContent;
+        const vK = document.getElementById('vikritiKVal').textContent;
+        const agni = document.getElementById('outAgni').textContent;
+        const ama = document.getElementById('outAma').textContent;
+        const guna = document.getElementById('outGuna').textContent;
+        const focus = document.getElementById('outFocusTitle').textContent;
+        const qualities = document.getElementById('outQualitiesBadge').textContent;
+
+        const text = [
+          `ROGI PARIKSHA PATRIKA — CONSTITUTIONAL SYNTHESIS`,
+          `================================================`,
+          `Prakriti (Innate Blueprint): ${prakriti} (Vata ${pV} | Pitta ${pP} | Kapha ${pK})`,
+          `Vikriti (Current Expression): ${vikriti} (Vata ${vV} | Pitta ${vP} | Kapha ${vK})`,
+          `Jatharagni: ${agni} | Ama Status: ${ama} | Manas Guna: ${guna}`,
+          `Therapeutic Focus: ${focus}`,
+          `${qualities}`
+        ].join('\n');
+
+        try {
+          const tempArea = document.createElement('textarea');
+          tempArea.value = text;
+          tempArea.setAttribute('readonly', '');
+          tempArea.style.position = 'fixed';
+          tempArea.style.opacity = '0';
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempArea);
+          showToast('Constitutional synthesis copied to clipboard');
+        } catch (err) {
+          console.error('Clipboard copy failed:', err);
+          showToast('Unable to copy automatically');
+        }
+      });
+
+      document.getElementById('printReportBtn').addEventListener('click', () => {
+        window.print();
+      });
+
+      form.addEventListener('change', calculateAndRenderProfile);
+      window.addEventListener('DOMContentLoaded', calculateAndRenderProfile);
+      calculateAndRenderProfile();
+    })();
+  </script>
+</body>
+</html>

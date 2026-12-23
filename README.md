@@ -10,9 +10,9 @@
 |---|---|---|---|---|
 | `1.2.1.1.4` | 🌐 public | [cloud-me-pub-profiles-___](https://github.com/diegonmarcos/cloud-me-pub-profiles-___) `1.2.1.1.0` | Leaf.y | `1.2.Cloud-me/Pub/Profiles/` |
 
-Professional and personal profile sites: the `b_Profiles` group (myprofile, mySocials, cv_pdf, cv_web, landpage; mySocials moved in from front-media and the three CV and landing projects from front-individual, #1196) and `c_Circus/myAstro` (moved from CG-circus, #1218). Split on 2026-10-28 out of cloud-me-pub-profiles (formerly cloud-me-profiles), which is now the hub of the cloud-me-pub-profiles family.
+Professional and personal profile sites: the `b_Profiles` group (myprofile, mySocials, cv_pdf, cv_web, landpage; mySocials moved in from front-media and the three CV and landing projects from front-individual, #1196), `c_Circus/myAstro` (moved from CG-circus, #1218) and `c_Circus/pakriti` (the Prakriti page, #2262). Split on 2026-10-28 out of cloud-me-pub-profiles (formerly cloud-me-profiles), which is now the hub of the cloud-me-pub-profiles family.
 
-Paths mirror the original layout (`b_Profiles/...`, `c_Circus/myAstro` at the repo root); published URLs are unchanged. The Pages workflow of diegonmarcos.github.io checks this repo out over its workspace and publishes it. `SPLIT-PATHS.txt` lists the overlaid paths.
+Paths mirror the original layout (`b_Profiles/...`, `c_Circus/myAstro`, `c_Circus/pakriti` at the repo root); published URLs are unchanged. The Pages workflow of diegonmarcos.github.io checks this repo out over its workspace and publishes it. `SPLIT-PATHS.txt` lists the overlaid paths.
 
 ## Repository
 

@@ -1,6 +1,6 @@
 {
   "title": "cloud-me-pub-profiles-prf-prs",
-  "intro": "Professional and personal profile sites: the `b_Profiles` group (myprofile, mySocials, cv_pdf, cv_web, landpage; mySocials moved in from front-media and the three CV and landing projects from front-individual, #1196) and `c_Circus/myAstro` (moved from CG-circus, #1218). Split on 2026-10-28 out of cloud-me-pub-profiles (formerly cloud-me-profiles), which is now the hub of the cloud-me-pub-profiles family.\n\nPaths mirror the original layout (`b_Profiles/...`, `c_Circus/myAstro` at the repo root); published URLs are unchanged. The Pages workflow of diegonmarcos.github.io checks this repo out over its workspace and publishes it. `SPLIT-PATHS.txt` lists the overlaid paths.",
+  "intro": "Professional and personal profile sites: the `b_Profiles` group (myprofile, mySocials, cv_pdf, cv_web, landpage; mySocials moved in from front-media and the three CV and landing projects from front-individual, #1196), `c_Circus/myAstro` (moved from CG-circus, #1218) and `c_Circus/pakriti` (the Prakriti page, #2262). Split on 2026-10-28 out of cloud-me-pub-profiles (formerly cloud-me-profiles), which is now the hub of the cloud-me-pub-profiles family.\n\nPaths mirror the original layout (`b_Profiles/...`, `c_Circus/myAstro`, `c_Circus/pakriti` at the repo root); published URLs are unchanged. The Pages workflow of diegonmarcos.github.io checks this repo out over its workspace and publishes it. `SPLIT-PATHS.txt` lists the overlaid paths.",
   "sections": [
     {
       "title": "Repository",

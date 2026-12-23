@@ -4,3 +4,4 @@ b_Profiles/cv_pdf
 b_Profiles/cv_web
 b_Profiles/landpage
 c_Circus/myAstro
+c_Circus/pakriti
