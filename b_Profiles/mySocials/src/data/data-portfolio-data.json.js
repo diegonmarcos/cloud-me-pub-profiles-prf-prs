@@ -226,6 +226,15 @@
    "target": "page:pers/prakriti"
   },
   {
+   "id": "heritage",
+   "group": "profiles",
+   "label": "Heritage",
+   "visibility": "device",
+   "body": "sealed",
+   "line": "The family tree.",
+   "target": "page:pers/heritage"
+  },
+  {
    "id": "dd",
    "group": "profiles",
    "label": "DD",
@@ -911,6 +920,7 @@
       "social",
       "astro",
       "prakriti",
+      "heritage",
       "dd"
      ]
     }

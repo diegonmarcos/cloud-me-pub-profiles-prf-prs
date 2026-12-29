@@ -128,6 +128,8 @@
       "line": "The sky, as it was and as it is." },
     { "id": "prakriti", "group": "profiles", "label": "Prakriti", "visibility": "external", "href": "https://diegonmarcos.github.io/pakriti/", "body": "ringed",
       "line": "The Ayurvedic clinical profile." },
+    { "id": "heritage", "group": "profiles", "label": "Heritage", "visibility": "device", "body": "sealed",
+      "line": "The family tree." },
     { "id": "dd", "group": "profiles", "label": "DD", "visibility": "device", "body": "sealed",
       "line": "The due-diligence record." },
 
@@ -204,7 +206,7 @@
         { "kind": "facts", "source": { "file": "social.json", "path": "facts" }, "show": ["home", "languages", "work", "education"], "key": "icon", "label": "label", "value": "value" },
         { "kind": "chips", "title": "Interests", "source": { "file": "social.json", "path": "interests" } },
         { "kind": "feeds", "title": "Media, by the numbers", "entry": "pers-profiles" },
-        { "kind": "entries", "ids": ["pers-profiles", "social", "astro", "prakriti", "dd"] }
+        { "kind": "entries", "ids": ["pers-profiles", "social", "astro", "prakriti", "heritage", "dd"] }
       ]
     },
     {
