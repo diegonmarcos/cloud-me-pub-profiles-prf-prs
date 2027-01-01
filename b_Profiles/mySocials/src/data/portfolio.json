@@ -182,6 +182,10 @@
 
     { "id": "pers-vcard-personal", "group": "connect", "label": "VCard Personal", "visibility": "external", "href": "https://linktree.diegonmarcos.com/vcard-personal.html", "body": "beacon",
       "line": "The personal card, with its QR code." },
+    { "id": "pers-id-es", "group": "connect", "label": "EU Spain ID", "visibility": "device", "body": "sealed",
+      "line": "The Spanish identity card, in Cloud Me." },
+    { "id": "pers-id-br", "group": "connect", "label": "Brasil ID", "visibility": "device", "body": "sealed",
+      "line": "The Brazilian identity card, in Cloud Me." },
     { "id": "dms-top", "group": "connect", "label": "DMs", "visibility": "public", "href": "dms.html", "body": "beacon",
       "line": "Every channel to reach me, each a card with a QR code." },
     { "id": "pers-websites", "group": "connect", "label": "Websites", "visibility": "external", "href": "https://linktree.diegonmarcos.com/qrcode.html", "body": "beacon",
@@ -242,7 +246,7 @@
       "title": "Connect",
       "lead": "The closest orbit. One page holds every channel, each with its own QR code.",
       "blocks": [
-        { "kind": "entries", "ids": ["pers-vcard-personal", "dms-top", "pers-websites", "pers-qrcode"] }
+        { "kind": "entries", "ids": ["pers-vcard-personal", "pers-id-es", "pers-id-br", "dms-top", "pers-websites", "pers-qrcode"] }
       ]
     }
   ],

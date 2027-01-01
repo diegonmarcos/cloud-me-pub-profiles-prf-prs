@@ -806,6 +806,24 @@
    "target": "page:pers/pers-vcard-personal"
   },
   {
+   "id": "pers-id-es",
+   "group": "connect",
+   "label": "EU Spain ID",
+   "visibility": "device",
+   "body": "sealed",
+   "line": "The Spanish identity card, in Cloud Me.",
+   "target": "page:pers/pers-id-es"
+  },
+  {
+   "id": "pers-id-br",
+   "group": "connect",
+   "label": "Brasil ID",
+   "visibility": "device",
+   "body": "sealed",
+   "line": "The Brazilian identity card, in Cloud Me.",
+   "target": "page:pers/pers-id-br"
+  },
+  {
    "id": "dms-top",
    "group": "connect",
    "label": "DMs",
@@ -1011,6 +1029,8 @@
      "kind": "entries",
      "ids": [
       "pers-vcard-personal",
+      "pers-id-es",
+      "pers-id-br",
       "dms-top",
       "pers-websites",
       "pers-qrcode"
