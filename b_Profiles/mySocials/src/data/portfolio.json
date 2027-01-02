@@ -135,7 +135,6 @@
         { "label": "Tidal", "handle": { "file": "tidal.json", "path": "profile/username" }, "href": "tidal.html", "count": { "file": "tidal.json", "path": "profile/playlists" }, "unit": "playlists" },
         { "label": "LinkedIn", "handle": { "file": "linkedin.json", "path": "profile/url" }, "href": "linkedin.html", "count": { "file": "linkedin.json", "path": "experience", "len": true }, "unit": "roles" }
       ] },
-    { "id": "story", "visibility": "public", "href": "social.html", "body": "gem", "line": "The story view of the profile." },
     { "id": "ig0", "visibility": "public", "href": "instagram-diegocnmarcos_.html", "body": "gem", "line": "Instagram.",
       "fact": { "count": { "file": "ig0-diegocnmarcos_.json", "path": "posts", "len": true }, "unit": "posts" } },
     { "id": "ig1", "visibility": "public", "href": "instagram-diegocmarcos_.html", "body": "gem", "line": "Instagram.",
@@ -154,7 +153,6 @@
       "fact": { "count": { "file": "linkedin.json", "path": "experience", "len": true }, "unit": "roles" } },
     { "id": "orkut", "visibility": "public", "href": "orkut.html", "body": "gem", "line": "The archive." },
     { "id": "icq", "visibility": "public", "href": "icq.html", "body": "gem", "line": "The archive." },
-    { "id": "dms", "visibility": "public", "href": "dms.html", "body": "gem", "line": "Every channel, each with a QR code." },
     { "id": "social", "visibility": "public", "href": "social.html", "body": "gem",
       "line": "The short version of me: photos, prompts, interests.",
       "fact": { "count": { "file": "social.json", "path": "interests", "len": true }, "unit": "interests" } },

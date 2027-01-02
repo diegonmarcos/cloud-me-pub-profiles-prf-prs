@@ -214,16 +214,6 @@
    "target": "page:pers/personal"
   },
   {
-   "id": "story",
-   "group": "socials",
-   "label": "Story",
-   "visibility": "public",
-   "href": "social.html",
-   "body": "gem",
-   "line": "The story view of the profile.",
-   "target": "page:pers/story"
-  },
-  {
    "id": "ig0",
    "group": "socials",
    "label": "ig0",
@@ -354,16 +344,6 @@
    "body": "gem",
    "line": "The archive.",
    "target": "page:pers/icq"
-  },
-  {
-   "id": "dms",
-   "group": "socials",
-   "label": "DMs",
-   "visibility": "public",
-   "href": "dms.html",
-   "body": "gem",
-   "line": "Every channel, each with a QR code.",
-   "target": "page:pers/dms"
   },
   {
    "id": "social",
@@ -1102,7 +1082,6 @@
      "kind": "entries",
      "ids": [
       "personal",
-      "story",
       "ig0",
       "ig1",
       "ig2",
@@ -1113,7 +1092,6 @@
       "linkedin",
       "orkut",
       "icq",
-      "dms",
       "social"
      ]
     }

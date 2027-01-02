@@ -24,10 +24,6 @@
      "label": "MySocials"
     },
     {
-     "id": "story",
-     "label": "Story"
-    },
-    {
      "id": "ig0",
      "label": "ig0"
     },
@@ -66,10 +62,6 @@
     {
      "id": "icq",
      "label": "ICQ"
-    },
-    {
-     "id": "dms",
-     "label": "DMs"
     },
     {
      "id": "social",
