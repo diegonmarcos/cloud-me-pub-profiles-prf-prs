@@ -17,21 +17,25 @@ const DATA = JSON.parse(fs.readFileSync(path.join(__dirname, 'src/data/portfolio
 const ENTRIES = DATA.entries, PREFIX = 'page:pers/';
 const SHIPPED = ['portfolio.html', 'portfolio.js', 'portfolio-3d.js', 'style-portfolio.css', 'data-portfolio-data.json.js', 'portfolio-portrait.webp'];
 const bad = [];
-// #2089 Trackers orbit (parity): between Achieves and Refs with Nav, Health, Money, Media; Health moved here from Profiles, nothing else left
-{
-  const g = DATA.groups.map(x => x.id);
-  if (g.join() !== 'profiles,socials,scanners,achieves,trackers,refs,connect') bad.push(`orbits are ${g}, want profiles,socials,scanners,achieves,trackers,refs,connect`);
-  // #2538 Media is dissolved into the Socials orbit and the scanners have their own; no page is lost
-  const ids = o => ENTRIES.filter(e => e.group === o).map(e => e.id).join();
-  if (ids('socials') !== 'personal,story,ig0,ig1,ig2,face0,pinterest,youtube,tidal,linkedin,orkut,icq,dms,social') bad.push(`Socials holds ${ids('socials')}`);
-  if (ids('scanners') !== 'biomed,prakriti,astro,heritage') bad.push(`Scanners holds ${ids('scanners')}`);
-  const t = ENTRIES.filter(e => e.group === 'trackers').map(e => e.id);
-  if (t.join() !== 'trk-nav,trk-health,trk-money,trk-media') bad.push(`Trackers holds ${t}`);
-  if (ENTRIES.some(e => e.id === 'health' || (e.group === 'profiles' && /health/i.test(e.id)))) bad.push('Health is still in Profiles');
-  for (const id of ['personal-hub', 'pers-cards', 'personal', 'story', 'ig0', 'ig1', 'ig2', 'face0', 'pinterest', 'youtube', 'tidal', 'linkedin', 'orkut', 'icq', 'dms', 'biomed', 'social', 'astro', 'prakriti', 'heritage', 'dd', 'geo', 'endurance', 'growth', 'community', 'by30', 'by40', 'by50', 'shelf', 'vinyl', 'bar'])
-    if (!ENTRIES.some(e => e.id === id)) bad.push(`entry ${id} was lost`);
-  if (!DATA.chapters.some(c => c.id === 'trackers')) bad.push('no Trackers chapter');
-}
+// #2538 the orbits, their bodies, the index and the chapters are Cloud Me's Pers rows and their pages, in order, checked both ways against
+// the copy of its declaration (src/data/cloudme-pers.json): a page that is no entry is red, and so is an entry that is no page
+const CLOUDME = JSON.parse(fs.readFileSync(path.join(__dirname, 'src/data/cloudme-pers.json'), 'utf8')).groups;
+const parity = d => {
+  const rows = CLOUDME.map(g => g.id).join();
+  if (d.groups.map(g => g.id).join() !== rows) bad.push(`orbits are ${d.groups.map(g => g.id)}, Cloud Me's rows are ${rows}`);
+  if (d.chapters.map(c => c.id).join() !== rows) bad.push(`chapters are ${d.chapters.map(c => c.id)}, want ${rows}`);
+  const want = CLOUDME.flatMap(g => g.pages.map(p => `${g.id}/${p.id}/${p.label}`)), got = d.entries.map(e => `${e.group}/${e.id}/${e.label}`);
+  for (const x of want) if (!got.includes(x)) bad.push(`Cloud Me's page ${x} is no entry`);
+  for (const x of got) if (!want.includes(x)) bad.push(`the entry ${x} is no page of Cloud Me`);
+  if (!bad.length && got.join() !== want.join()) bad.push('the entries are not in Cloud Me\'s order');
+  // the orbits stay apart: radii, and the still page's tilted ellipses at both squashes
+  const rings = [...d.groups].sort((a, b) => a.radius - b.radius);
+  const rho = (g, t, q) => { const a = t - g.tilt * Math.PI / 180; return g.radius * q / Math.hypot(q * Math.cos(a), Math.sin(a)); };
+  for (let i = 1; i < rings.length; i++) {
+    if (rings[i].radius - rings[i - 1].radius < 0.34) bad.push(`orbits ${rings[i - 1].id} and ${rings[i].id} are too close`);
+    for (const q of [0.42, 0.68]) if ([...Array(360).keys()].some(t => rho(rings[i], t * Math.PI / 180, q) <= rho(rings[i - 1], t * Math.PI / 180, q))) bad.push(`orbits ${rings[i - 1].id} and ${rings[i].id} cross on the still page`);
+  }
+};
 (async () => {
   for (const f of SHIPPED) if (!fs.existsSync(path.join(distDir, f))) bad.push(`dist lacks ${f}`);
   if (bad.length) { console.log('FAIL\n' + bad.map(b => '  - ' + b).join('\n')); process.exit(1); }
@@ -41,6 +45,7 @@ const bad = [];
     const hit = text.match(re); if (hit) bad.push(`the page ships ${name}: ${hit[0]}`);
   }
   const shipped = (() => { const g = {}; require('vm').runInNewContext(fs.readFileSync(path.join(distDir, 'data-portfolio-data.json.js'), 'utf8'), { globalThis: g, window: g }); return (g.PORTAL_DATA || {})['portfolio-data'] || { entries: [] }; })();
+  if (shipped.entries.length) parity(shipped);
   for (const e of shipped.entries) if (e.visibility === 'device' && (e.href || e.collection || e.feeds)) bad.push(`device entry ${e.id} carries a link or data`);
   const server = http.createServer((q, r) => {
     const f = path.join(distDir, decodeURIComponent(q.url.split('?')[0]).replace(/^\/+/, '') || 'index.html');

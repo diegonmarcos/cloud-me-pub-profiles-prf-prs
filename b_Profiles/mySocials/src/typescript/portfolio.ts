@@ -12,6 +12,8 @@ type Frame = { w: number; h: number; cx: number; cy: number; r: number; squash: 
 type Scene = { select(id: string): void; focus(group: string): void; resize(): void; setActive(on: boolean): void; stats(): Dict };
 
 const D: Dict = (globalThis as any).PORTAL_DATA['portfolio-data'];
+// the build stamps this script's URL with the bundles' hash; the lazy 3D bundle takes the same stamp, so an app that keeps files by URL fetches it anew
+const VERSION: string = (document.currentScript as HTMLScriptElement | null)?.src.replace(/^[^?]*/, '') || '';
 const L: Dict = D.labels;
 const entries: Entry[] = D.entries;
 const groups: Dict[] = D.groups;
@@ -220,7 +222,7 @@ function start3d(): void {
   setMode('loading');
   const fail = (): void => { loading = false; setMode('lite', D.controls.lite_reason_webgl); };
   const tag = document.createElement('script');
-  tag.src = 'portfolio-3d.js';
+  tag.src = 'portfolio-3d.js' + VERSION;
   tag.onerror = fail;
   tag.onload = (): void => {
     try {

@@ -8,6 +8,10 @@ A reference is an object with `file` (a JSON file of src/data) and `path` (keys 
 or `html` (a page of src/) and `pattern` (one capture group, per line). `len` turns the value into a count; an object that
 also names `title` is a collection (a list of rows, mapped field by field). Everything else is copied as declared.
 
+ORBITS (#2538): src/data/cloudme-pers.json, copied by Cloud Me from its Pers rows, names the orbits in order, their labels and their
+pages. Every such page must have an entry here and every entry must be such a page. portfolio.json declares only how each orbit looks
+(`groups`: numeral, line, hue, radius, tilt). A chapter block's `ids` may be "*": the orbit's pages.
+
 PRIVACY: the private schemas and the mock feed are refused as sources, a `device` entry may carry no link, collection or
 feed, and the output is scanned for contact details before it is written.
 """
@@ -17,6 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "src", "data")
 CONFIG = os.path.join(DATA, "portfolio.json")
 OUT = os.path.join(DATA, "portfolio-data.json")
+CLOUDME = os.path.join(DATA, "cloudme-pers.json")
 REFUSED = {"profile-health.json", "profile-dd.json", "strava.json"}
 CONTACT = [r"[\w.+-]+@[\w-]+\.[\w.]+", r"wa\.me", r"t\.me/", r"viber:", r"mailto:", r"\+?\d[\d ()-]{8,}\d"]
 ROW_FIELDS = ("title", "by", "year", "color", "color2", "count")
@@ -89,9 +94,39 @@ def resolve(v, key=""):
     return v
 
 
+def orbit(cfg):
+    """`cfg` with its groups, entries and "*" chapter blocks in Cloud Me's order: one source, checked both ways."""
+    with open(CLOUDME, encoding="utf-8") as f:
+        rows = json.load(f)["groups"]
+    styles = {g["id"]: g for g in cfg["groups"]}
+    if sorted(styles) != sorted(r["id"] for r in rows):
+        die("portfolio.json draws the orbits %s, Cloud Me has the rows %s" % (sorted(styles), [r["id"] for r in rows]))
+    by_id = {e["id"]: e for e in cfg["entries"]}
+    groups, entries = [], []
+    for row in rows:
+        groups.append({**styles[row["id"]], "label": row["label"]})
+        for page in row["pages"]:
+            if page["id"] not in by_id:
+                die("Cloud Me's page %s (%s) has no entry in portfolio.json" % (page["id"], row["label"]))
+            e = by_id.pop(page["id"])
+            entries.append({"id": e["id"], "group": row["id"], "label": page["label"], **{k: v for k, v in e.items() if k != "id"}})
+    if by_id:
+        die("portfolio.json has entries that are no page of a Cloud Me row: %s" % ", ".join(by_id))
+    chapters = sorted(cfg["chapters"], key=lambda c: [r["id"] for r in rows].index(c["id"]))
+    for ch in chapters:
+        pages = [e["id"] for e in entries if e["group"] == ch["id"] and e.get("visibility") != "here"]
+        for b in ch["blocks"]:
+            if b.get("ids") == "*":
+                b["ids"] = pages
+        shown = [i for b in ch["blocks"] for i in b.get("ids", []) + ([b["entry"]] if b["kind"] == "collection" else [])]
+        if [p for p in pages if p not in shown]:
+            die("chapter %s does not show %s" % (ch["id"], [p for p in pages if p not in shown]))
+    return {**cfg, "groups": groups, "entries": entries, "chapters": chapters}
+
+
 def build():
     with open(CONFIG, encoding="utf-8") as f:
-        cfg = json.load(f)
+        cfg = orbit(json.load(f))
     out = resolve({k: v for k, v in cfg.items() if not k.startswith("_")})
     out["hero"]["portrait"] = {"src": cfg["hero"]["portrait"]["out"], "alt": cfg["hero"]["portrait"]["alt"]}
     by_id = {}

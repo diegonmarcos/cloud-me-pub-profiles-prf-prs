@@ -1,5 +1,5 @@
 // #2020 Personal portfolio: the 3D orrery (three.js, bundled; loaded by portfolio.ts only when it is wanted).
-// Three tilted orbits (Profiles, Achieves, Refs) around the portrait. Every body is procedural and, where the page has
+// One tilted orbit per Pers row of Cloud Me (data.groups) around the portrait. Every body is procedural and, where the page has
 // public data, BUILT FROM it: one box per book, one disc per record, one bottle per wine, one frame per film, one sheet per
 // article, one plate per course with one bead per dish, one moon per feed sized by its count. A page whose data is
 // private is a sealed cage with nothing inside. No models, no textures except the portrait.
@@ -20,8 +20,9 @@ type Opts = { canvas: HTMLCanvasElement; tags: HTMLElement; data: Dict; bodies: 
 type Body = { id: string; ring: number; angle: number; node: Group; spin: Object3D; scale: number; tag: HTMLElement | null; pulse?: Mesh[] };
 
 const FOV = 30;
-const INCLINE = [[0.1, 0.04], [-0.07, -0.05], [0.13, 0.02], [-0.16, 0.08]];
-const SPEED = [0.05, -0.034, 0.024, 0.085];
+// one incline and one speed per orbit: the rings share a centre and differ in radius by 0.35 or more, so no two bodies can meet
+const INCLINE = [[0.1, 0.04], [-0.07, -0.05], [0.13, 0.02], [-0.16, 0.08], [0.06, -0.07], [-0.11, -0.02], [0.08, 0.06]];
+const SPEED = [0.05, -0.022, 0.034, -0.028, 0.044, -0.038, 0.07];
 const SIZE = 0.82;
 
 const lift = (hex: string, min = 0.34): Color => {
@@ -119,7 +120,8 @@ const BUILD: Record<string, (e: Dict, hue: Color, body: Body) => Object3D> = {
     return g;
   },
   gem: (e, hue) => {
-    const n = (e.fact && e.fact.count) || 0, g = new Group();
+    // one moon per item of a short list; a long one (posts, pins) is shown on a log scale
+    const count = (e.fact && e.fact.count) || 0, n = count > 12 ? Math.min(30, Math.round(Math.log2(count) * 2.5)) : count, g = new Group();
     g.add(new Mesh(new OctahedronGeometry(0.15, 0), solid(hue, { roughness: 0.2, metalness: 0.35, emissive: hue, emissiveIntensity: 0.18 })));
     if (n) g.add(instanced(new SphereGeometry(0.024, 10, 8), solid('#f5f0ea', { flatShading: false }), n, (i, o) => { const a = (i / n) * Math.PI * 2; o.position.set(Math.cos(a) * 0.23, 0, Math.sin(a) * 0.23); return null; }));
     g.rotation.z = 0.35;

@@ -67,13 +67,17 @@ jobs:
           npx esbuild src/typescript/portfolio-3d.ts --bundle --format=iife --target=es2020 --minify --legal-comments=inline --outfile=dist/portfolio-3d.js
           npx sass --no-source-map --style=compressed src/scss/theme-portfolio.scss dist/style-portfolio.css
           cp src/portfolio.html src/fonts/*.woff2 src/media/portfolio-portrait.webp src/data/data-portfolio-data.json.js dist/
+          # #2538 the bundles' URLs carry their hash: an app that keeps CSS and JS by URL (Cloud Me) fetches a changed one
+          v=$(cat dist/portfolio.js dist/portfolio-3d.js dist/style-portfolio.css | sha256sum | cut -c1-12)
+          sed -i -E "s/(portfolio\.js|style-portfolio\.css)\"/\1?v=$v\"/g" dist/portfolio.html
+          test "$(grep -c "?v=$v" dist/portfolio.html)" = 2
           ls -l dist/portfolio.html dist/portfolio.js dist/portfolio-3d.js dist/style-portfolio.css dist/data-portfolio-data.json.js dist/portfolio-portrait.webp dist/instrument-serif-*.woff2
           grep -q 'cdn\|unpkg\|jsdelivr\|googleapis' dist/portfolio.html dist/portfolio.js dist/style-portfolio.css && { echo 'the portfolio names a runtime CDN'; exit 1; } || true
       - name: Portfolio guard on the built dist (every entry linked, 3D starts, still form complete without WebGL and under reduced motion, app bridge, nothing private)
         run: node test-portfolio.js
       - name: Portfolio mutations, the guard must go red on a dropped entry, a private entry given a link and a contact detail
         run: |
-          for m in drop leak contact; do rm -rf "$RUNNER_TEMP/pf-$m" && cp -r dist "$RUNNER_TEMP/pf-$m"; done
+          for m in drop leak contact dd qr wires; do rm -rf "$RUNNER_TEMP/pf-$m" && cp -r dist "$RUNNER_TEMP/pf-$m"; done
           python3 - "$RUNNER_TEMP" <<'PY'
           import re, sys, os
           t = sys.argv[1]
@@ -82,10 +86,16 @@ jobs:
               assert n != s, 'mutation %s did not apply' % m
               open(p, 'w', encoding='utf-8').write(n)
           edit('drop', lambda s: s.replace('"id": "by50"', '"id": "by50x"', 1))
+          # parity with Cloud Me's rows, both ways: DD added back, QR Codes added back, Accounts Wires removed
+          entry = lambda g, i, l: '{"id": "%s", "group": "%s", "label": "%s", "visibility": "device", "body": "sealed", "line": "x", "target": "page:pers/%s"},' % (i, g, l, i)
+          add = lambda g, i, l: lambda s: s.replace('"entries": [', '"entries": [' + entry(g, i, l), 1)
+          edit('dd', add('profiles', 'dd', 'DD'))
+          edit('qr', add('connect', 'pers-qrcode', 'QR Codes'))
+          edit('wires', lambda s: s.replace('"id": "pers-accounts-wires"', '"id": "gone"', 1))
           edit('leak', lambda s: s.replace('"label": "Health",\n   "visibility": "device",', '"label": "Health",\n   "visibility": "device",\n   "href": "health.html",', 1))
           edit('contact', lambda s: s.replace('The gonzo archive.', 'The gonzo archive. someone@example.org', 1))
           PY
-          for m in drop leak contact; do
+          for m in drop leak contact dd qr wires; do
             if node test-portfolio.js --dist "$RUNNER_TEMP/pf-$m"; then echo "portfolio guard stayed green on mutation $m"; exit 1; fi
             echo "mutation $m went red, as required"
           done

@@ -40,7 +40,7 @@
  },
  "labels": {
   "index_title": "The index",
-  "index_lead": "Forty-four pages, seven orbits. Everything under Pers is here.",
+  "index_lead": "Seven orbits, one for each row of Pers. Everything under Pers is here.",
   "search": "Filter pages",
   "search_placeholder": "Type a page name",
   "filter_all": "All",
@@ -73,7 +73,7 @@
    "numeral": "I",
    "line": "Who I am, in every form I have kept.",
    "hue": "#b9a2ff",
-   "radius": 1.28,
+   "radius": 1.15,
    "tilt": -16
   },
   {
@@ -82,8 +82,8 @@
    "numeral": "II",
    "line": "Every feed, one by one.",
    "hue": "#c38bff",
-   "radius": 1.5,
-   "tilt": -8
+   "radius": 2.95,
+   "tilt": -14
   },
   {
    "id": "scanners",
@@ -91,8 +91,8 @@
    "numeral": "III",
    "line": "What reads me.",
    "hue": "#ff8fb1",
-   "radius": 1.66,
-   "tilt": -22
+   "radius": 1.5,
+   "tilt": -13
   },
   {
    "id": "achieves",
@@ -100,8 +100,8 @@
    "numeral": "IV",
    "line": "What is done, and what is next.",
    "hue": "#79e2c0",
-   "radius": 1.84,
-   "tilt": -11
+   "radius": 2.55,
+   "tilt": -18
   },
   {
    "id": "trackers",
@@ -109,8 +109,8 @@
    "numeral": "V",
    "line": "What I measure, day by day.",
    "hue": "#7fd1ff",
-   "radius": 2.12,
-   "tilt": -14
+   "radius": 1.85,
+   "tilt": -17
   },
   {
    "id": "refs",
@@ -118,8 +118,8 @@
    "numeral": "VI",
    "line": "What I keep coming back to.",
    "hue": "#f3b765",
-   "radius": 2.4,
-   "tilt": -20
+   "radius": 2.2,
+   "tilt": -12
   },
   {
    "id": "connect",
@@ -127,8 +127,8 @@
    "numeral": "VII",
    "line": "How to reach me.",
    "hue": "#ff9fb4",
-   "radius": 0.76,
-   "tilt": -24
+   "radius": 0.8,
+   "tilt": -15
   }
  ],
  "entries": [
@@ -149,15 +149,6 @@
    "body": "sealed",
    "line": "The track record as A4 pages.",
    "target": "page:pers/pers-cards"
-  },
-  {
-   "id": "dd",
-   "group": "profiles",
-   "label": "DD",
-   "visibility": "device",
-   "body": "sealed",
-   "line": "The due-diligence record.",
-   "target": "page:pers/dd"
   },
   {
    "id": "personal",
@@ -245,6 +236,10 @@
    "href": "instagram-diegocnmarcos_.html",
    "body": "gem",
    "line": "Instagram.",
+   "fact": {
+    "count": 74,
+    "unit": "posts"
+   },
    "target": "page:pers/ig0"
   },
   {
@@ -255,6 +250,10 @@
    "href": "instagram-diegocmarcos_.html",
    "body": "gem",
    "line": "Instagram.",
+   "fact": {
+    "count": 7,
+    "unit": "posts"
+   },
    "target": "page:pers/ig1"
   },
   {
@@ -265,6 +264,10 @@
    "href": "instagram-diegonmarcos.html",
    "body": "gem",
    "line": "Instagram.",
+   "fact": {
+    "count": 63,
+    "unit": "posts"
+   },
    "target": "page:pers/ig2"
   },
   {
@@ -275,6 +278,10 @@
    "href": "facebook-diegonmarcos.html",
    "body": "gem",
    "line": "Facebook.",
+   "fact": {
+    "count": 186,
+    "unit": "posts"
+   },
    "target": "page:pers/face0"
   },
   {
@@ -285,6 +292,10 @@
    "href": "pinterest.html",
    "body": "gem",
    "line": "The boards.",
+   "fact": {
+    "count": 329,
+    "unit": "pins"
+   },
    "target": "page:pers/pinterest"
   },
   {
@@ -295,6 +306,10 @@
    "href": "youtube.html",
    "body": "gem",
    "line": "The playlists.",
+   "fact": {
+    "count": 12,
+    "unit": "playlists"
+   },
    "target": "page:pers/youtube"
   },
   {
@@ -305,6 +320,10 @@
    "href": "tidal.html",
    "body": "gem",
    "line": "The music.",
+   "fact": {
+    "count": 212,
+    "unit": "playlists"
+   },
    "target": "page:pers/tidal"
   },
   {
@@ -315,6 +334,10 @@
    "href": "linkedin.html",
    "body": "gem",
    "line": "The roles.",
+   "fact": {
+    "count": 16,
+    "unit": "roles"
+   },
    "target": "page:pers/linkedin"
   },
   {
@@ -980,34 +1003,13 @@
    "target": "page:pers/pers-id-br"
   },
   {
-   "id": "dms-top",
+   "id": "pers-accounts-wires",
    "group": "connect",
-   "label": "DMs",
-   "visibility": "public",
-   "href": "dms.html",
-   "body": "beacon",
-   "line": "Every channel to reach me, each a card with a QR code.",
-   "target": "page:pers/dms-top"
-  },
-  {
-   "id": "pers-websites",
-   "group": "connect",
-   "label": "Websites",
-   "visibility": "external",
-   "href": "https://linktree.diegonmarcos.com/qrcode.html",
-   "body": "beacon",
-   "line": "The sites, each with its QR code.",
-   "target": "page:pers/pers-websites"
-  },
-  {
-   "id": "pers-qrcode",
-   "group": "connect",
-   "label": "QR Codes",
-   "visibility": "external",
-   "href": "https://linktree.diegonmarcos.com/qrcode.html",
-   "body": "beacon",
-   "line": "Every QR code of the linktree site: the vCards and the links.",
-   "target": "page:pers/pers-qrcode"
+   "label": "Accounts Wires",
+   "visibility": "device",
+   "body": "sealed",
+   "line": "EUR, Bizum, PIX and stablecoin wallets, in Cloud Me.",
+   "target": "page:pers/pers-accounts-wires"
   }
  ],
  "chapters": [
@@ -1085,8 +1087,7 @@
     {
      "kind": "entries",
      "ids": [
-      "pers-cards",
-      "dd"
+      "pers-cards"
      ]
     }
    ]
@@ -1219,7 +1220,7 @@
    "id": "connect",
    "kicker": "Orbit VII",
    "title": "Connect",
-   "lead": "The closest orbit. One page holds every channel, each with its own QR code.",
+   "lead": "The closest orbit: the personal card, the two identity cards and the accounts.",
    "blocks": [
     {
      "kind": "entries",
@@ -1227,9 +1228,7 @@
       "pers-vcard-personal",
       "pers-id-es",
       "pers-id-br",
-      "dms-top",
-      "pers-websites",
-      "pers-qrcode"
+      "pers-accounts-wires"
      ]
     }
    ]
@@ -1240,7 +1239,7 @@
   "lines": [
    "Drawn with three.js, bundled with the page. Every shape is procedural: no downloaded models.",
    "Each count and list is read from the same data files that feed the pages it points to.",
-   "Health, DD, the Achieves ledgers and the Trackers are private. They appear here as sealed bodies and open only inside Cloud Me.",
+   "Health, the Achieves ledgers and the Trackers are private. They appear here as sealed bodies and open only inside Cloud Me.",
    "Display type: Instrument Serif, SIL Open Font License 1.1."
   ]
  }
