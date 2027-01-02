@@ -11,14 +11,14 @@
   "target_prefix": "page:pers/"
  },
  "meta": {
-  "title": "Diego, in five orbits",
+  "title": "Diego, in seven orbits",
   "description": "A personal portfolio: profiles, achievements and references, drawn as one orrery.",
   "theme_color": "#0b0414"
  },
  "hero": {
   "eyebrow": "Pers / Personal",
   "title_lead": "Diego,",
-  "title_tail": "in five orbits.",
+  "title_tail": "in seven orbits.",
   "tagline": "Spanish and Brazilian roots, Asian soul, Berlin vibes",
   "portrait": {
    "src": "portfolio-portrait.webp",
@@ -40,7 +40,7 @@
  },
  "labels": {
   "index_title": "The index",
-  "index_lead": "Twenty-seven pages, five orbits. Everything under Pers is here.",
+  "index_lead": "Forty-four pages, seven orbits. Everything under Pers is here.",
   "search": "Filter pages",
   "search_placeholder": "Type a page name",
   "filter_all": "All",
@@ -77,9 +77,27 @@
    "tilt": -16
   },
   {
+   "id": "socials",
+   "label": "Socials",
+   "numeral": "II",
+   "line": "Every feed, one by one.",
+   "hue": "#c38bff",
+   "radius": 1.5,
+   "tilt": -8
+  },
+  {
+   "id": "scanners",
+   "label": "Scanners",
+   "numeral": "III",
+   "line": "What reads me.",
+   "hue": "#ff8fb1",
+   "radius": 1.66,
+   "tilt": -22
+  },
+  {
    "id": "achieves",
    "label": "Achieves",
-   "numeral": "II",
+   "numeral": "IV",
    "line": "What is done, and what is next.",
    "hue": "#79e2c0",
    "radius": 1.84,
@@ -88,7 +106,7 @@
   {
    "id": "trackers",
    "label": "Trackers",
-   "numeral": "III",
+   "numeral": "V",
    "line": "What I measure, day by day.",
    "hue": "#7fd1ff",
    "radius": 2.12,
@@ -97,7 +115,7 @@
   {
    "id": "refs",
    "label": "Refs",
-   "numeral": "IV",
+   "numeral": "VI",
    "line": "What I keep coming back to.",
    "hue": "#f3b765",
    "radius": 2.4,
@@ -106,7 +124,7 @@
   {
    "id": "connect",
    "label": "Connect",
-   "numeral": "V",
+   "numeral": "VII",
    "line": "How to reach me.",
    "hue": "#ff9fb4",
    "radius": 0.76,
@@ -124,9 +142,27 @@
    "target": "page:pers/personal-hub"
   },
   {
-   "id": "pers-profiles",
+   "id": "pers-cards",
    "group": "profiles",
-   "label": "Media",
+   "label": "Personal Cards",
+   "visibility": "device",
+   "body": "sealed",
+   "line": "The track record as A4 pages.",
+   "target": "page:pers/pers-cards"
+  },
+  {
+   "id": "dd",
+   "group": "profiles",
+   "label": "DD",
+   "visibility": "device",
+   "body": "sealed",
+   "line": "The due-diligence record.",
+   "target": "page:pers/dd"
+  },
+  {
+   "id": "personal",
+   "group": "socials",
+   "label": "MySocials",
    "visibility": "public",
    "href": "index.html",
    "body": "cluster",
@@ -189,11 +225,131 @@
      "unit": "roles"
     }
    ],
-   "target": "page:pers/pers-profiles"
+   "target": "page:pers/personal"
+  },
+  {
+   "id": "story",
+   "group": "socials",
+   "label": "Story",
+   "visibility": "public",
+   "href": "social.html",
+   "body": "gem",
+   "line": "The story view of the profile.",
+   "target": "page:pers/story"
+  },
+  {
+   "id": "ig0",
+   "group": "socials",
+   "label": "ig0",
+   "visibility": "public",
+   "href": "instagram-diegocnmarcos_.html",
+   "body": "gem",
+   "line": "Instagram.",
+   "target": "page:pers/ig0"
+  },
+  {
+   "id": "ig1",
+   "group": "socials",
+   "label": "ig1",
+   "visibility": "public",
+   "href": "instagram-diegocmarcos_.html",
+   "body": "gem",
+   "line": "Instagram.",
+   "target": "page:pers/ig1"
+  },
+  {
+   "id": "ig2",
+   "group": "socials",
+   "label": "ig2",
+   "visibility": "public",
+   "href": "instagram-diegonmarcos.html",
+   "body": "gem",
+   "line": "Instagram.",
+   "target": "page:pers/ig2"
+  },
+  {
+   "id": "face0",
+   "group": "socials",
+   "label": "face0",
+   "visibility": "public",
+   "href": "facebook-diegonmarcos.html",
+   "body": "gem",
+   "line": "Facebook.",
+   "target": "page:pers/face0"
+  },
+  {
+   "id": "pinterest",
+   "group": "socials",
+   "label": "Pinterest",
+   "visibility": "public",
+   "href": "pinterest.html",
+   "body": "gem",
+   "line": "The boards.",
+   "target": "page:pers/pinterest"
+  },
+  {
+   "id": "youtube",
+   "group": "socials",
+   "label": "YouTube",
+   "visibility": "public",
+   "href": "youtube.html",
+   "body": "gem",
+   "line": "The playlists.",
+   "target": "page:pers/youtube"
+  },
+  {
+   "id": "tidal",
+   "group": "socials",
+   "label": "Tidal",
+   "visibility": "public",
+   "href": "tidal.html",
+   "body": "gem",
+   "line": "The music.",
+   "target": "page:pers/tidal"
+  },
+  {
+   "id": "linkedin",
+   "group": "socials",
+   "label": "LinkedIn",
+   "visibility": "public",
+   "href": "linkedin.html",
+   "body": "gem",
+   "line": "The roles.",
+   "target": "page:pers/linkedin"
+  },
+  {
+   "id": "orkut",
+   "group": "socials",
+   "label": "Orkut",
+   "visibility": "public",
+   "href": "orkut.html",
+   "body": "gem",
+   "line": "The archive.",
+   "target": "page:pers/orkut"
+  },
+  {
+   "id": "icq",
+   "group": "socials",
+   "label": "ICQ",
+   "visibility": "public",
+   "href": "icq.html",
+   "body": "gem",
+   "line": "The archive.",
+   "target": "page:pers/icq"
+  },
+  {
+   "id": "dms",
+   "group": "socials",
+   "label": "DMs",
+   "visibility": "public",
+   "href": "dms.html",
+   "body": "gem",
+   "line": "Every channel, each with a QR code.",
+   "target": "page:pers/dms"
   },
   {
    "id": "social",
-   "group": "profiles",
+   "group": "socials",
    "label": "Social",
    "visibility": "public",
    "href": "social.html",
@@ -206,18 +362,17 @@
    "target": "page:pers/social"
   },
   {
-   "id": "astro",
-   "group": "profiles",
-   "label": "Astro",
-   "visibility": "external",
-   "href": "https://diegonmarcos.github.io/myAstro/",
-   "body": "ringed",
-   "line": "The sky, as it was and as it is.",
-   "target": "page:pers/astro"
+   "id": "biomed",
+   "group": "scanners",
+   "label": "BioMed",
+   "visibility": "device",
+   "body": "sealed",
+   "line": "The biomedical profile scan.",
+   "target": "page:pers/biomed"
   },
   {
    "id": "prakriti",
-   "group": "profiles",
+   "group": "scanners",
    "label": "Prakriti",
    "visibility": "external",
    "href": "https://diegonmarcos.github.io/pakriti/",
@@ -226,22 +381,23 @@
    "target": "page:pers/prakriti"
   },
   {
+   "id": "astro",
+   "group": "scanners",
+   "label": "Astro",
+   "visibility": "external",
+   "href": "https://diegonmarcos.github.io/myAstro/",
+   "body": "ringed",
+   "line": "The sky, as it was and as it is.",
+   "target": "page:pers/astro"
+  },
+  {
    "id": "heritage",
-   "group": "profiles",
+   "group": "scanners",
    "label": "Heritage",
    "visibility": "device",
    "body": "sealed",
    "line": "The family tree.",
    "target": "page:pers/heritage"
-  },
-  {
-   "id": "dd",
-   "group": "profiles",
-   "label": "DD",
-   "visibility": "device",
-   "body": "sealed",
-   "line": "The due-diligence record.",
-   "target": "page:pers/dd"
   },
   {
    "id": "geo",
@@ -927,26 +1083,66 @@
      ]
     },
     {
-     "kind": "feeds",
-     "title": "Media, by the numbers",
-     "entry": "pers-profiles"
-    },
-    {
      "kind": "entries",
      "ids": [
-      "pers-profiles",
-      "social",
-      "astro",
-      "prakriti",
-      "heritage",
+      "pers-cards",
       "dd"
      ]
     }
    ]
   },
   {
-   "id": "achieves",
+   "id": "socials",
    "kicker": "Orbit II",
+   "title": "Socials",
+   "lead": "Every social profile, a page of its own.",
+   "blocks": [
+    {
+     "kind": "feeds",
+     "title": "Media, by the numbers",
+     "entry": "personal"
+    },
+    {
+     "kind": "entries",
+     "ids": [
+      "personal",
+      "story",
+      "ig0",
+      "ig1",
+      "ig2",
+      "face0",
+      "pinterest",
+      "youtube",
+      "tidal",
+      "linkedin",
+      "orkut",
+      "icq",
+      "dms",
+      "social"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scanners",
+   "kicker": "Orbit III",
+   "title": "Scanners",
+   "lead": "The scanners of one person.",
+   "blocks": [
+    {
+     "kind": "entries",
+     "ids": [
+      "biomed",
+      "prakriti",
+      "astro",
+      "heritage"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "achieves",
+   "kicker": "Orbit IV",
    "title": "Achieves",
    "lead": "Seven ledgers of things done and things to do. They are written on the phone and they stay there.",
    "blocks": [
@@ -966,7 +1162,7 @@
   },
   {
    "id": "trackers",
-   "kicker": "Orbit III",
+   "kicker": "Orbit V",
    "title": "Trackers",
    "lead": "Four trackers: Nav, Health, Money and Media. They are written on the phone and they stay there.",
    "blocks": [
@@ -983,7 +1179,7 @@
   },
   {
    "id": "refs",
-   "kicker": "Orbit IV",
+   "kicker": "Orbit VI",
    "title": "Refs",
    "lead": "Six collections. Each body in the orrery is built from its own list: one object per book, record, bottle, film.",
    "blocks": [
@@ -1021,7 +1217,7 @@
   },
   {
    "id": "connect",
-   "kicker": "Orbit V",
+   "kicker": "Orbit VII",
    "title": "Connect",
    "lead": "The closest orbit. One page holds every channel, each with its own QR code.",
    "blocks": [

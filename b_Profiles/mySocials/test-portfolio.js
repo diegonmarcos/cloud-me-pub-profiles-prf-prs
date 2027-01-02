@@ -20,11 +20,15 @@ const bad = [];
 // #2089 Trackers orbit (parity): between Achieves and Refs with Nav, Health, Money, Media; Health moved here from Profiles, nothing else left
 {
   const g = DATA.groups.map(x => x.id);
-  if (g.join() !== 'profiles,achieves,trackers,refs,connect') bad.push(`orbits are ${g}, want profiles,achieves,trackers,refs,connect`);
+  if (g.join() !== 'profiles,socials,scanners,achieves,trackers,refs,connect') bad.push(`orbits are ${g}, want profiles,socials,scanners,achieves,trackers,refs,connect`);
+  // #2538 Media is dissolved into the Socials orbit and the scanners have their own; no page is lost
+  const ids = o => ENTRIES.filter(e => e.group === o).map(e => e.id).join();
+  if (ids('socials') !== 'personal,story,ig0,ig1,ig2,face0,pinterest,youtube,tidal,linkedin,orkut,icq,dms,social') bad.push(`Socials holds ${ids('socials')}`);
+  if (ids('scanners') !== 'biomed,prakriti,astro,heritage') bad.push(`Scanners holds ${ids('scanners')}`);
   const t = ENTRIES.filter(e => e.group === 'trackers').map(e => e.id);
   if (t.join() !== 'trk-nav,trk-health,trk-money,trk-media') bad.push(`Trackers holds ${t}`);
   if (ENTRIES.some(e => e.id === 'health' || (e.group === 'profiles' && /health/i.test(e.id)))) bad.push('Health is still in Profiles');
-  for (const id of ['personal-hub', 'pers-profiles', 'social', 'astro', 'prakriti', 'heritage', 'dd', 'geo', 'endurance', 'growth', 'community', 'by30', 'by40', 'by50', 'shelf', 'vinyl', 'bar'])
+  for (const id of ['personal-hub', 'pers-cards', 'personal', 'story', 'ig0', 'ig1', 'ig2', 'face0', 'pinterest', 'youtube', 'tidal', 'linkedin', 'orkut', 'icq', 'dms', 'biomed', 'social', 'astro', 'prakriti', 'heritage', 'dd', 'geo', 'endurance', 'growth', 'community', 'by30', 'by40', 'by50', 'shelf', 'vinyl', 'bar'])
     if (!ENTRIES.some(e => e.id === id)) bad.push(`entry ${id} was lost`);
   if (!DATA.chapters.some(c => c.id === 'trackers')) bad.push('no Trackers chapter');
 }
